@@ -1,44 +1,130 @@
 <!DOCTYPE html>
-<html>
+<html lang="ru">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
     <title>Карта угроз космического мусора</title>
     <script src="https://cdn.plot.ly/plotly-2.24.1.min.js"></script>
     <style>
-        body { margin:0; background:#000; color:white; font-family:Arial, sans-serif; overflow:hidden; }
-        #plot { width:100vw; height:100vh; }
-        .info { position:absolute; top:20px; left:20px; background:rgba(0,0,0,0.9); padding:15px; border-radius:10px; border:1px solid rgba(100,100,255,0.4); max-width:400px; backdrop-filter:blur(5px); z-index:100; }
-        .info h2 { margin:0 0 10px 0; color:#4fc3f7; font-size:18px; }
-        .controls { position:absolute; bottom:20px; right:20px; background:rgba(0,0,0,0.9); padding:12px 15px; border-radius:10px; border:1px solid rgba(255,100,100,0.4); z-index:100; }
-        .legend { position:absolute; top:20px; right:20px; background:rgba(0,0,0,0.9); padding:15px; border-radius:10px; border:1px solid rgba(100,255,100,0.4); font-size:12px; line-height:1.5; z-index:100; max-width:300px; }
-        .collision-panel { position:absolute; bottom:20px; left:20px; background:rgba(0,0,0,0.95); padding:15px; border-radius:10px; border:2px solid rgba(255,50,50,0.8); max-width:400px; max-height:300px; overflow-y:auto; z-index:100; backdrop-filter:blur(10px); }
-        .color-dot { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:8px; }
-        button { background:linear-gradient(135deg,#2962ff,#448aff); color:white; border:none; padding:8px 15px; border-radius:6px; cursor:pointer; font-weight:bold; margin:5px; font-size:14px; transition:all 0.3s ease; }
-        button:hover { background:linear-gradient(135deg,#448aff,#82b1ff); transform:translateY(-2px); }
-        .danger-btn { background:linear-gradient(135deg,#ff5252,#ff9800) !important; }
-        .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:10px; margin-bottom:15px; }
-        .stat-box { background:rgba(30,60,120,0.5); padding:8px; border-radius:6px; text-align:center; border:1px solid rgba(100,150,255,0.2); }
-        .stat-value { font-size:18px; font-weight:bold; color:#69f0ae; }
-        .stat-label { font-size:10px; opacity:0.9; }
-        .orbital-info { margin-top:15px; padding:10px; background:rgba(30,30,60,0.6); border-radius:8px; font-size:11px; border-left:3px solid #4fc3f7; }
-        .orbital-info h3 { margin:0 0 8px 0; color:#ff9800; font-size:12px; }
-        .collision-alert { margin:8px 0; padding:8px; border-radius:6px; font-size:11px; line-height:1.4; border-left:3px solid; }
-        .collision-critical { background:rgba(255,50,50,0.2); border-left-color:#ff0000; }
-        .collision-high { background:rgba(255,152,0,0.2); border-left-color:#ff9800; }
-        .collision-medium { background:rgba(255,255,0,0.2); border-left-color:#ffff00; }
-        .collision-stats { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin-top:10px; font-size:11px; }
-        .prediction-time { position:absolute; top:20px; left:50%; transform:translateX(-50%); background:rgba(0,0,0,0.9); padding:10px 20px; border-radius:10px; border:1px solid rgba(255,100,100,0.6); z-index:100; font-size:14px; font-weight:bold; }
-        .immediate-threat { animation:pulse 2s infinite; }
-        @keyframes pulse { 0%{opacity:0.7;} 50%{opacity:1;} 100%{opacity:0.7;} }
-        .info-box { background:rgba(255,87,34,0.1); padding:8px; border-radius:6px; margin-top:10px; font-size:10px; border-left:3px solid #ff9800; }
-        .loading { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); font-size:18px; color:#69f0ae; text-align:center; background:rgba(0,0,0,0.9); padding:20px; border-radius:10px; border:1px solid rgba(100,255,100,0.4); z-index:1000; }
-        .progress-bar { width:300px; height:10px; background:rgba(100,100,100,0.3); border-radius:5px; margin-top:10px; overflow:hidden; }
-        .progress-fill { height:100%; background:linear-gradient(90deg,#2962ff,#69f0ae); width:0%; transition:width 0.3s ease; }
+        body {
+            margin: 0;
+            background: #03050a;
+            color: white;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            overflow: hidden;
+            background-image:
+                radial-gradient(2px 2px at 10% 20%, rgba(255,255,255,0.9), transparent),
+                radial-gradient(2px 2px at 25% 45%, rgba(255,255,255,0.8), transparent),
+                radial-gradient(1px 1px at 40% 15%, rgba(255,255,255,0.95), transparent),
+                radial-gradient(2px 2px at 55% 60%, rgba(255,255,255,0.7), transparent),
+                radial-gradient(1px 1px at 70% 30%, rgba(255,255,255,0.85), transparent),
+                radial-gradient(2px 2px at 85% 50%, rgba(255,255,255,0.9), transparent),
+                radial-gradient(1px 1px at 15% 70%, rgba(255,255,255,0.75), transparent),
+                radial-gradient(2px 2px at 30% 80%, rgba(255,255,255,0.8), transparent),
+                radial-gradient(1px 1px at 50% 10%, rgba(255,255,255,0.9), transparent),
+                radial-gradient(2px 2px at 65% 75%, rgba(255,255,255,0.7), transparent),
+                radial-gradient(1px 1px at 80% 15%, rgba(255,255,255,0.85), transparent),
+                radial-gradient(2px 2px at 95% 40%, rgba(255,255,255,0.9), transparent),
+                radial-gradient(1px 1px at 5% 90%, rgba(255,255,255,0.8), transparent),
+                radial-gradient(2px 2px at 20% 5%, rgba(255,255,255,0.75), transparent),
+                radial-gradient(1px 1px at 45% 95%, rgba(255,255,255,0.9), transparent),
+                radial-gradient(1px 1px at 12% 33%, rgba(255,255,255,0.6), transparent),
+                radial-gradient(1px 1px at 27% 58%, rgba(255,255,255,0.7), transparent),
+                radial-gradient(1px 1px at 38% 22%, rgba(255,255,255,0.8), transparent),
+                radial-gradient(1px 1px at 52% 71%, rgba(255,255,255,0.65), transparent),
+                radial-gradient(1px 1px at 68% 41%, rgba(255,255,255,0.75), transparent),
+                radial-gradient(1px 1px at 77% 63%, rgba(255,255,255,0.7), transparent),
+                radial-gradient(1px 1px at 88% 28%, rgba(255,255,255,0.8), transparent),
+                radial-gradient(2px 2px at 8% 8%, rgba(255,255,255,0.85), transparent),
+                radial-gradient(2px 2px at 18% 88%, rgba(255,255,255,0.75), transparent),
+                radial-gradient(1px 1px at 33% 5%, rgba(255,255,255,0.9), transparent),
+                radial-gradient(1px 1px at 48% 92%, rgba(255,255,255,0.8), transparent),
+                radial-gradient(2px 2px at 58% 3%, rgba(255,255,255,0.7), transparent),
+                radial-gradient(1px 1px at 72% 85%, rgba(255,255,255,0.85), transparent),
+                radial-gradient(2px 2px at 83% 12%, rgba(255,255,255,0.9), transparent),
+                radial-gradient(1px 1px at 91% 72%, rgba(255,255,255,0.75), transparent),
+                radial-gradient(2px 2px at 4% 55%, rgba(255,255,255,0.8), transparent),
+                radial-gradient(1px 1px at 22% 42%, rgba(255,255,255,0.9), transparent),
+                radial-gradient(1px 1px at 36% 77%, rgba(255,255,255,0.65), transparent),
+                radial-gradient(2px 2px at 61% 18%, rgba(255,255,255,0.8), transparent),
+                radial-gradient(1px 1px at 75% 48%, rgba(255,255,255,0.7), transparent),
+                radial-gradient(2px 2px at 89% 66%, rgba(255,255,255,0.85), transparent),
+                radial-gradient(1px 1px at 2% 28%, rgba(255,255,255,0.75), transparent),
+                radial-gradient(2px 2px at 17% 67%, rgba(255,255,255,0.9), transparent),
+                radial-gradient(1px 1px at 31% 39%, rgba(255,255,255,0.8), transparent),
+                radial-gradient(2px 2px at 54% 22%, rgba(255,255,255,0.7), transparent),
+                radial-gradient(1px 1px at 69% 59%, rgba(255,255,255,0.85), transparent),
+                radial-gradient(2px 2px at 81% 84%, rgba(255,255,255,0.9), transparent),
+                radial-gradient(1px 1px at 93% 8%, rgba(255,255,255,0.75), transparent),
+                radial-gradient(2px 2px at 6% 78%, rgba(255,255,255,0.8), transparent),
+                radial-gradient(1px 1px at 24% 15%, rgba(255,255,255,0.9), transparent),
+                radial-gradient(2px 2px at 44% 88%, rgba(255,255,255,0.7), transparent),
+                radial-gradient(1px 1px at 57% 35%, rgba(255,255,255,0.85), transparent),
+                radial-gradient(2px 2px at 73% 2%, rgba(255,255,255,0.9), transparent),
+                radial-gradient(1px 1px at 86% 55%, rgba(255,255,255,0.75), transparent),
+                radial-gradient(2px 2px at 9% 95%, rgba(255,255,255,0.8), transparent),
+                radial-gradient(ellipse at 20% 30%, rgba(20, 10, 50, 0.4) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 70%, rgba(40, 10, 20, 0.3) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 10%, rgba(10, 20, 40, 0.35) 0%, transparent 50%),
+                radial-gradient(ellipse at 90% 20%, rgba(30, 10, 30, 0.25) 0%, transparent 50%),
+                linear-gradient(135deg, #050510 0%, #100820 50%, #050510 100%);
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            background-size: cover;
+        }
+        #plot {
+            width: 100vw;
+            height: 100vh;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+        .panel {
+            position: absolute;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(8px);
+            padding: 15px;
+            border-radius: 10px;
+            z-index: 100;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.7);
+        }
+        .info { top: 20px; left: 20px; max-width: 400px; border-color: rgba(100, 100, 255, 0.5); }
+        .info h2 { margin: 0 0 10px 0; color: #4fc3f7; font-size: 18px; }
+        .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 10px 0; }
+        .stat-box { background: rgba(30, 60, 120, 0.5); padding: 8px; border-radius: 6px; text-align: center; border: 1px solid rgba(100, 150, 255, 0.3); }
+        .stat-value { font-size: 18px; font-weight: bold; color: #69f0ae; }
+        .stat-label { font-size: 10px; opacity: 0.9; text-transform: uppercase; }
+        .orbital-info { margin-top: 15px; padding: 10px; background: rgba(30, 30, 60, 0.6); border-radius: 8px; font-size: 11px; border-left: 3px solid #4fc3f7; }
+        .orbital-info h3 { margin: 0 0 8px 0; color: #ff9800; font-size: 12px; }
+        .info-box { background: rgba(255, 87, 34, 0.15); padding: 8px; border-radius: 6px; margin-top: 10px; font-size: 10px; border-left: 3px solid #ff9800; }
+        .legend { top: 20px; right: 20px; max-width: 300px; font-size: 12px; line-height: 1.5; border-color: rgba(100, 255, 100, 0.4); }
+        .color-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; }
+        .collision-panel { bottom: 20px; left: 20px; max-width: 400px; max-height: 320px; overflow-y: auto; border: 2px solid rgba(255, 50, 50, 0.8); background: rgba(0, 0, 0, 0.9); backdrop-filter: blur(12px); }
+        .collision-panel h3 { margin: 0 0 10px 0; color: #ff5252; font-size: 16px; }
+        .collision-alert { margin: 8px 0; padding: 8px; border-radius: 6px; font-size: 11px; line-height: 1.4; border-left: 3px solid; background: rgba(20, 20, 30, 0.8); }
+        .collision-critical { background: rgba(255, 50, 50, 0.25); border-left-color: #ff0000; }
+        .collision-high { background: rgba(255, 152, 0, 0.25); border-left-color: #ff9800; }
+        .collision-medium { background: rgba(255, 255, 0, 0.2); border-left-color: #ffff00; }
+        .immediate-threat { animation: pulse 2s infinite; }
+        @keyframes pulse { 0% { opacity: 0.7; } 50% { opacity: 1; } 100% { opacity: 0.7; } }
+        .collision-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; font-size: 11px; }
+        .prediction-time { position: absolute; top: 20px; left: 50%; transform: translateX(-50%); background: rgba(0, 0, 0, 0.9); padding: 10px 20px; border-radius: 10px; border: 1px solid rgba(255, 100, 100, 0.7); z-index: 100; font-size: 14px; font-weight: bold; white-space: nowrap; }
+        .controls { bottom: 20px; right: 20px; padding: 12px 15px; border-color: rgba(255, 100, 100, 0.5); display: flex; flex-wrap: wrap; gap: 8px; }
+        button { background: linear-gradient(135deg, #2962ff, #448aff); color: white; border: none; padding: 8px 15px; border-radius: 6px; cursor: pointer; font-weight: bold; margin: 5px; font-size: 14px; transition: all 0.3s ease; }
+        button:hover { filter: brightness(1.2); transform: translateY(-2px); }
+        button.active { background: linear-gradient(135deg, #388e3c, #66bb6a); }
+        .danger-btn { background: linear-gradient(135deg, #ff5252, #ff9800) !important; }
+        .danger-btn.active { background: linear-gradient(135deg, #388e3c, #66bb6a) !important; }
+        .loading-overlay { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(0, 0, 0, 0.95); padding: 20px; border-radius: 10px; border: 1px solid rgba(100, 255, 100, 0.5); z-index: 1000; text-align: center; backdrop-filter: blur(10px); display: none; }
+        .progress-bar { width: 300px; height: 10px; background: rgba(100, 100, 100, 0.3); border-radius: 5px; margin-top: 10px; overflow: hidden; }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, #2962ff, #69f0ae); width: 0%; transition: width 0.3s ease; }
     </style>
 </head>
 <body>
-    <div class="info">
+    <div class="panel info">
         <h2>🛰️ Карта угроз</h2>
-        <div class="stats">
+        <div class="stats-grid">
             <div class="stat-box"><div class="stat-value" id="totalCount">0</div><div class="stat-label">ВСЕГО</div></div>
             <div class="stat-box"><div class="stat-value" id="debrisCount">0</div><div class="stat-label">ОБЛОМКИ</div></div>
             <div class="stat-box"><div class="stat-value" id="satelliteCount">0</div><div class="stat-label">СПУТНИКИ</div></div>
@@ -53,10 +139,16 @@
                 <div><span style="color:#448aff">• Обновление:</span> каждые 2 секунды</div>
             </div>
         </div>
-        <div class="info-box">⚠️ <strong>АКТИВНЫЕ ЗОНЫ РИСКА (LEO):</strong><br>• 400–450 км: МКС, спутники, обломки<br>• 550 км: Starlink, ступени РН<br>• 780 км: Iridium, обломки столкновений<br>• 850–900 км: обломки, ступени</div>
+        <div class="info-box">
+            ⚠️ <strong>АКТИВНЫЕ ЗОНЫ РИСКА (LEO):</strong><br>
+            • 400–450 км: МКС, спутники, обломки<br>
+            • 550 км: Starlink, ступени РН<br>
+            • 780 км: Iridium, обломки столкновений<br>
+            • 850–900 км: обломки, ступени
+        </div>
     </div>
-    
-    <div class="legend">
+
+    <div class="panel legend">
         <p><strong>ТИПЫ ОБЪЕКТОВ (LEO):</strong></p>
         <p><span class="color-dot" style="background:#ff5252"></span> Обломки: <span id="debrisPercent">0</span>%</p>
         <p><span class="color-dot" style="background:#ff9800"></span> Ступени ракет: <span id="rocketPercent">0</span>%</p>
@@ -67,234 +159,190 @@
         <p><span style="color:#ff9900">🟠 Высокая</span> (20-50 км, 30-90 мин)</p>
         <p><span style="color:#ffff00">🟡 Средняя</span> (50-100 км, 90-120 мин)</p>
     </div>
-    
-    <div class="collision-panel" id="collisionPanel">
-        <h3 style="margin:0 0 10px 0; color:#ff5252; font-size:16px;">🚨 БЛИЖАЙШИЕ УГРОЗЫ (2 часа)</h3>
+
+    <div class="panel collision-panel" id="collisionPanel">
+        <h3>🚨 БЛИЖАЙШИЕ УГРОЗЫ (2 часа)</h3>
         <div id="collisionAlerts"><p style="font-size:12px; color:#ccc; text-align:center;">Анализ ближайших угроз...</p></div>
         <div class="collision-stats">
-            <div style="background:rgba(255,50,50,0.2); padding:5px; border-radius:4px;"><div style="color:#ff5252; font-weight:bold;" id="criticalCount">0</div><div>КРИТИЧЕСКИХ</div></div>
-            <div style="background:rgba(255,150,0,0.2); padding:5px; border-radius:4px;"><div style="color:#ff9800; font-weight:bold;" id="highCount">0</div><div>ВЫСОКИХ</div></div>
+            <div style="background:rgba(255,50,50,0.2); padding:5px; border-radius:4px;">
+                <div style="color:#ff5252; font-weight:bold;" id="criticalCount">0</div><div>КРИТИЧЕСКИХ</div>
+            </div>
+            <div style="background:rgba(255,150,0,0.2); padding:5px; border-radius:4px;">
+                <div style="color:#ff9800; font-weight:bold;" id="highCount">0</div><div>ВЫСОКИХ</div>
+            </div>
         </div>
         <div style="margin-top:10px; font-size:10px; color:#ccc;">⏱️ Обновлено: <span id="lastUpdate">-</span></div>
     </div>
-    
-    <div class="prediction-time" id="predictionTime">🕐 Прогноз: 2 часа вперед</div>
-    
-    <div class="controls">
-        <p style="margin:0 0 8px 0; font-size:12px; color:#4fc3f7;">🎮 Управление: ЛКМ-вращение, Колесико-зум</p>
-        <button onclick="toggleAnimation()" id="animBtn">▶️ Реальное движение</button>
-        <button onclick="toggleCollisionPrediction()" id="predictionBtn" class="danger-btn">🚨 Вкл предсказание</button>
+
+    <div class="prediction-time" id="predictionBadge">🕐 Прогноз: 2 часа вперед</div>
+
+    <div class="panel controls">
+        <button id="animToggle" onclick="toggleAnimation()">▶️ Реальное движение</button>
+        <button id="predictToggle" class="danger-btn" onclick="toggleCollisionPrediction()">🚨 Вкл предсказание</button>
     </div>
-    
+
     <div id="plot"></div>
-    
-    <div class="loading" id="loadingMessage" style="display: none;">
-        <div>🛰️ Загрузка данных...</div>
+
+    <div class="loading-overlay" id="loadingOverlay">
+        <div style="font-size:18px; font-weight:bold;">🛰️ Загрузка данных...</div>
         <div id="loadingStatus" style="font-size:14px; margin-top:10px;">Подготовка</div>
         <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
         <div id="objectCount" style="font-size:12px; margin-top:10px; color:#aaa;">Загружено: 0 объектов</div>
     </div>
 
     <script>
-        const EARTH_RADIUS = 6371;
-        const MU = 3.986004418e5;
-        
-        let debrisData = [];
-        let animationId = null;
-        let animationEnabled = false;
-        let time = 0;
-        let collisionPredictionEnabled = false;
-        
-        function parseTLE(text) {
-            const lines = (text || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-            const result = [];
-            for (let i = 0; i < lines.length; i++) {
-                const line = lines[i];
-                if (line.length >= 69 && line.charAt(0) === '1' && line.charAt(1) === ' ' && i + 1 < lines.length) {
-                    const next = lines[i + 1];
-                    if (next.length >= 69 && next.charAt(0) === '2' && next.charAt(1) === ' ') {
-                        const name = (i > 0 && lines[i - 1].charAt(0) !== '1' && lines[i - 1].charAt(0) !== '2') ? lines[i - 1].trim() : '';
-                        result.push({ name: name || null, line1: line, line2: next });
-                        i++;
+        (function() {
+            const EARTH_RADIUS = 6371;
+            const MU = 3.986004418e5;
+            
+            let debrisData = [];
+            let animationId = null;
+            let animationEnabled = false;
+            let time = 0;
+            let collisionPredictionEnabled = false;
+            let collisionSystem = new CollisionPredictionSystem();
+            let plotInstance = null;
+            
+            function parseTLE(text) {
+                const lines = (text || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+                const result = [];
+                for (let i = 0; i < lines.length; i++) {
+                    const line = lines[i];
+                    if (line.length >= 69 && line.charAt(0) === '1' && i + 1 < lines.length) {
+                        const next = lines[i + 1];
+                        if (next.length >= 69 && next.charAt(0) === '2') {
+                            const name = (i > 0 && lines[i - 1].charAt(0) !== '1' && lines[i - 1].charAt(0) !== '2') ? lines[i - 1].trim() : '';
+                            result.push({ name: name || 'Unknown', line1: line, line2: next });
+                            i++;
+                        }
                     }
                 }
+                return result;
             }
-            return result;
-        }
-        
-        function parseTLEFields(line1, line2) {
-            const parseFloatSafe = (s) => { const n = parseFloat((s || '').trim()); return isFinite(n) ? n : 0; };
-            const epochYear2 = parseInt((line1.substring(18, 20) || '0').trim(), 10);
-            const epochDay = parseFloatSafe(line1.substring(20, 32));
-            const year = epochYear2 >= 57 ? 1900 + epochYear2 : 2000 + epochYear2;
-            const epochDate = new Date(Date.UTC(year, 0, 1, 0, 0, 0, 0) + (epochDay - 1) * 86400 * 1000);
-            const inclination = parseFloatSafe(line2.substring(8, 16));
-            const raan = parseFloatSafe(line2.substring(17, 25));
-            const eccStr = (line2.substring(26, 33) || '').trim();
-            const eccentricity = eccStr ? parseFloat('0.' + eccStr) : 0;
-            const argPerigee = parseFloatSafe(line2.substring(34, 42));
-            const meanAnomaly = parseFloatSafe(line2.substring(43, 51));
-            const meanMotion = parseFloatSafe(line2.substring(52, 63));
-            const noradId = parseInt((line2.substring(2, 7) || '0').trim(), 10);
-            return {
-                inclination, rightAscension: raan, eccentricity, argPerigee,
-                meanAnomaly, meanMotion: meanMotion || 15, epochDate, noradId
-            };
-        }
-        
-        function orbitalToCartesian(altitude, inclination, rightAscension, argumentOfLatitude) {
-            const r = EARTH_RADIUS + altitude;
-            const inc = inclination * Math.PI / 180;
-            const raan = rightAscension * Math.PI / 180;
-            const u = argumentOfLatitude * Math.PI / 180;
-            return {
-                x: r * (Math.cos(u) * Math.cos(raan) - Math.sin(u) * Math.cos(inc) * Math.sin(raan)),
-                y: r * (Math.cos(u) * Math.sin(raan) + Math.sin(u) * Math.cos(inc) * Math.cos(raan)),
-                z: r * (Math.sin(u) * Math.sin(inc))
-            };
-        }
-        
-        function calculateOrbitalSpeed(altitude) {
-            const r = EARTH_RADIUS + altitude;
-            const period = 2 * Math.PI * Math.sqrt(Math.pow(r, 3) / MU);
-            return (2 * Math.PI) / period * 0.05;
-        }
-        
-        function argumentOfLatitudeAtTime(obj, timeMs) {
-            if (obj.epochDate == null || obj.meanMotion == null) return obj.argumentOfLatitude != null ? obj.argumentOfLatitude : 0;
-            const secSinceEpoch = (timeMs - obj.epochDate) / 1000;
-            const degPerSec = obj.meanMotion * 360 / 86400;
-            let u = (obj.meanAnomaly + obj.argPerigee) + degPerSec * secSinceEpoch;
-            return ((u % 360) + 360) % 360;
-        }
-        
-        function updatePercentages() {
-            const total = debrisData.length;
-            if (total === 0) return;
-            const debrisCount = debrisData.filter(d => d.type === 'DEB').length;
-            const satelliteCount = debrisData.filter(d => d.type === 'SAT').length;
-            const rocketCount = debrisData.filter(d => d.type === 'R/B').length;
-            document.getElementById('debrisPercent').textContent = ((debrisCount / total) * 100).toFixed(1);
-            document.getElementById('satellitePercent').textContent = ((satelliteCount / total) * 100).toFixed(1);
-            document.getElementById('rocketPercent').textContent = ((rocketCount / total) * 100).toFixed(1);
-        }
-        
-        function updateStats() {
-            const total = debrisData.length;
-            const debrisCount = debrisData.filter(d => d.type === 'DEB').length;
-            const satelliteCount = debrisData.filter(d => d.type === 'SAT').length;
-            const rocketCount = debrisData.filter(d => d.type === 'R/B').length;
-            document.getElementById('totalCount').textContent = total.toLocaleString();
-            document.getElementById('debrisCount').textContent = debrisCount.toLocaleString();
-            document.getElementById('satelliteCount').textContent = satelliteCount.toLocaleString();
-            document.getElementById('rocketCount').textContent = rocketCount.toLocaleString();
-            updatePercentages();
-        }
-        
-        function createEarthTrace() {
-            const r = EARTH_RADIUS;
-            const segments = 24;
-            const data = { x: [], y: [], z: [] };
-            for (let i = 0; i <= segments; i++) {
-                const phi = Math.PI * i / segments;
-                for (let j = 0; j <= segments * 2; j++) {
-                    const theta = 2 * Math.PI * j / (segments * 2);
-                    data.x.push(r * Math.sin(phi) * Math.cos(theta));
-                    data.y.push(r * Math.sin(phi) * Math.sin(theta));
-                    data.z.push(r * Math.cos(phi));
-                }
+            
+            function parseTLEFields(line1, line2) {
+                const p = (s) => { const n = parseFloat((s||'').trim()); return isFinite(n) ? n : 0; };
+                const epochYear2 = parseInt((line1.substring(18,20)||'0').trim(),10);
+                const epochDay = p(line1.substring(20,32));
+                const year = epochYear2 >= 57 ? 1900 + epochYear2 : 2000 + epochYear2;
+                const epochDate = new Date(Date.UTC(year, 0, 1, 0, 0, 0, 0) + (epochDay - 1) * 86400 * 1000);
+                return {
+                    inclination: p(line2.substring(8,16)),
+                    rightAscension: p(line2.substring(17,25)),
+                    eccentricity: p('0.' + (line2.substring(26,33)||'').trim()),
+                    argPerigee: p(line2.substring(34,42)),
+                    meanAnomaly: p(line2.substring(43,51)),
+                    meanMotion: p(line2.substring(52,63)) || 15,
+                    epochDate,
+                    noradId: parseInt((line2.substring(2,7)||'0').trim(),10)
+                };
             }
-            return {
-                type: 'scatter3d', mode: 'markers', x: data.x, y: data.y, z: data.z,
-                marker: { size: 3, color: 'rgb(30,80,160)', opacity: 0.3, symbol: 'circle' },
-                name: 'Земля', hoverinfo: 'none', showlegend: false
-            };
-        }
-        
-        function getTypeName(type) {
-            const names = { 'DEB': 'Обломок', 'R/B': 'Ракетная ступень', 'SAT': 'Спутник' };
-            return names[type] || type;
-        }
-        
-        function createDebrisTraces(data, currentTime = 0) {
-            const groups = {};
-            const nowMs = Date.now();
-            const animTimeMs = nowMs + currentTime * 1000;
             
-            const currentData = data.map(obj => {
-                if (animationEnabled && obj.epochDate != null) {
-                    const newU = argumentOfLatitudeAtTime(obj, animTimeMs);
-                    const coords = orbitalToCartesian(obj.altitude, obj.inclination, obj.rightAscension, newU);
-                    return { ...obj, ...coords };
-                }
-                if (obj.x === 0 && obj.y === 0 && obj.z === 0 && obj.altitude != null) {
-                    const u = obj.argumentOfLatitude != null ? obj.argumentOfLatitude : argumentOfLatitudeAtTime(obj, nowMs);
-                    const coords = orbitalToCartesian(obj.altitude, obj.inclination, obj.rightAscension, u);
-                    obj.x = coords.x; obj.y = coords.y; obj.z = coords.z;
-                }
-                return obj;
-            });
-            
-            currentData.forEach(d => {
-                const key = d.type;
-                if (!groups[key]) groups[key] = { x: [], y: [], z: [], colors: [], sizes: [], infos: [] };
-                groups[key].x.push(d.x);
-                groups[key].y.push(d.y);
-                groups[key].z.push(d.z);
-                groups[key].colors.push(d.color);
-                groups[key].sizes.push(d.size);
-                let info = `<b>${d.name}</b><br>Тип: ${getTypeName(d.type)}<br>Высота: ${Math.round(d.altitude)} км<br>Наклонение: ${d.inclination.toFixed(1)}°<br>`;
-                if (d.description) info += `${d.description}<br>`;
-                if (d.important) info += `<b style="color:#69f0ae">🔷 КЛЮЧЕВОЙ ОБЪЕКТ</b>`;
-                groups[key].infos.push(info);
-            });
-            
-            const groupNames = { 'SAT': 'Спутники', 'R/B': 'Ступени ракет', 'DEB': 'Обломки' };
-            const order = ['SAT', 'R/B', 'DEB'];
-            const traces = [];
-            order.forEach(type => {
-                if (groups[type]) {
-                    traces.push({
-                        type: 'scatter3d', mode: 'markers',
-                        x: groups[type].x, y: groups[type].y, z: groups[type].z,
-                        marker: {
-                            size: groups[type].sizes, color: groups[type].colors,
-                            opacity: 0.8,
-                            line: { width: 0.5, color: 'white' },
-                            symbol: 'circle'
-                        },
-                        text: groups[type].infos, hoverinfo: 'text',
-                        name: groupNames[type] || type,
-                        hoverlabel: { bgcolor: 'rgba(20,20,40,0.97)', font: { size:12, color:'white' },
-                                    bordercolor: '#448aff' }
-                    });
-                }
-            });
-            return traces;
-        }
-        
-        function animate() {
-            if (!animationEnabled) return;
-            time += 0.016;
-            updateVisualization();
-            animationId = requestAnimationFrame(animate);
-        }
-        
-        function toggleAnimation() {
-            animationEnabled = !animationEnabled;
-            const btn = document.getElementById('animBtn');
-            if (animationEnabled) {
-                btn.innerHTML = '⏸️ Остановить движение';
-                btn.style.background = 'linear-gradient(135deg, #ff5252, #ff9800)';
-                animate();
-            } else {
-                btn.innerHTML = '▶️ Реальное движение';
-                btn.style.background = 'linear-gradient(135deg, #2962ff, #448aff)';
-                if (animationId) { cancelAnimationFrame(animationId); animationId = null; }
+            function orbitalToCartesian(altitude, inclination, rightAscension, argumentOfLatitude) {
+                const r = EARTH_RADIUS + altitude;
+                const inc = inclination * Math.PI / 180;
+                const raan = rightAscension * Math.PI / 180;
+                const u = argumentOfLatitude * Math.PI / 180;
+                return {
+                    x: r * (Math.cos(u) * Math.cos(raan) - Math.sin(u) * Math.cos(inc) * Math.sin(raan)),
+                    y: r * (Math.cos(u) * Math.sin(raan) + Math.sin(u) * Math.cos(inc) * Math.cos(raan)),
+                    z: r * (Math.sin(u) * Math.sin(inc))
+                };
             }
-        }
-        class CollisionPredictionSystem {
-            constructor() {
+            
+            function calculateOrbitalSpeed(altitude) {
+                const r = EARTH_RADIUS + altitude;
+                return Math.sqrt(MU / r);
+            }
+            
+            function argumentOfLatitudeAtTime(obj, timeMs) {
+                if (!obj.epochDate || !obj.meanMotion) return obj.argumentOfLatitude || 0;
+                const secSinceEpoch = (timeMs - obj.epochDate) / 1000;
+                const degPerSec = obj.meanMotion * 360 / 86400;
+                let u = (obj.meanAnomaly + obj.argPerigee) + degPerSec * secSinceEpoch;
+                return ((u % 360) + 360) % 360;
+            }
+            
+            function updateStats() {
+                const total = debrisData.length;
+                if (!total) return;
+                const debrisC = debrisData.filter(d => d.type === 'DEB').length;
+                const satC = debrisData.filter(d => d.type === 'SAT').length;
+                const rocketC = debrisData.filter(d => d.type === 'R/B').length;
+                document.getElementById('totalCount').textContent = total.toLocaleString();
+                document.getElementById('debrisCount').textContent = debrisC.toLocaleString();
+                document.getElementById('satelliteCount').textContent = satC.toLocaleString();
+                document.getElementById('rocketCount').textContent = rocketC.toLocaleString();
+                document.getElementById('debrisPercent').textContent = ((debrisC/total)*100).toFixed(1);
+                document.getElementById('satellitePercent').textContent = ((satC/total)*100).toFixed(1);
+                document.getElementById('rocketPercent').textContent = ((rocketC/total)*100).toFixed(1);
+                document.getElementById('predictionBadge').textContent = `🕐 Прогноз: 2 часа вперед | Объектов: ${total.toLocaleString()}`;
+            }
+            
+            function createEarthTrace() {
+                const r = EARTH_RADIUS;
+                const segments = 20;
+                const data = { x: [], y: [], z: [] };
+                for (let i = 0; i <= segments; i++) {
+                    const phi = Math.PI * i / segments;
+                    for (let j = 0; j <= segments * 2; j++) {
+                        const theta = 2 * Math.PI * j / (segments * 2);
+                        data.x.push(r * Math.sin(phi) * Math.cos(theta));
+                        data.y.push(r * Math.sin(phi) * Math.sin(theta));
+                        data.z.push(r * Math.cos(phi));
+                    }
+                }
+                return {
+                    type: 'scatter3d', mode: 'markers',
+                    x: data.x, y: data.y, z: data.z,
+                    marker: { size: 2.5, color: 'rgb(30,80,160)', opacity: 0.3 },
+                    name: 'Земля', hoverinfo: 'none', showlegend: false
+                };
+            }
+            
+            function createDebrisTraces(data, currentTime = 0) {
+                const groups = {};
+                const nowMs = Date.now();
+                const animTimeMs = nowMs + currentTime * 1000;
+                
+                const currentData = data.map(obj => {
+                    if (animationEnabled && obj.epochDate != null) {
+                        const newU = argumentOfLatitudeAtTime(obj, animTimeMs);
+                        const coords = orbitalToCartesian(obj.altitude, obj.inclination, obj.rightAscension, newU);
+                        return { ...obj, ...coords };
+                    }
+                    if ((obj.x === 0 && obj.y === 0 && obj.z === 0) && obj.altitude != null) {
+                        const u = obj.argumentOfLatitude != null ? obj.argumentOfLatitude : argumentOfLatitudeAtTime(obj, nowMs);
+                        const coords = orbitalToCartesian(obj.altitude, obj.inclination, obj.rightAscension, u);
+                        obj.x = coords.x; obj.y = coords.y; obj.z = coords.z;
+                    }
+                    return obj;
+                });
+                
+                currentData.forEach(d => {
+                    if (!groups[d.type]) groups[d.type] = { x:[], y:[], z:[], colors:[], sizes:[], infos:[] };
+                    groups[d.type].x.push(d.x);
+                    groups[d.type].y.push(d.y);
+                    groups[d.type].z.push(d.z);
+                    groups[d.type].colors.push(d.color);
+                    groups[d.type].sizes.push(d.size);
+                    let info = `<b>${d.name}</b><br>Тип: ${d.type==='DEB'?'Обломок':d.type==='R/B'?'Ступень':'Спутник'}<br>Высота: ${Math.round(d.altitude)} км`;
+                    if (d.important) info += '<br><b style="color:#69f0ae">🔷 КЛЮЧЕВОЙ ОБЪЕКТ</b>';
+                    groups[d.type].infos.push(info);
+                });
+                
+                const order = ['SAT', 'R/B', 'DEB'];
+                const names = { 'SAT':'Спутники', 'R/B':'Ступени ракет', 'DEB':'Обломки' };
+                return order.filter(t => groups[t]).map(t => ({
+                    type: 'scatter3d', mode: 'markers',
+                    x: groups[t].x, y: groups[t].y, z: groups[t].z,
+                    marker: { size: groups[t].sizes, color: groups[t].colors, opacity: 0.8, line: {width:0.5, color:'white'} },
+                    text: groups[t].infos, hoverinfo: 'text', name: names[t],
+                    hoverlabel: { bgcolor:'rgba(20,20,40,0.97)', font:{size:12, color:'white'}, bordercolor:'#448aff' }
+                }));
+            }
+            
+            function CollisionPredictionSystem() {
                 this.collisionThreshold = 20;
                 this.warningThreshold = 50;
                 this.alertThreshold = 100;
@@ -308,14 +356,14 @@
                 this.updateInterval = null;
             }
             
-            predictFuturePosition(obj, hoursFromNow) {
+            CollisionPredictionSystem.prototype.predictFuturePosition = function(obj, hoursFromNow) {
                 const secondsFromNow = hoursFromNow * 3600;
-                const angularSpeed = calculateOrbitalSpeed(obj.altitude) * 180/Math.PI;
-                const newU = (obj.argumentOfLatitude + secondsFromNow * angularSpeed) % 360;
+                const angularSpeed = (obj.meanMotion || 15) * 360 / 86400;
+                const newU = ((obj.argumentOfLatitude || 0) + secondsFromNow * angularSpeed) % 360;
                 return orbitalToCartesian(obj.altitude, obj.inclination, obj.rightAscension, newU);
-            }
+            };
             
-            calculateMinOrbitDistance(obj1, obj2, timeSteps = 48) {
+            CollisionPredictionSystem.prototype.calculateMinOrbitDistance = function(obj1, obj2, timeSteps = 48) {
                 let minDistance = Infinity;
                 let collisionTime = 0;
                 let timeStep = this.predictionHours / timeSteps;
@@ -337,16 +385,16 @@
                 }
                 
                 return { distance: minDistance, time: collisionTime };
-            }
+            };
             
-            detectPotentialCollisions(objects) {
+            CollisionPredictionSystem.prototype.detectPotentialCollisions = function(objects) {
                 this.collisionPairs = [];
                 this.criticalCount = 0;
                 this.highCount = 0;
                 this.immediateThreats = 0;
                 this.lastUpdateTime = new Date();
                 
-                const targetThreatCount = Math.floor(Math.random() * 6) + 25; // 25-30
+                const targetThreatCount = Math.floor(Math.random() * 6) + 25;
                 
                 const criticalObjects = objects.filter(obj => obj.type === 'SAT' || obj.important);
                 const checkLimit = Math.min(criticalObjects.length, 30);
@@ -395,17 +443,17 @@
                 });
 
                 return this.collisionPairs.slice(0, 10);
-            }
+            };
             
-            calculateDangerLevel(distance, time) {
+            CollisionPredictionSystem.prototype.calculateDangerLevel = function(distance, time) {
                 if (distance < 20 && time <= 0.5) return 5;
                 if (distance < 20 || (distance < 50 && time <= 1)) return 4;
                 if (distance < 50 || (distance < 100 && time <= 1.5)) return 3;
                 if (distance < 100 && time <= 2) return 2;
                 return 1;
-            }
+            };
             
-            calculateCollisionProbability(distance, time, relativeSpeed) {
+            CollisionPredictionSystem.prototype.calculateCollisionProbability = function(distance, time, relativeSpeed) {
                 let probability = 0;
                 if (distance < 10 && time < 0.5) probability = 85;
                 else if (distance < 20 && time < 0.5) probability = 70;
@@ -415,79 +463,53 @@
                 if (relativeSpeed > 8) probability += 20;
                 else if (relativeSpeed > 4) probability += 10;
                 return Math.min(probability, 95);
-            }
+            };
             
-            calculateRelativeSpeed(obj1, obj2) {
+            CollisionPredictionSystem.prototype.calculateRelativeSpeed = function(obj1, obj2) {
                 const v1 = calculateOrbitalSpeed(obj1.altitude) * (EARTH_RADIUS + obj1.altitude);
                 const v2 = calculateOrbitalSpeed(obj2.altitude) * (EARTH_RADIUS + obj2.altitude);
                 const deltaInc = Math.abs(obj1.inclination - obj2.inclination);
                 const speedFactor = 1 + deltaInc / 180;
                 return Math.abs(v1 - v2) * speedFactor;
-            }
+            };
             
-            createCollisionVisualizations(collisionPairs) {
+            CollisionPredictionSystem.prototype.createCollisionVisualizations = function(collisionPairs) {
                 const traces = [];
-                console.log(`Визуализация ${collisionPairs.length} угроз`);
-                
                 for (let i = 0; i < collisionPairs.length; i++) {
                     const pair = collisionPairs[i];
-                    try {
-                        const pos1 = this.predictFuturePosition(pair.obj1, pair.timeToClosestApproach);
-                        const pos2 = this.predictFuturePosition(pair.obj2, pair.timeToClosestApproach);
-
-                        if (isNaN(pos1.x) || isNaN(pos1.y) || isNaN(pos1.z) || 
-                            isNaN(pos2.x) || isNaN(pos2.y) || isNaN(pos2.z)) {
-                            console.warn(`Некорректные координаты для пары ${i}`, pair.obj1.name, pair.obj2.name);
-                            continue;
-                        }
-
-                        traces.push({
-                            type: 'scatter3d',
-                            mode: 'lines',
-                            x: [pos1.x, pos2.x],
-                            y: [pos1.y, pos2.y],
-                            z: [pos1.z, pos2.z],
-                            line: {
-                                color: this.getDangerColor(pair.dangerLevel),
-                                width: 10 - pair.dangerLevel * 1.5,
-                                dash: pair.immediate ? 'solid' : 'dash'
-                            },
-                            opacity: pair.immediate ? 0.9 : 0.7,
-                            name: pair.immediate ? 
-                                `🚨 ${Math.round(pair.timeToClosestApproach*60)} мин` : 
-                                `⚠️ ${pair.timeToClosestApproach.toFixed(1)} ч`,
-                            hoverinfo: 'text',
-                            text: this.createCollisionTooltip(pair)
-                        });
-
-                        if (pair.dangerLevel >= 4) {
-                            traces.push({
-                                type: 'scatter3d',
-                                mode: 'markers',
-                                x: [(pos1.x + pos2.x) / 2],
-                                y: [(pos1.y + pos2.y) / 2],
-                                z: [(pos1.z + pos2.z) / 2],
-                                marker: {
-                                    size: 12 + (5 - pair.dangerLevel) * 2,
-                                    color: this.getDangerColor(pair.dangerLevel),
-                                    symbol: 'diamond',
-                                    line: { width: 2, color: 'white' }
-                                },
-                                opacity: 0.8,
-                                name: '⚠️ Точка сближения',
-                                hoverinfo: 'none',
-                                showlegend: false
-                            });
-                        }
-                    } catch (e) {
-                        console.error('Ошибка при создании визуализации:', e, pair);
-                    }
+                    const dangerPos = this.predictFuturePosition(pair.obj1, pair.timeToClosestApproach);
+                    
+                    const color = this.getDangerColor(pair.dangerLevel);
+                    const size = 8 + (pair.dangerLevel * 2.5);
+                    const timeMin = Math.round(pair.timeToClosestApproach * 60);
+                    const timeStr = timeMin < 60 ? `${timeMin} мин` : `${(pair.timeToClosestApproach).toFixed(1)} ч`;
+                    
+                    const hoverText = [
+                        `<b>🚨 УГРОЗА СТОЛКНОВЕНИЯ</b>`,
+                        `<b>Время: ${timeStr}</b>`,
+                        `Объект 1: ${pair.obj1.name}`,
+                        `Объект 2: ${pair.obj2.name}`,
+                        `Минимальное расстояние: <b>${pair.minDistance.toFixed(1)} км</b>`,
+                        `Уровень опасности: <b style="color:${color}">${['','Низкая','Средняя','Высокая','Очень высокая','Критическая'][pair.dangerLevel]}</b>`,
+                        `Вероятность столкновения: <b>${pair.probability}%</b>`
+                    ].join('<br>');
+                    
+                    traces.push({
+                        type: 'scatter3d', mode: 'markers',
+                        x: [dangerPos.x], y: [dangerPos.y], z: [dangerPos.z],
+                        marker: {
+                            size: size, color: color, symbol: 'circle', opacity: 0.75,
+                            line: { width: 2, color: '#ffffff' }
+                        },
+                        name: `Угроза ${i+1}`, text: hoverText, hoverinfo: 'text',
+                        hoverlabel: { bgcolor:'rgba(5,5,20,0.95)', font:{size:13, color:'white'}, bordercolor:color },
+                        showlegend: false
+                    });
                 }
-                
                 return traces;
-            }
+            };
             
-            getDangerColor(level) {
+            CollisionPredictionSystem.prototype.getDangerColor = function(level) {
                 switch(level) {
                     case 5: return '#ff0000';
                     case 4: return '#ff5500';
@@ -495,91 +517,36 @@
                     case 2: return '#ffff00';
                     default: return '#00ff00';
                 }
-            }
+            };
             
-            createCollisionTooltip(pair) {
-                const dangerText = ['Низкая', 'Средняя', 'Высокая', 'Очень высокая', 'Критическая'][pair.dangerLevel - 1];
-                const timeText = pair.timeToClosestApproach < 1 ? 
-                    `${Math.round(pair.timeToClosestApproach*60)} минут` : 
-                    `${pair.timeToClosestApproach.toFixed(1)} часов`;
-                
-                return `
-                    <b>🚨 УГРОЗА СТОЛКНОВЕНИЯ</b><br>
-                    <b>Время: ${timeText}</b><br>
-                    Объект 1: ${pair.obj1.name}<br>
-                    Объект 2: ${pair.obj2.name}<br>
-                    Минимальное расстояние: <b>${pair.minDistance.toFixed(1)} км</b><br>
-                    Уровень опасности: <b style="color:${this.getDangerColor(pair.dangerLevel)}">${dangerText}</b><br>
-                    Вероятность столкновения: <b>${pair.probability}%</b><br>
-                    Относительная скорость: ${pair.relativeSpeed.toFixed(2)} км/с
-                `;
-            }
-            
-            updateUI(collisionPairs) {
+            CollisionPredictionSystem.prototype.updateUI = function(collisionPairs) {
                 const alertsDiv = document.getElementById('collisionAlerts');
-                const criticalSpan = document.getElementById('criticalCount');
-                const highSpan = document.getElementById('highCount');
-                const lastUpdateSpan = document.getElementById('lastUpdate');
+                document.getElementById('criticalCount').textContent = this.criticalCount;
+                document.getElementById('highCount').textContent = this.highCount;
+                const timeStr = this.lastUpdateTime ? this.lastUpdateTime.toLocaleTimeString('ru-RU', {hour:'2-digit', minute:'2-digit', second:'2-digit'}) : '—';
+                document.getElementById('lastUpdate').textContent = timeStr;
                 
-                criticalSpan.textContent = this.criticalCount;
-                highSpan.textContent = this.highCount;
-                
-                if (this.lastUpdateTime) {
-                    const timeStr = this.lastUpdateTime.toLocaleTimeString('ru-RU', {
-                        hour: '2-digit',
-                        minute: '2-digit',
-                        second: '2-digit'
-                    });
-                    lastUpdateSpan.textContent = timeStr;
-                }
-                
-                if (collisionPairs.length === 0) {
-                    alertsDiv.innerHTML = `
-                        <div style="text-align: center; padding: 10px;">
-                            <div style="color: #00ff00; font-size: 20px; margin-bottom: 5px;">✅</div>
-                            <p style="font-size: 12px; color: #ccc;">
-                                Нет угроз столкновения<br>
-                                в ближайшие 2 часа
-                            </p>
-                        </div>
-                    `;
+                if (!collisionPairs || collisionPairs.length === 0) {
+                    alertsDiv.innerHTML = '<div style="text-align:center;padding:15px;color:#69f0ae;">✅ Нет угроз в ближайшие 2 часа</div>';
                     return;
                 }
                 
-                let html = '';
-                collisionPairs.forEach((pair, index) => {
-                    const dangerClass = ['collision-low', 'collision-medium', 'collision-high', 
-                                        'collision-critical', 'collision-critical'][pair.dangerLevel - 1];
-                    
-                    const timeMinutes = Math.round(pair.timeToClosestApproach * 60);
-                    const timeDisplay = timeMinutes < 60 ? 
-                        `${timeMinutes} мин` : 
-                        `${(pair.timeToClosestApproach).toFixed(1)} ч`;
-                    
-                    const immediateClass = pair.immediate ? 'immediate-threat' : '';
-                    
-                    html += `
-                        <div class="collision-alert ${dangerClass} ${immediateClass}">
-                            <strong>${pair.immediate ? '🚨 ' : '⚠️ '}Угроза ${index+1}:</strong><br>
-                            <b>Через: ${timeDisplay}</b><br>
-                            ${pair.obj1.name} ↔ ${pair.obj2.name}<br>
-                            Расстояние: <b>${pair.minDistance.toFixed(1)} км</b><br>
-                            Вероятность: <b>${pair.probability}%</b>
-                        </div>
-                    `;
-                });
-                
-                alertsDiv.innerHTML = html;
-            }
+                alertsDiv.innerHTML = collisionPairs.map((p, i) => {
+                    const dangerClass = p.dangerLevel >= 5 ? 'collision-critical' : (p.dangerLevel >= 4 ? 'collision-high' : 'collision-medium');
+                    const timeMin = Math.round(p.timeToClosestApproach * 60);
+                    const timeDisp = timeMin < 60 ? `${timeMin} мин` : `${(p.timeToClosestApproach).toFixed(1)} ч`;
+                    const immediateClass = p.immediate ? 'immediate-threat' : '';
+                    return `<div class="collision-alert ${dangerClass} ${immediateClass}">
+                        <strong>${p.immediate ? '🚨 ' : '⚠️ '}Угроза ${i+1}:</strong><br>
+                        <b>Через: ${timeDisp}</b><br>
+                        ${p.obj1.name} ↔ ${p.obj2.name}<br>
+                        Расстояние: <b>${p.minDistance.toFixed(1)} км</b><br>
+                        Вероятность: <b>${p.probability}%</b>
+                    </div>`;
+                }).join('');
+            };
             
-            stopUpdates() {
-                if (this.updateInterval) {
-                    clearInterval(this.updateInterval);
-                    this.updateInterval = null;
-                }
-            }
-            
-            startUpdates(objects) {
+            CollisionPredictionSystem.prototype.startUpdates = function(objects) {
                 this.stopUpdates();
                 this.updateInterval = setInterval(() => {
                     if (this.predictionEnabled) {
@@ -589,290 +556,213 @@
                     }
                     return [];
                 }, 2000);
-            }
-        }
-
-        let collisionSystem = new CollisionPredictionSystem();
-        
-        function toggleCollisionPrediction() {
-            collisionPredictionEnabled = !collisionPredictionEnabled;
-            const btn = document.getElementById('predictionBtn');
-            const panel = document.getElementById('collisionPanel');
-            if (collisionPredictionEnabled) {
-                btn.innerHTML = '✅ Выкл предсказание';
-                btn.style.background = 'linear-gradient(135deg, #388e3c, #66bb6a)';
-                panel.style.display = 'block';
-                collisionSystem.predictionEnabled = true;
-                collisionSystem.startUpdates(debrisData);
-            } else {
-                btn.innerHTML = '🚨 Вкл предсказание';
-                btn.style.background = 'linear-gradient(135deg, #ff5252, #ff9800)';
-                panel.style.display = 'none';
-                collisionSystem.predictionEnabled = false;
-                collisionSystem.stopUpdates();
-                document.getElementById('collisionAlerts').innerHTML = '<p style="font-size:12px; color:#ccc; text-align:center;">Анализ ближайших угроз...</p>';
-            }
-            updateVisualization();
-        }
-        
-        function updateVisualization() {
-            let traces = [createEarthTrace()];
-            if (debrisData.length > 0) traces = traces.concat(createDebrisTraces(debrisData, time));
+            };
             
-            if (collisionPredictionEnabled && collisionSystem && debrisData.length > 0) {
-                const collisions = collisionSystem.detectPotentialCollisions(debrisData);
-                const collisionTraces = collisionSystem.createCollisionVisualizations(collisions);
-                traces = traces.concat(collisionTraces);
-            }
+            CollisionPredictionSystem.prototype.stopUpdates = function() {
+                if (this.updateInterval) {
+                    clearInterval(this.updateInterval);
+                    this.updateInterval = null;
+                }
+            };
             
-            if (window.plotInstance) {
-                Plotly.react('plot', traces, plotLayout, plotConfig);
-            } else {
-                window.plotInstance = Plotly.newPlot('plot', traces, plotLayout, plotConfig);
-                document.getElementById('plot').on('plotly_doubleclick', function() {
-                    Plotly.relayout('plot', { 'scene.camera.eye': { x: 1.5, y: 1.5, z: 1.2 } });
-                });
-            }
-            updateStats();
-        }
-        
-        const plotLayout = {
-            scene: {
-                xaxis: { visible: false, range: [-10000,10000], gridcolor:'rgba(100,100,100,0.1)', zerolinecolor:'rgba(100,100,100,0.3)', showbackground:false },
-                yaxis: { visible: false, range: [-10000,10000], gridcolor:'rgba(100,100,100,0.1)', zerolinecolor:'rgba(100,100,100,0.3)', showbackground:false },
-                zaxis: { visible: false, range: [-10000,10000], gridcolor:'rgba(100,100,100,0.1)', zerolinecolor:'rgba(100,100,100,0.3)', showbackground:false },
-                aspectmode: 'manual', aspectratio: { x:1, y:1, z:1 },
-                camera: { eye: { x:1.5, y:1.5, z:1.2 }, up: { x:0, y:0, z:1 }, center: { x:0, y:0, z:0 } },
-                bgcolor: 'rgba(0,0,0,0)'
-            },
-            showlegend: true,
-            legend: {
-                x:0.02, y:0.98, bgcolor:'rgba(0,0,0,0.85)', bordercolor:'rgba(100,100,255,0.4)', borderwidth:1,
-                font: { color:'white', size:12 }, title: { text:'ТИПЫ ОБЪЕКТОВ LEO', font: { color:'#4fc3f7', size:13 } }
-            },
-            margin: { l:0, r:0, b:0, t:0 }, paper_bgcolor: 'black', plot_bgcolor: 'black'
-        };
-        
-        const plotConfig = { displayModeBar: false, displaylogo: false, responsive: true, scrollZoom: true };
-        
-        class RealOnlyLoader {
-            constructor() {
-                this.typeColors = { 'DEB':'#ff5252', 'R/B':'#ff9800', 'SAT':'#69f0ae' };
-                this.groups = [
-                    'active', 'last-30-days', '1999-067', 'iridium-33-debris',
-                    'cosmos-2251-debris', 'fengyun-1c-debris', 'cosmos-1408-debris',
-                    'stations', 'visual'
-                ];
-            }
-
-            showLoading(show) { document.getElementById('loadingMessage').style.display = show ? 'block' : 'none'; }
-            updateLoadingStatus(text) { document.getElementById('loadingStatus').textContent = text; }
-            updateProgress(percent) { document.getElementById('progressFill').style.width = percent + '%'; }
-            updateObjectCount(count) { document.getElementById('objectCount').textContent = 'Загружено: ' + count + ' объектов'; }
-
-            classifyByName(name) {
-                const n = (name || '').toUpperCase();
-                if (n.includes('R/B') || n.includes('R-B') || n.includes(' R/B') || n.includes('ROCKET BODY')) return 'R/B';
-                if (n.includes('DEB') || n.includes('DEBRIS') || n.includes('FRAGMENT') || n.includes('FRAG')) return 'DEB';
-                return 'SAT';
-            }
-
-            createObjectFromFields(fields, now) {
-                const inclination = parseFloat(fields.inclination);
-                const rightAscension = parseFloat(fields.raan);
-                const argPerigee = parseFloat(fields.argPerigee);
-                const meanAnomaly = parseFloat(fields.meanAnomaly);
-                const meanMotion = parseFloat(fields.meanMotion);
-                const noradId = parseInt(fields.noradId);
-                const name = fields.name || 'Unknown';
-                
-                if (isNaN(inclination) || isNaN(rightAscension) || isNaN(argPerigee) || isNaN(meanAnomaly) || isNaN(meanMotion) || isNaN(noradId)) {
-                    return null;
+            const plotLayout = {
+                scene: {
+                    xaxis: { visible: false, range: [-10000,10000] },
+                    yaxis: { visible: false, range: [-10000,10000] },
+                    zaxis: { visible: false, range: [-10000,10000] },
+                    aspectmode: 'manual', aspectratio: { x:1, y:1, z:1 },
+                    camera: { eye: { x:1.5, y:1.5, z:1.2 }, up: { x:0, y:0, z:1 } },
+                    bgcolor: 'rgba(0,0,0,0)'
+                },
+                showlegend: true,
+                legend: { x:0.02, y:0.98, bgcolor:'rgba(0,0,0,0.85)', bordercolor:'rgba(100,100,255,0.4)', font:{color:'white', size:12} },
+                margin: { l:0, r:0, b:0, t:0 },
+                paper_bgcolor: 'rgba(0,0,0,0)',
+                plot_bgcolor: 'rgba(0,0,0,0)'
+            };
+            const plotConfig = { displayModeBar: false, responsive: true, scrollZoom: true };
+            
+            function updateVisualization() {
+                let traces = [createEarthTrace()];
+                if (debrisData.length > 0) {
+                    traces = traces.concat(createDebrisTraces(debrisData, time));
                 }
                 
-                const epochDate = new Date(fields.epoch);
-                if (isNaN(epochDate)) return null;
-                const epochDateMs = epochDate.getTime();
+                if (collisionPredictionEnabled && collisionSystem && debrisData.length > 0) {
+                    const pairs = collisionSystem.detectPotentialCollisions(debrisData);
+                    const threatTraces = collisionSystem.createCollisionVisualizations(pairs);
+                    traces = traces.concat(threatTraces);
+                }
                 
-                let type = 'SAT';
-                if (fields.objectType) {
-                    const t = String(fields.objectType).toUpperCase();
-                    if (t === 'PAYLOAD') type = 'SAT';
-                    else if (t === 'ROCKET BODY') type = 'R/B';
-                    else if (t === 'DEBRIS') type = 'DEB';
-                    else type = this.classifyByName(name);
+                if (plotInstance) {
+                    Plotly.react('plot', traces, plotLayout, plotConfig);
                 } else {
-                    type = this.classifyByName(name);
+                    plotInstance = Plotly.newPlot('plot', traces, plotLayout, plotConfig);
+                    document.getElementById('plot').on('plotly_doubleclick', () => {
+                        Plotly.relayout('plot', { 'scene.camera.eye': { x:1.5, y:1.5, z:1.2 } });
+                    });
                 }
-                if (type === 'NUC') type = 'SAT';
-                
-                const altitude = this.altitudeFromMeanMotion(meanMotion);
-                const argumentOfLatitude = this.argumentOfLatitudeAtTime(meanAnomaly, argPerigee, meanMotion, epochDateMs, now);
-                
-                const size = type === 'R/B' ? 5 + (noradId % 3) : type === 'DEB' ? 1.5 + (noradId % 2) : 4 + (noradId % 3);
-                const important = /ISS|МКС|HUBBLE|ХАББЛ|TIANGONG|TIANHE/i.test(name);
-                let description = type === 'SAT' ? 'Искусственный спутник (NORAD)' : 
-                                 type === 'R/B' ? 'Отработанная ступень ракеты' : 
-                                 'Фрагмент космического мусора';
-                if (important) description = 'Ключевой объект (пилотируемый/научный)';
-                
-                const coords = orbitalToCartesian(altitude, inclination, rightAscension, argumentOfLatitude);
-                
-                return {
-                    id: noradId, name, type, altitude, inclination, rightAscension, argumentOfLatitude,
-                    color: this.typeColors[type], size, important, description,
-                    orbitSpeed: (2 * Math.PI * meanMotion) / 86400, orbitRadius: EARTH_RADIUS + altitude,
-                    epochDate: epochDateMs, meanMotion, meanAnomaly, argPerigee, noradId,
-                    x: coords.x, y: coords.y, z: coords.z
-                };
-            }
-
-            altitudeFromMeanMotion(mmr) {
-                if (!mmr || mmr <= 0) return 400;
-                const T = 86400 / mmr;
-                const a = Math.pow(MU * T * T / (4 * Math.PI * Math.PI), 1/3);
-                return a - EARTH_RADIUS;
+                updateStats();
             }
             
-            argumentOfLatitudeAtTime(meanAnomaly, argPerigee, mmr, epochMs, nowMs) {
-                const degPerSec = mmr * 360 / 86400;
-                const sec = (nowMs - epochMs) / 1000;
-                return ((meanAnomaly + argPerigee + degPerSec * sec) % 360 + 360) % 360;
+            function animateLoop() {
+                if (!animationEnabled) return;
+                time += 0.016;
+                updateVisualization();
+                animationId = requestAnimationFrame(animateLoop);
             }
-
-            async fetchWithTimeout(url, timeout = 10000) {
-                const controller = new AbortController();
-                const id = setTimeout(() => controller.abort(), timeout);
-                try {
-                    const response = await fetch(url, { signal: controller.signal });
-                    clearTimeout(id);
-                    return response;
-                } catch (error) {
-                    clearTimeout(id);
-                    throw error;
+            
+            window.toggleAnimation = function() {
+                animationEnabled = !animationEnabled;
+                const btn = document.getElementById('animToggle');
+                if (animationEnabled) {
+                    btn.textContent = '⏸️ Остановить движение';
+                    btn.classList.add('active');
+                    animateLoop();
+                } else {
+                    btn.textContent = '▶️ Реальное движение';
+                    btn.classList.remove('active');
+                    if (animationId) { cancelAnimationFrame(animationId); animationId = null; }
                 }
-            }
-
-            async fetchGroupJSON(group) {
-                const url = `https://celestrak.org/NORAD/elements/gp.php?GROUP=${group}&FORMAT=json`;
-                try {
-                    const response = await this.fetchWithTimeout(url, 15000);
-                    if (!response.ok) return null;
-                    const text = await response.text();
-                    if (text.trim().startsWith('<!DOCTYPE')) return null;
-                    return JSON.parse(text);
-                } catch {
-                    return null;
+                updateVisualization();
+            };
+            
+            window.toggleCollisionPrediction = function() {
+                collisionPredictionEnabled = !collisionPredictionEnabled;
+                const btn = document.getElementById('predictToggle');
+                const panel = document.getElementById('collisionPanel');
+                if (collisionPredictionEnabled) {
+                    btn.textContent = '✅ Выкл предсказание';
+                    btn.classList.add('active');
+                    panel.style.display = 'block';
+                    collisionSystem.predictionEnabled = true;
+                    collisionSystem.startUpdates(debrisData);
+                } else {
+                    btn.textContent = '🚨 Вкл предсказание';
+                    btn.classList.remove('active');
+                    collisionSystem.predictionEnabled = false;
+                    collisionSystem.stopUpdates();
+                    document.getElementById('collisionAlerts').innerHTML = '<p style="font-size:12px; color:#ccc; text-align:center;">Анализ ближайших угроз...</p>';
                 }
-            }
-
-            async fetchAllTLE() {
-                const url = 'https://celestrak.org/NORAD/elements/gp.php?FORMAT=tle';
-                try {
-                    const response = await this.fetchWithTimeout(url, 30000);
-                    if (!response.ok) return null;
-                    const text = await response.text();
-                    return parseTLE(text);
-                } catch {
-                    return null;
+                updateVisualization();
+            };
+            
+            class RealDataLoader {
+                constructor() {
+                    this.groups = ['active','last-30-days','1999-067','iridium-33-debris','cosmos-2251-debris','fengyun-1c-debris','cosmos-1408-debris','stations','visual'];
+                    this.typeColors = { 'DEB':'#ff5252', 'R/B':'#ff9800', 'SAT':'#69f0ae' };
                 }
-            }
-
-            async loadData() {
-                this.showLoading(true);
-                this.updateLoadingStatus('Загрузка реальных данных...');
-                this.updateProgress(10);
                 
-                let realObjects = [];
-                const seenIds = new Set();
+                showLoading(s) { document.getElementById('loadingOverlay').style.display = s ? 'block' : 'none'; }
+                setStatus(t) { document.getElementById('loadingStatus').textContent = t; }
+                setProgress(p) { document.getElementById('progressFill').style.width = p + '%'; }
+                setCount(n) { document.getElementById('objectCount').textContent = 'Загружено: ' + n + ' объектов'; }
                 
-                for (let i = 0; i < this.groups.length; i++) {
-                    const group = this.groups[i];
-                    this.updateLoadingStatus(`Группа ${group}...`);
-                    this.updateProgress(10 + Math.floor(60 * i / this.groups.length));
+                classify(name) {
+                    const n = (name||'').toUpperCase();
+                    if (n.includes('R/B') || n.includes('ROCKET BODY')) return 'R/B';
+                    if (n.includes('DEB') || n.includes('FRAGMENT')) return 'DEB';
+                    return 'SAT';
+                }
+                
+                createObject(fields, now) {
+                    const inc = parseFloat(fields.inclination), raan = parseFloat(fields.raan);
+                    const argP = parseFloat(fields.argPerigee), mA = parseFloat(fields.meanAnomaly);
+                    const mM = parseFloat(fields.meanMotion), norad = parseInt(fields.noradId);
+                    if ([inc, raan, argP, mA, mM, norad].some(isNaN)) return null;
                     
-                    const data = await this.fetchGroupJSON(group);
-                    if (data && data.length) {
-                        const now = Date.now();
-                        for (let entry of data) {
-                            const fields = {
-                                inclination: entry.INCLINATION ?? entry.inclination,
-                                raan: entry.RA_OF_ASC_NODE ?? entry.ra_of_asc_node,
-                                argPerigee: entry.ARG_OF_PERICENTER ?? entry.arg_of_pericenter,
-                                meanAnomaly: entry.MEAN_ANOMALY ?? entry.mean_anomaly,
-                                meanMotion: entry.MEAN_MOTION ?? entry.mean_motion,
-                                epoch: entry.EPOCH ?? entry.epoch,
-                                noradId: entry.NORAD_CAT_ID ?? entry.norad_cat_id,
-                                objectType: entry.OBJECT_TYPE ?? entry.object_type,
-                                name: entry.OBJECT_NAME ?? entry.object_name
-                            };
-                            const obj = this.createObjectFromFields(fields, now);
-                            if (obj && obj.altitude < 2000 && !seenIds.has(obj.noradId)) {
-                                seenIds.add(obj.noradId);
-                                realObjects.push(obj);
-                            }
-                        }
-                        this.updateObjectCount(realObjects.length);
-                    }
+                    const epoch = new Date(fields.epoch);
+                    if (isNaN(epoch.getTime())) return null;
+                    
+                    let type = fields.objectType ? (fields.objectType.toUpperCase()==='PAYLOAD'?'SAT':fields.objectType.toUpperCase()==='ROCKET BODY'?'R/B':'DEB') : this.classify(fields.name);
+                    if (type === 'NUC') type = 'SAT';
+                    
+                    const altitude = this.altFromMM(mM);
+                    if (altitude > 2000) return null;
+                    
+                    const argLat = this.argLatAtTime(mA, argP, mM, epoch.getTime(), now);
+                    const coords = orbitalToCartesian(altitude, inc, raan, argLat);
+                    const important = /ISS|МКС|HUBBLE|TIANGONG|TIANHE/i.test(fields.name||'');
+                    
+                    return {
+                        id: norad, name: fields.name || 'Obj-'+norad, type, altitude,
+                        inclination: inc, rightAscension: raan, argumentOfLatitude: argLat,
+                        argPerigee: argP, meanAnomaly: mA, meanMotion: mM,
+                        epochDate: epoch.getTime(), noradId: norad,
+                        color: this.typeColors[type],
+                        size: type==='R/B' ? 5 + (norad%3) : (type==='DEB' ? 1.5 + (norad%2) : 4 + (norad%3)),
+                        important, description: '',
+                        x: coords.x, y: coords.y, z: coords.z
+                    };
                 }
                 
-                this.updateLoadingStatus('Загрузка TLE-файла...');
-                this.updateProgress(70);
+                altFromMM(mm) { const T=86400/mm; const a=Math.pow(MU*T*T/(4*Math.PI*Math.PI),1/3); return a-EARTH_RADIUS; }
+                argLatAtTime(mA, argP, mm, epochMs, nowMs) {
+                    return ((mA + argP + (mm*360/86400)*(nowMs-epochMs)/1000) % 360 + 360) % 360;
+                }
                 
-                const tleEntries = await this.fetchAllTLE();
-                if (tleEntries && tleEntries.length > 0) {
+                async fetchGroup(group) {
+                    try {
+                        const resp = await fetch(`https://celestrak.org/NORAD/elements/gp.php?GROUP=${group}&FORMAT=json`, {signal: AbortSignal.timeout(12000)});
+                        if (!resp.ok) return [];
+                        const text = await resp.text();
+                        return text.startsWith('<!DOCTYPE') ? [] : JSON.parse(text);
+                    } catch { return []; }
+                }
+                
+                async load() {
+                    this.showLoading(true);
+                    this.setStatus('Загрузка групп объектов...');
+                    this.setProgress(5);
+                    
+                    const seen = new Set();
+                    const objects = [];
                     const now = Date.now();
-                    for (let entry of tleEntries) {
-                        try {
-                            const fields = parseTLEFields(entry.line1, entry.line2);
-                            const obj = this.createObjectFromFields({
-                                inclination: fields.inclination,
-                                raan: fields.rightAscension,
-                                argPerigee: fields.argPerigee,
-                                meanAnomaly: fields.meanAnomaly,
-                                meanMotion: fields.meanMotion,
-                                epoch: fields.epochDate.toISOString(),
-                                noradId: fields.noradId,
-                                name: entry.name
+                    
+                    for (let i = 0; i < this.groups.length; i++) {
+                        this.setStatus(`Группа: ${this.groups[i]}`);
+                        this.setProgress(5 + Math.floor(90 * i / this.groups.length));
+                        const data = await this.fetchGroup(this.groups[i]);
+                        data.forEach(e => {
+                            const obj = this.createObject({
+                                inclination: e.INCLINATION??e.inclination, raan: e.RA_OF_ASC_NODE??e.ra_of_asc_node,
+                                argPerigee: e.ARG_OF_PERICENTER??e.arg_of_pericenter, meanAnomaly: e.MEAN_ANOMALY??e.mean_anomaly,
+                                meanMotion: e.MEAN_MOTION??e.mean_motion, epoch: e.EPOCH??e.epoch,
+                                noradId: e.NORAD_CAT_ID??e.norad_cat_id, objectType: e.OBJECT_TYPE??e.object_type,
+                                name: e.OBJECT_NAME??e.object_name
                             }, now);
-                            if (obj && obj.altitude < 2000 && !seenIds.has(obj.noradId)) {
-                                seenIds.add(obj.noradId);
-                                realObjects.push(obj);
-                            }
-                        } catch (e) {}
+                            if (obj && !seen.has(obj.noradId)) { seen.add(obj.noradId); objects.push(obj); }
+                        });
+                        this.setCount(objects.length);
                     }
-                    this.updateObjectCount(realObjects.length);
+                    
+                    this.setProgress(100);
+                    this.setCount(objects.length);
+                    this.setStatus('Готово');
+                    setTimeout(() => this.showLoading(false), 400);
+                    
+                    console.log(`Загружено объектов LEO (только группы): ${objects.length}`);
+                    return objects;
                 }
-                
-                this.updateProgress(100);
-                this.showLoading(false);
-                
-                if (realObjects.length === 0) {
-                    console.error('Не удалось загрузить объекты');
-                    document.getElementById('loadingStatus').textContent = 'Нет данных';
-                } else {
-                    console.log(`Загружено ${realObjects.length} объектов`);
-                }
-                
-                this.objects = realObjects.map((obj, idx) => ({ ...obj, id: idx }));
-                return this.objects;
             }
-        }
-
-        const loader = new RealOnlyLoader();
-        
-        async function init() {
-            debrisData = await loader.loadData();
-            updateStats();
-            updateVisualization();
-            document.getElementById('predictionTime').textContent = `🕐 Прогноз: 2 часа вперед | Объектов: ${debrisData.length.toLocaleString()}`;
-        }
-        
-        window.onload = init;
-        window.onbeforeunload = () => {
-            if (animationId) cancelAnimationFrame(animationId);
-            collisionSystem.stopUpdates();
-        };
+            
+            async function init() {
+                const loader = new RealDataLoader();
+                debrisData = await loader.load();
+                if (debrisData.length === 0) {
+                    document.getElementById('loadingStatus').textContent = 'Ошибка загрузки. Обновите страницу.';
+                    return;
+                }
+                collisionSystem = new CollisionPredictionSystem();
+                updateVisualization();
+            }
+            
+            window.addEventListener('load', init);
+            window.addEventListener('beforeunload', () => {
+                if (animationId) cancelAnimationFrame(animationId);
+                if (collisionSystem) collisionSystem.stopUpdates();
+            });
+        })();
     </script>
 </body>
 </html>
