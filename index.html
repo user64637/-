@@ -120,143 +120,64 @@
         .progress-bar { width: 300px; height: 10px; background: rgba(100, 100, 100, 0.3); border-radius: 5px; margin-top: 10px; overflow: hidden; }
         .progress-fill { height: 100%; background: linear-gradient(90deg, #2962ff, #69f0ae); width: 0%; transition: width 0.3s ease; }
 
-        /* Мобильная адаптация */
         @media (max-width: 768px) {
             .info {
                 top: 10px;
                 left: 10px;
-                max-width: 260px;
-                padding: 10px;
+                max-width: 220px;
+                padding: 8px;
             }
-            .info h2 {
-                font-size: 16px;
-            }
-            .stats-grid {
-                gap: 4px;
-            }
-            .stat-box {
-                padding: 4px;
-            }
-            .stat-value {
-                font-size: 14px;
-            }
-            .stat-label {
-                font-size: 8px;
-            }
-            .orbital-info {
-                margin-top: 8px;
-                padding: 6px;
-                font-size: 9px;
-            }
-            .orbital-info h3 {
-                font-size: 10px;
-            }
-            .info-box {
-                padding: 4px;
-                font-size: 8px;
-            }
+            .info h2 { font-size: 14px; }
+            .stats-grid { gap: 4px; }
+            .stat-box { padding: 4px; }
+            .stat-value { font-size: 12px; }
+            .stat-label { font-size: 8px; }
+            .orbital-info { margin-top: 8px; padding: 6px; font-size: 9px; }
+            .orbital-info h3 { font-size: 10px; }
+            .info-box { padding: 4px; font-size: 8px; }
 
             .legend {
                 top: 10px;
                 right: 10px;
-                max-width: 220px;
-                padding: 10px;
+                max-width: 180px;
+                padding: 8px;
                 font-size: 10px;
             }
 
             .collision-panel {
                 bottom: 10px;
                 left: 10px;
-                max-width: 280px;
-                max-height: 220px;
-                padding: 10px;
+                max-width: 240px;
+                max-height: 200px;
+                padding: 8px;
             }
-            .collision-panel h3 {
-                font-size: 14px;
-            }
-            .collision-alert {
-                font-size: 9px;
-                padding: 5px;
-            }
-            .collision-stats {
-                font-size: 9px;
-            }
+            .collision-panel h3 { font-size: 13px; }
+            .collision-alert { font-size: 9px; padding: 5px; }
+            .collision-stats { font-size: 9px; }
 
-            .prediction-time {
-                top: 10px;
-                font-size: 11px;
-                padding: 6px 12px;
-                white-space: nowrap;
-            }
+            .prediction-time { top: 10px; font-size: 11px; padding: 6px 12px; }
 
-            .controls {
-                bottom: 10px;
-                right: 10px;
-                padding: 8px 10px;
-                gap: 4px;
-            }
-            button {
-                font-size: 12px;
-                padding: 6px 10px;
-                margin: 3px;
-            }
+            .controls { bottom: 10px; right: 10px; padding: 8px 10px; gap: 4px; }
+            button { font-size: 11px; padding: 5px 10px; margin: 3px; }
 
-            .loading-overlay {
-                padding: 15px;
-            }
-            .progress-bar {
-                width: 200px;
-                height: 6px;
-            }
+            .loading-overlay { padding: 15px; }
+            .progress-bar { width: 200px; height: 6px; }
         }
 
         @media (max-width: 480px) {
-            .info {
-                max-width: 200px;
-                left: 5px;
-                top: 5px;
-                padding: 6px;
-            }
-            .info h2 {
-                font-size: 14px;
-            }
-            .stat-value {
-                font-size: 12px;
-            }
-            .stat-label {
-                font-size: 7px;
-            }
-            .legend {
-                max-width: 160px;
-                right: 5px;
-                top: 5px;
-                padding: 6px;
-                font-size: 9px;
-            }
-            .collision-panel {
-                max-width: 230px;
-                left: 5px;
-                bottom: 5px;
-                max-height: 180px;
-            }
-            .controls {
-                right: 5px;
-                bottom: 5px;
-                padding: 5px 8px;
-            }
-            button {
-                font-size: 10px;
-                padding: 4px 8px;
-            }
-            .prediction-time {
-                font-size: 10px;
-                padding: 4px 8px;
-            }
+            .info { max-width: 170px; left: 5px; top: 5px; padding: 5px; }
+            .info h2 { font-size: 12px; }
+            .stat-value { font-size: 10px; }
+            .stat-label { font-size: 7px; }
+            .legend { max-width: 140px; right: 5px; top: 5px; padding: 5px; font-size: 9px; }
+            .collision-panel { max-width: 190px; left: 5px; bottom: 5px; max-height: 160px; }
+            .controls { right: 5px; bottom: 5px; padding: 5px 8px; }
+            button { font-size: 10px; padding: 4px 8px; }
+            .prediction-time { font-size: 9px; padding: 4px 8px; }
         }
     </style>
 </head>
 <body>
-    <!-- HTML-структура панелей точно как в последнем рабочем варианте -->
     <div class="panel info">
         <h2>🛰️ Карта угроз</h2>
         <div class="stats-grid">
@@ -326,7 +247,6 @@
     </div>
 
     <script>
-        // Весь JavaScript без изменений (из последнего рабочего кода)
         (function() {
             const EARTH_RADIUS = 6371;
             const MU = 3.986004418e5;
@@ -667,6 +587,18 @@
             };
             const plotConfig = { displayModeBar: false, responsive: true, scrollZoom: true };
 
+            function adjustCamera() {
+                if (!plotInstance) return;
+                const width = window.innerWidth;
+                let eyeZ = 1.2;
+                if (width <= 768) eyeZ = 2.0;
+                else if (width <= 1024) eyeZ = 1.6;
+                Plotly.relayout(plotInstance, {
+                    'scene.camera.eye': { x: 1.5, y: 1.5, z: eyeZ }
+                });
+            }
+            window.addEventListener('resize', adjustCamera);
+
             function updateVisualization() {
                 let traces = [createEarthTrace()];
                 if (debrisData.length > 0) traces = traces.concat(createDebrisTraces(debrisData, time));
@@ -681,6 +613,7 @@
                     document.getElementById('plot').on('plotly_doubleclick', () => {
                         Plotly.relayout('plot', { 'scene.camera.eye': { x:1.5, y:1.5, z:1.2 } });
                     });
+                    adjustCamera();
                 }
                 updateStats();
             }
@@ -806,7 +739,6 @@
                     this.setCount(objects.length);
                     this.setStatus('Готово');
                     setTimeout(() => this.showLoading(false), 400);
-                    console.log(`Загружено объектов LEO (только группы): ${objects.length}`);
                     return objects;
                 }
             }
