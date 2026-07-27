@@ -126,60 +126,55 @@
                 top: 5px;
                 left: 5px;
                 max-width: 45%;
-                padding: 6px;
+                padding: 5px;
             }
-            .info h2 { font-size: 13px; }
-            .stats-grid { gap: 3px; }
-            .stat-box { padding: 3px; }
-            .stat-value { font-size: 11px; }
-            .stat-label { font-size: 7px; }
-            .orbital-info { margin-top: 5px; padding: 4px; font-size: 8px; }
-            .orbital-info h3 { font-size: 9px; }
-            .info-box { padding: 3px; font-size: 7px; }
+            .info h2 { font-size: 12px; }
+            .stats-grid { gap: 2px; }
+            .stat-box { padding: 2px; }
+            .stat-value { font-size: 10px; }
+            .stat-label { font-size: 6px; }
+            .orbital-info { margin-top: 3px; padding: 3px; font-size: 7px; }
+            .orbital-info h3 { font-size: 8px; }
+            .info-box { padding: 2px; font-size: 6px; }
 
             .legend {
                 top: 5px;
                 right: 5px;
                 max-width: 45%;
-                padding: 6px;
-                font-size: 9px;
+                padding: 5px;
+                font-size: 8px;
             }
-            .legend .color-dot { width: 8px; height: 8px; }
+            .legend .color-dot { width: 6px; height: 6px; }
 
             .collision-panel {
                 bottom: 5px;
                 left: 5px;
                 max-width: 55%;
-                max-height: 25vh;
-                padding: 6px;
+                max-height: 22vh;
+                padding: 5px;
             }
-            .collision-panel h3 { font-size: 12px; }
-            .collision-alert { font-size: 8px; padding: 4px; }
-            .collision-stats { font-size: 8px; }
+            .collision-panel h3 { font-size: 11px; }
+            .collision-alert { font-size: 7px; padding: 3px; margin: 4px 0; }
+            .collision-stats { font-size: 7px; }
 
             .prediction-time {
                 top: 5px;
-                font-size: 10px;
-                padding: 4px 10px;
-                white-space: nowrap;
+                font-size: 9px;
+                padding: 3px 8px;
             }
 
             .controls {
                 bottom: 5px;
                 right: 5px;
-                padding: 5px 8px;
-                gap: 4px;
+                padding: 4px 6px;
+                gap: 3px;
                 max-width: 40%;
             }
             button {
-                font-size: 10px;
-                padding: 4px 8px;
+                font-size: 9px;
+                padding: 3px 7px;
                 margin: 2px;
-                white-space: nowrap;
             }
-
-            .loading-overlay { padding: 10px; }
-            .progress-bar { width: 150px; height: 5px; }
         }
 
         @media (max-width: 400px) {
@@ -187,8 +182,8 @@
             .legend { max-width: 48%; }
             .collision-panel { max-width: 60%; }
             .controls { max-width: 35%; }
-            button { font-size: 9px; padding: 3px 6px; }
-            .prediction-time { font-size: 9px; }
+            button { font-size: 8px; padding: 2px 5px; }
+            .prediction-time { font-size: 8px; }
         }
     </style>
 </head>
@@ -605,9 +600,10 @@
             function adjustCamera() {
                 if (!plotInstance) return;
                 const width = window.innerWidth;
-                let eyeZ = 1.2;
-                if (width <= 600) eyeZ = 2.5;
-                else if (width <= 1024) eyeZ = 1.8;
+                let eyeZ = 1.2; // десктоп
+                if (width <= 400) eyeZ = 3.2;
+                else if (width <= 600) eyeZ = 3.0;
+                else if (width <= 1024) eyeZ = 2.0;
                 Plotly.relayout(plotInstance, {
                     'scene.camera.eye': { x: 1.5, y: 1.5, z: eyeZ }
                 });
