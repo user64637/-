@@ -213,16 +213,119 @@
         .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #38bdf8, #4ade80); transition: width 0.2s ease; }
 
         @media (max-width: 768px) {
-            .topbar { top: 6px; left: 6px; right: 6px; gap: 5px; }
-            .brand { padding: 5px 9px; }
-            .brand-title { font-size: 12px; }
-            .telemetry-pill { display: none; }
-            .chip-btn { padding: 5px 8px; font-size: 11px; }
-            .left-panel { top: auto; left: 6px; right: 6px; bottom: 58px; width: auto; max-height: 50vh; }
-            .right-panel { top: 46px; left: 6px; right: 6px; width: auto; max-height: 50vh; }
-            .bottombar { bottom: 6px; left: 6px; right: 6px; transform: none; justify-content: space-between; padding: 5px; gap: 4px; }
-            .bottombar button, .bottombar select { padding: 6px 8px; font-size: 11px; flex: 1 0 auto; }
+            .topbar {
+                top: 6px;
+                left: 6px;
+                right: 6px;
+                gap: 6px;
+                flex-wrap: nowrap;
+                align-items: center;
+                justify-content: space-between;
+            }
+            .brand {
+                padding: 5px 8px;
+                gap: 6px;
+                min-width: 0;
+                flex: 0 1 auto;
+            }
+            .brand-title {
+                font-size: 11.5px;
+            }
+            .source-pill {
+                font-size: 9px;
+                padding: 2px 5px;
+                max-width: 82px;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+            .telemetry-pill {
+                display: none;
+            }
+            .top-actions {
+                gap: 4px;
+                flex-shrink: 0;
+            }
+            .chip-btn {
+                padding: 6px 8px;
+                font-size: 11px;
+                border-radius: 8px;
+                white-space: nowrap;
+            }
+
+            .left-panel,
+            .right-panel {
+                top: auto;
+                left: 6px;
+                right: 6px;
+                bottom: 62px;
+                width: auto;
+                max-height: 48vh;
+                padding: 10px;
+                border-radius: 12px;
+            }
+
+            .bottombar {
+                bottom: 6px;
+                left: 6px;
+                right: 6px;
+                transform: none;
+                display: grid;
+                grid-template-columns: 1fr auto 1.15fr 1fr;
+                gap: 4px;
+                padding: 5px;
+                max-width: none;
+                overflow: visible;
+            }
+            .bottombar button,
+            .bottombar select {
+                padding: 7px 4px;
+                font-size: 11px;
+                text-align: center;
+                min-width: 0;
+            }
+
+            #tooltip {
+                max-width: calc(100vw - 16px);
+                font-size: 10.5px;
+            }
         }
+    
+        .help-backdrop {
+            position: fixed; inset: 0; z-index: 60;
+            background: rgba(2, 6, 15, 0.72); backdrop-filter: blur(6px);
+            display: none; align-items: center; justify-content: center; padding: 16px;
+        }
+        .help-backdrop.open { display: flex; }
+        .help-modal {
+            width: min(680px, 100%); max-height: 86vh; overflow-y: auto;
+            background: rgba(8, 15, 31, 0.98); border: 1px solid rgba(56, 189, 248, 0.45);
+            border-radius: 14px; padding: 18px 20px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+            color: var(--text); user-select: text;
+        }
+        .help-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+        .help-title { font-size: 16px; font-weight: 700; color: var(--accent); margin: 0; }
+        .help-close {
+            background: rgba(30, 58, 110, 0.65); color: var(--text);
+            border: 1px solid rgba(96, 165, 250, 0.35); border-radius: 8px;
+            padding: 4px 10px; font-size: 13px; font-weight: 700; cursor: pointer;
+        }
+        .help-close:hover { border-color: var(--accent); background: rgba(56, 189, 248, 0.25); }
+        .help-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+        .help-item {
+            background: rgba(15, 23, 42, 0.78); border: 1px solid rgba(96, 165, 250, 0.2);
+            border-radius: 10px; padding: 10px 12px; font-size: 12px; line-height: 1.45;
+        }
+        .help-item b { display: block; color: #bae6fd; margin-bottom: 3px; font-size: 12.5px; }
+        .help-item span { color: var(--muted); }
+        .help-foot {
+            margin-top: 12px; padding-top: 10px;
+            border-top: 1px solid rgba(148, 163, 184, 0.2);
+            font-size: 11.5px; color: var(--muted); line-height: 1.45;
+        }
+        @media (max-width: 768px) {
+            .help-grid { grid-template-columns: 1fr; }
+        }
+
     </style>
 </head>
 <body>
@@ -245,6 +348,7 @@
             <button class="chip-btn active" id="btnLeftPanel" type="button">Угрозы</button>
             <button class="chip-btn active" id="btnRightPanel" type="button">Фильтры</button>
             <button class="chip-btn" id="btnResetCam" type="button">Сброс</button>
+            <button class="chip-btn" id="btnHelp" type="button" title="Справка по функционалу сайта">?</button>
         </div>
     </div>
 
@@ -274,16 +378,16 @@
         </div>
         <div>
             <div class="section-title">
-                <span>Угрозы ≤ 50 км (2 ч)</span>
+                <span>Опасные сближения ≤ 25 км (2 ч)</span>
                 <span style="display:flex;gap:4px;">
-                    <button class="chip-btn" id="btnCsv" type="button" style="padding:2px 6px;font-size:10px;" title="Экспорт отчёта в CSV">CSV</button>
+                    <button class="chip-btn" id="btnCsv" type="button" style="padding:2px 6px;font-size:10px;" title="Экспорт отчёта в Excel">Excel</button>
                     <button class="chip-btn" id="btnRescan" type="button" style="padding:2px 6px;font-size:10px;">Пересчёт</button>
                 </span>
             </div>
             <div class="threat-summary">
                 <button class="t-btn t-all active" id="filterAll" type="button"><b id="allThreatCount">0</b>Все</button>
-                <button class="t-btn t-crit" id="filterCrit" type="button"><b id="criticalCount">0</b>&lt;20 км</button>
-                <button class="t-btn t-high" id="filterHigh" type="button"><b id="highCount">0</b>20–50 км</button>
+                <button class="t-btn t-crit" id="filterCrit" type="button"><b id="criticalCount">0</b>&lt;10 км</button>
+                <button class="t-btn t-high" id="filterHigh" type="button"><b id="highCount">0</b>10–25 км</button>
             </div>
         </div>
         <div class="threat-meta" id="threatMeta">Ожидание расчёта орбит...</div>
@@ -351,6 +455,27 @@
         <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
     </div>
 
+
+    <div class="help-backdrop" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+        <div class="help-modal">
+            <div class="help-head">
+                <h2 class="help-title" id="helpTitle">Справка по функционалу карты угроз LEO</h2>
+                <button class="help-close" id="btnCloseHelp" type="button" aria-label="Закрыть справку">✕</button>
+            </div>
+            <div class="help-grid">
+                <div class="help-item"><b>Верхняя телеметрия</b><span>Показывает размер базы TLE, число объектов на экране, эпоху данных, время скрининга (мс) и текущий FPS.</span></div>
+                <div class="help-item"><b>Угрозы и фильтры (&lt;10 / 10–25 км)</b><span>Список сближений на 2 ч вперёд с сортировкой по времени. Клик по карточке фокусирует камеру и подсвечивает орбиты пары.</span></div>
+                <div class="help-item"><b>Поиск по имени / NORAD</b><span>Быстрый поиск спутника или обломка с автодополнением, выделением орбиты и автофокусом.</span></div>
+                <div class="help-item"><b>Excel (экспорт отчёта)</b><span>Выгружает найденные сближения в таблицу .xls (дистанция, ΔV, время до сближения, высота, NORAD).</span></div>
+                <div class="help-item"><b>Типы и лимит точек</b><span>Включение/отключение КА, обломков и ступеней РН; лимиты 2K / 6K / 12K / Все для баланса FPS на ПК и телефоне.</span></div>
+                <div class="help-item"><b>Профиль высот и время</b><span>Гистограмма распределения LEO (200–2000 км). Внизу: Пуск/Пауза, ускорение 1×–600×, показ угроз и Обновить.</span></div>
+            </div>
+            <div class="help-foot">
+                <b>Управление:</b> перетаскивание — вращение глобуса, колёсико / щипок — масштаб, <b>Сброс</b> — вернуть камеру и снять выделение. На телефонах панели открываются по одной внизу экрана.
+            </div>
+        </div>
+    </div>
+
     <script>
     (() => {
         'use strict';
@@ -360,14 +485,17 @@
         const DEG2RAD = Math.PI / 180;
         const TWO_PI = Math.PI * 2;
         const HORIZON_SEC = 7200;
-        const SCREEN_DIST_KM = 50;
+        const SCREEN_DIST_KM = 25;
+        const CRIT_DIST_KM = 10;
+        const MIN_REL_VEL_KMS = 0.25;
         const MAX_DISPLAY_THREATS = 12;
         const TYPE_SAT = 0, TYPE_DEB = 1, TYPE_RB = 2;
-        const IS_MOBILE = window.innerWidth <= 768 || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+        const isMobileViewport = () => window.innerWidth <= 768 || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+        let IS_MOBILE = isMobileViewport();
 
         let catalog = [];
         let displayIndices = [];
-        let displayLimit = IS_MOBILE ? 2000 : 6000;
+        let displayLimit = isMobileViewport() ? 2000 : 6000;
         let showTypes = { 0: true, 1: true, 2: true };
         let showThreats = true, showOrbits = true;
         let threatFilter = 'all';
@@ -388,12 +516,17 @@
         let selectedThreatIdx = -1, hoveredObjIdx = -1, hoveredThreatIdx = -1, searchedObjIdx = -1;
 
         const cam = {
-            yaw: 0.78, pitch: 0.42, dist: IS_MOBILE ? 3.9 : 3.1,
-            tYaw: 0.78, tPitch: 0.42, tDist: IS_MOBILE ? 3.9 : 3.1,
+            yaw: 0.78, pitch: 0.42, dist: isMobileViewport() ? 3.9 : 3.1,
+            tYaw: 0.78, tPitch: 0.42, tDist: isMobileViewport() ? 3.9 : 3.1,
             vYaw: 0, vPitch: 0, eye: [0, 0, 0], vp: new Float32Array(16), dirty: true
         };
 
-        let gl = null, glState = null;
+        let gl = null, glState = null, contextLost = false;
+        let orbitBuffersDirty = true, activeOrbitVbos = [];
+        const PICK_CELL_PX = 28;
+        let pickGrid = new Map();
+        let pickScreenX = new Float32Array(0), pickScreenY = new Float32Array(0), pickScreenOcc = new Uint8Array(0);
+        let pickGridDirty = true;
         const glCanvas = document.getElementById('glCanvas');
         const uiCanvas = document.getElementById('uiCanvas');
         const uiCtx = uiCanvas.getContext('2d');
@@ -651,7 +784,7 @@
                     if (o2.r > maxR) break;
                     if (idx1 === idx2) continue;
                     const a = idx1 < idx2 ? idx1 : idx2, b = idx1 < idx2 ? idx2 : idx1;
-                    const key = a * 1048576 + b;
+                    const key = a + ':' + b;
                     if (seenPairs.has(key)) continue;
                     seenPairs.add(key);
 
@@ -662,11 +795,22 @@
 
                     evalPosKm(o1, hit.t, tmp1);
                     evalPosKm(o2, hit.t, tmp2);
-                    const isCrit = hit.dist < 20;
+                    const sameConstellation = (
+                        (o1.name.startsWith('STARLINK-') && o2.name.startsWith('STARLINK-')) ||
+                        (o1.name.startsWith('ONEWEB-') && o2.name.startsWith('ONEWEB-')) ||
+                        (o1.name.startsWith('KUIPER-') && o2.name.startsWith('KUIPER-'))
+                    ) && Math.abs(o1.incDeg - o2.incDeg) < 0.8 && Math.abs(o1.raanDeg - o2.raanDeg) < 3.0;
+                    if (sameConstellation && hit.dist > 3.0) continue;
+
+                    const involvesActiveOrStation = (o1.type === TYPE_SAT || o2.type === TYPE_SAT || o1.important || o2.important);
+                    const isCrit = (hit.dist < CRIT_DIST_KM) && (involvesActiveOrStation || relV >= MIN_REL_VEL_KMS);
+                    if (!involvesActiveOrStation && hit.dist >= CRIT_DIST_KM && relV < 4.0) continue;
+
                     const entry = {
                         idx1, idx2, o1, o2, dist: hit.dist, tSec: hit.t,
                         dtMin: Math.max(0, (hit.t - simTimeOffsetSec) / 60),
                         relV, level: isCrit ? 3 : 2,
+                        riskLabel: isCrit ? 'Критич.' : 'Высокий',
                         p1: [tmp1[0], tmp1[1], tmp1[2]],
                         p2: [tmp2[0], tmp2[1], tmp2[2]],
                         mid: [(tmp1[0] + tmp2[0]) * 0.5, (tmp1[1] + tmp2[1]) * 0.5, (tmp1[2] + tmp2[2]) * 0.5]
@@ -695,34 +839,65 @@
             };
 
             selectedThreatIdx = -1;
+            orbitBuffersDirty = true;
             updateThreatUI();
             overlayNeedsRedraw = true;
         }
 
-        function exportCSV() {
+        function exportExcel() {
             const list = threats.allList;
             if (!list.length) return;
-            const num = (v, d) => v.toFixed(d).replace('.', ',');
-            const rows = [
-                '№;Уровень;Через (мин);Объект 1;NORAD 1;Объект 2;NORAD 2;Дистанция (км);dV (км/с);Высота (км)'
+            const escXml = s => String(s == null ? '' : s)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
+            const headers = [
+                '№', 'Уровень', 'Риск', 'Через (мин)', 'Объект 1', 'NORAD 1',
+                'Объект 2', 'NORAD 2', 'Дистанция (км)', 'dV (км/с)', 'Высота (км)'
             ];
+            let rowsXml = '<Row>' + headers.map(h =>
+                `<Cell ss:StyleID="hdr"><Data ss:Type="String">${escXml(h)}</Data></Cell>`
+            ).join('') + '</Row>';
             list.forEach((th, i) => {
-                const lvl = th.level === 3 ? '<20 км' : '20-50 км';
-                const n1 = `"${th.o1.name.replace(/"/g, '""')}"`;
-                const n2 = `"${th.o2.name.replace(/"/g, '""')}"`;
-                rows.push([
-                    i + 1, lvl, num(th.dtMin, 1),
-                    n1, th.o1.id, n2, th.o2.id,
-                    num(th.dist, 2), num(th.relV, 2), Math.round(th.o1.alt)
-                ].join(';'));
+                const lvl = th.level === 3 ? '<10 км' : '10–25 км';
+                const risk = th.riskLabel || (th.level === 3 ? 'Критич.' : 'Высокий');
+                rowsXml += '<Row>' +
+                    `<Cell><Data ss:Type="Number">${i + 1}</Data></Cell>` +
+                    `<Cell><Data ss:Type="String">${escXml(lvl)}</Data></Cell>` +
+                    `<Cell><Data ss:Type="String">${escXml(risk)}</Data></Cell>` +
+                    `<Cell><Data ss:Type="Number">${th.dtMin.toFixed(1)}</Data></Cell>` +
+                    `<Cell><Data ss:Type="String">${escXml(th.o1.name)}</Data></Cell>` +
+                    `<Cell><Data ss:Type="Number">${th.o1.id}</Data></Cell>` +
+                    `<Cell><Data ss:Type="String">${escXml(th.o2.name)}</Data></Cell>` +
+                    `<Cell><Data ss:Type="Number">${th.o2.id}</Data></Cell>` +
+                    `<Cell><Data ss:Type="Number">${th.dist.toFixed(2)}</Data></Cell>` +
+                    `<Cell><Data ss:Type="Number">${th.relV.toFixed(2)}</Data></Cell>` +
+                    `<Cell><Data ss:Type="Number">${Math.round(th.o1.alt)}</Data></Cell>` +
+                    '</Row>';
             });
-            const blob = new Blob(['\uFEFF' + rows.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+            const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+          xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">
+  <Styles>
+    <Style ss:ID="hdr">
+      <Font ss:Bold="1"/>
+      <Interior ss:Color="#DCE6F1" ss:Pattern="Solid"/>
+    </Style>
+  </Styles>
+  <Worksheet ss:Name="Опасные сближения">
+    <Table>${rowsXml}</Table>
+  </Worksheet>
+</Workbook>`;
+            const blob = new Blob([xml], { type: 'application/vnd.ms-excel;charset=utf-8;' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = `leo_threats_${new Date().toISOString().slice(0, 10)}.csv`;
+            a.download = `leo_threats_${new Date().toISOString().slice(0, 10)}.xls`;
+            document.body.appendChild(a);
             a.click();
-            URL.revokeObjectURL(url);
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
         }
 
         function drawAltHistogram() {
@@ -755,7 +930,7 @@
             ctx.fillStyle = '#93a7c7';
             ctx.font = '9px system-ui, sans-serif';
             ctx.textAlign = 'left'; ctx.fillText('200 км', 4, h - 4);
-            ctx.textAlign = 'center'; ctx.fillText('550 (Starlink)', w * 0.25, h - 4);
+            ctx.textAlign = 'center'; ctx.fillText('550 (LEO)', w * 0.25, h - 4);
             ctx.textAlign = 'center'; ctx.fillText('800 (мусор)', w * 0.60, h - 4);
             ctx.textAlign = 'right'; ctx.fillText('2000', w - 4, h - 4);
         }
@@ -842,6 +1017,9 @@
             colorBufferData = new Float32Array(count * 3);
             sizeBufferData = new Float32Array(count);
             lastPointPositions = new Float32Array(count * 3);
+            pickScreenX = new Float32Array(count);
+            pickScreenY = new Float32Array(count);
+            pickScreenOcc = new Uint8Array(count);
 
             for (let k = 0; k < count; k++) {
                 const idx = displayIndices[k];
@@ -853,11 +1031,13 @@
                 else { colorBufferData[c3] = 0.97; colorBufferData[c3+1] = 0.44; colorBufferData[c3+2] = 0.44; sizeBufferData[k] = 2.6; }
             }
             updatePositionsBuffer();
-            if (gl && glState) {
+            if (gl && glState && !contextLost) {
                 gl.bindBuffer(gl.ARRAY_BUFFER, glState.ptsColorBuf); gl.bufferData(gl.ARRAY_BUFFER, colorBufferData, gl.STATIC_DRAW);
                 gl.bindBuffer(gl.ARRAY_BUFFER, glState.ptsSizeBuf); gl.bufferData(gl.ARRAY_BUFFER, sizeBufferData, gl.STATIC_DRAW);
                 gl.bindBuffer(gl.ARRAY_BUFFER, glState.ptsPosBuf); gl.bufferData(gl.ARRAY_BUFFER, pointsBufferData, gl.DYNAMIC_DRAW);
             }
+            pickGridDirty = true;
+            orbitBuffersDirty = true;
             updateDisplayedStats();
             if (rescanThreats) runScreening();
             sceneNeedsRedraw = true; overlayNeedsRedraw = true;
@@ -874,10 +1054,11 @@
                 pointsBufferData[c3+1] = lastPointPositions[c3+1] = y;
                 pointsBufferData[c3+2] = lastPointPositions[c3+2] = z;
             }
-            if (gl && glState && count > 0) {
+            if (gl && glState && !contextLost && count > 0) {
                 gl.bindBuffer(gl.ARRAY_BUFFER, glState.ptsPosBuf);
                 gl.bufferSubData(gl.ARRAY_BUFFER, 0, pointsBufferData);
             }
+            pickGridDirty = true;
         }
 
         function compileShader(type, src) {
@@ -897,6 +1078,48 @@
             const lon = (12 - utcH) * 15 * DEG2RAD;
             const decl = -23.44 * DEG2RAD * Math.cos(TWO_PI * (d.getUTCMonth() * 30 + d.getUTCDate() + 10) / 365);
             return [Math.cos(decl) * Math.cos(lon), Math.cos(decl) * Math.sin(lon), Math.sin(decl)];
+        }
+
+        function createOrbitRingVBO(o, segs = 96) {
+            const rN = o.r * INV_EARTH_R;
+            const verts = new Float32Array((segs + 1) * 3);
+            for (let i = 0; i <= segs; i++) {
+                const u = TWO_PI * i / segs, cu = Math.cos(u), su = Math.sin(u);
+                verts[i * 3] = rN * (cu * o.px + su * o.qx);
+                verts[i * 3 + 1] = rN * (cu * o.py + su * o.qy);
+                verts[i * 3 + 2] = rN * (cu * o.pz + su * o.qz);
+            }
+            const buf = gl.createBuffer();
+            gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+            gl.bufferData(gl.ARRAY_BUFFER, verts, gl.STATIC_DRAW);
+            return { buf, count: segs + 1 };
+        }
+
+        function clearOrbitVBOs() {
+            if (!gl) { activeOrbitVbos = []; return; }
+            for (const item of activeOrbitVbos) {
+                if (item && item.buf) gl.deleteBuffer(item.buf);
+            }
+            activeOrbitVbos = [];
+        }
+
+        function rebuildOrbitVBOs() {
+            clearOrbitVBOs();
+            if (!gl || !glState || contextLost || !showOrbits) {
+                orbitBuffersDirty = false;
+                return;
+            }
+            if (searchedObjIdx >= 0 && searchedObjIdx < catalog.length) {
+                const vbo = createOrbitRingVBO(catalog[searchedObjIdx]);
+                activeOrbitVbos.push({ ...vbo, color: [0.99, 0.88, 0.28, 0.88] });
+            }
+            const activeList = getActiveThreats();
+            if (showThreats && selectedThreatIdx >= 0 && selectedThreatIdx < activeList.length) {
+                const th = activeList[selectedThreatIdx];
+                activeOrbitVbos.push({ ...createOrbitRingVBO(th.o1), color: [0.22, 0.74, 0.97, 0.88] });
+                activeOrbitVbos.push({ ...createOrbitRingVBO(th.o2), color: [0.98, 0.45, 0.09, 0.88] });
+            }
+            orbitBuffersDirty = false;
         }
 
         function initWebGL() {
@@ -932,7 +1155,11 @@
                 `precision mediump float; varying float vAlpha;
                  void main(){ vec2 c=gl_PointCoord-vec2(0.5); if(dot(c,c)>0.25)discard; gl_FragColor=vec4(0.85,0.91,1.0,vAlpha); }`
             );
-            if (!earthProg || !ptsProg || !starProg) return false;
+            const orbitProg = linkProgram(
+                `attribute vec3 aPos; uniform mat4 uVP; void main(){ gl_Position=uVP*vec4(aPos,1.0); }`,
+                `precision mediump float; uniform vec4 uColor; void main(){ gl_FragColor=uColor; }`
+            );
+            if (!earthProg || !ptsProg || !starProg || !orbitProg) return false;
 
             const stacks = 28, slices = 44, eVerts = [], eIdx = [];
             for (let i = 0; i <= stacks; i++) {
@@ -963,11 +1190,40 @@
                 ptsPosBuf: gl.createBuffer(), ptsColorBuf: gl.createBuffer(), ptsSizeBuf: gl.createBuffer(),
                 starProg, starLocPos: gl.getAttribLocation(starProg,'aPos'), starLocAlpha: gl.getAttribLocation(starProg,'aAlpha'),
                 starLocVP: gl.getUniformLocation(starProg,'uVP'), starLocDpr: gl.getUniformLocation(starProg,'uDpr'),
-                starPosBuf, starAlpBuf, starN
+                starPosBuf, starAlpBuf, starN,
+                orbitProg, orbitLocPos: gl.getAttribLocation(orbitProg,'aPos'), orbitLocVP: gl.getUniformLocation(orbitProg,'uVP'), orbitLocColor: gl.getUniformLocation(orbitProg,'uColor')
             };
+
             gl.enable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+            contextLost = false;
+            orbitBuffersDirty = true;
+            if (pointsBufferData.length > 0) {
+                gl.bindBuffer(gl.ARRAY_BUFFER, glState.ptsColorBuf); gl.bufferData(gl.ARRAY_BUFFER, colorBufferData, gl.STATIC_DRAW);
+                gl.bindBuffer(gl.ARRAY_BUFFER, glState.ptsSizeBuf); gl.bufferData(gl.ARRAY_BUFFER, sizeBufferData, gl.STATIC_DRAW);
+                gl.bindBuffer(gl.ARRAY_BUFFER, glState.ptsPosBuf); gl.bufferData(gl.ARRAY_BUFFER, pointsBufferData, gl.DYNAMIC_DRAW);
+            }
             return true;
         }
+
+        glCanvas.addEventListener('webglcontextlost', e => {
+            e.preventDefault();
+            contextLost = true;
+            activeOrbitVbos = [];
+            const pill = document.getElementById('sourcePill');
+            if (pill) { pill.textContent = 'WebGL пауза'; pill.classList.add('offline'); }
+        }, false);
+
+        glCanvas.addEventListener('webglcontextrestored', () => {
+            initWebGL();
+            resize();
+            sceneNeedsRedraw = true;
+            overlayNeedsRedraw = true;
+            const pill = document.getElementById('sourcePill');
+            if (pill && catalog.length) {
+                pill.textContent = 'Celestrak live (TLE)';
+                pill.classList.remove('offline');
+            }
+        }, false);
 
         function updateCameraMatrix() {
             const cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch), cy = Math.cos(cam.yaw), sy = Math.sin(cam.yaw);
@@ -986,6 +1242,7 @@
             vp[2]=p10*v2; vp[6]=p10*v6; vp[10]=p10*v10; vp[14]=p10*v14+p14;
             vp[3]=p11*v2; vp[7]=p11*v6; vp[11]=p11*v10; vp[15]=p11*v14;
             cam.dirty = false;
+            pickGridDirty = true;
         }
 
         function projectToScreen(x, y, z) {
@@ -1001,8 +1258,43 @@
             return (cx*cx+cy*cy+cz*cz) < 0.985;
         }
 
+        
+        function rebuildPickGrid() {
+            pickGrid.clear();
+            const count = displayIndices.length;
+            if (pickScreenX.length !== count) {
+                pickScreenX = new Float32Array(count);
+                pickScreenY = new Float32Array(count);
+                pickScreenOcc = new Uint8Array(count);
+            }
+            const vp = cam.vp;
+            for (let k = 0; k < count; k++) {
+                const c3 = k * 3;
+                const x = lastPointPositions[c3], y = lastPointPositions[c3 + 1], z = lastPointPositions[c3 + 2];
+                const cw = vp[3] * x + vp[7] * y + vp[11] * z + vp[15];
+                if (cw <= 0.001) { pickScreenOcc[k] = 2; continue; }
+                const sx = ((vp[0] * x + vp[4] * y + vp[8] * z + vp[12]) / cw * 0.5 + 0.5) * cssW;
+                const sy = (0.5 - (vp[1] * x + vp[5] * y + vp[9] * z + vp[13]) / cw * 0.5) * cssH;
+                pickScreenX[k] = sx;
+                pickScreenY[k] = sy;
+                if (sx < 0 || sx >= cssW || sy < 0 || sy >= cssH || isOccludedByEarth(x, y, z)) {
+                    pickScreenOcc[k] = 2;
+                    continue;
+                }
+                pickScreenOcc[k] = 0;
+                const gx = Math.floor(sx / PICK_CELL_PX);
+                const gy = Math.floor(sy / PICK_CELL_PX);
+                const key = (gx << 16) ^ gy;
+                let bucket = pickGrid.get(key);
+                if (!bucket) { bucket = []; pickGrid.set(key, bucket); }
+                bucket.push(k);
+            }
+            pickGridDirty = false;
+        }
+
         function renderWebGL() {
-            if (!gl || !glState) return;
+            if (!gl || !glState || contextLost) return;
+            if (orbitBuffersDirty) rebuildOrbitVBOs();
             const sun = getSunDirUTC();
             gl.viewport(0, 0, glCanvas.width, glCanvas.height);
             gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
@@ -1019,7 +1311,20 @@
             gl.bindBuffer(gl.ARRAY_BUFFER, glState.earthPosBuf); gl.enableVertexAttribArray(glState.earthLocPos); gl.vertexAttribPointer(glState.earthLocPos,3,gl.FLOAT,false,0,0);
             gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, glState.earthIdxBuf); gl.drawElements(gl.TRIANGLES, glState.earthIdxCount, gl.UNSIGNED_SHORT, 0);
 
+            if (activeOrbitVbos.length > 0) {
+                gl.depthMask(false);
+                gl.useProgram(glState.orbitProg);
+                gl.uniformMatrix4fv(glState.orbitLocVP, false, cam.vp);
+                gl.enableVertexAttribArray(glState.orbitLocPos);
+                for (const item of activeOrbitVbos) {
+                    gl.uniform4fv(glState.orbitLocColor, item.color);
+                    gl.bindBuffer(gl.ARRAY_BUFFER, item.buf);
+                    gl.vertexAttribPointer(glState.orbitLocPos, 3, gl.FLOAT, false, 0, 0);
+                    gl.drawArrays(gl.LINE_STRIP, 0, item.count);
+                }
+            }
             if (displayIndices.length > 0) {
+                gl.depthMask(true);
                 gl.useProgram(glState.ptsProg);
                 gl.uniformMatrix4fv(glState.ptsLocVP, false, cam.vp); gl.uniform1f(glState.ptsLocDpr, dpr);
                 gl.bindBuffer(gl.ARRAY_BUFFER, glState.ptsPosBuf); gl.enableVertexAttribArray(glState.ptsLocPos); gl.vertexAttribPointer(glState.ptsLocPos,3,gl.FLOAT,false,0,0);
@@ -1054,7 +1359,6 @@
 
             if (searchedObjIdx >= 0 && searchedObjIdx < catalog.length && showOrbits) {
                 const so = catalog[searchedObjIdx];
-                drawOrbitRing(so, '#fde047', 1.6);
                 const tmp = new Float64Array(3);
                 evalPosKm(so, simTimeOffsetSec, tmp);
                 const s = projectToScreen(tmp[0]*INV_EARTH_R, tmp[1]*INV_EARTH_R, tmp[2]*INV_EARTH_R);
@@ -1071,7 +1375,6 @@
             const activeList = getActiveThreats();
             if (showThreats && showOrbits && selectedThreatIdx >= 0 && selectedThreatIdx < activeList.length) {
                 const th = activeList[selectedThreatIdx];
-                drawOrbitRing(th.o1, '#38bdf8', 1.6); drawOrbitRing(th.o2, '#f97316', 1.6);
                 const s1 = projectToScreen(th.p1[0]*INV_EARTH_R, th.p1[1]*INV_EARTH_R, th.p1[2]*INV_EARTH_R);
                 const s2 = projectToScreen(th.p2[0]*INV_EARTH_R, th.p2[1]*INV_EARTH_R, th.p2[2]*INV_EARTH_R);
                 if (s1 && s2) { ctx.save(); ctx.strokeStyle='#fff'; ctx.lineWidth=1.5; ctx.setLineDash([4,3]); ctx.beginPath(); ctx.moveTo(s1.x,s1.y); ctx.lineTo(s2.x,s2.y); ctx.stroke(); ctx.restore(); }
@@ -1103,9 +1406,10 @@
 
         function resize() {
             cssW = window.innerWidth; cssH = window.innerHeight; dpr = Math.min(window.devicePixelRatio || 1, 2);
+            IS_MOBILE = isMobileViewport();
             glCanvas.width = Math.max(1, Math.floor(cssW*dpr)); glCanvas.height = Math.max(1, Math.floor(cssH*dpr));
             uiCanvas.width = glCanvas.width; uiCanvas.height = glCanvas.height;
-            cam.dirty = true; sceneNeedsRedraw = true; overlayNeedsRedraw = true;
+            cam.dirty = true; pickGridDirty = true; sceneNeedsRedraw = true; overlayNeedsRedraw = true;
         }
         window.addEventListener('resize', resize);
 
@@ -1121,7 +1425,7 @@
             document.getElementById('filterHigh').classList.toggle('active', threatFilter === 'high');
 
             const tStr = threats.timestamp ? threats.timestamp.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit',second:'2-digit'}) : '—';
-            const modeLbl = threatFilter === 'crit' ? 'только &lt;20 км' : threatFilter === 'high' ? 'только 20–50 км' : 'все ≤50 км';
+            const modeLbl = threatFilter === 'crit' ? 'только &lt;10 км' : threatFilter === 'high' ? 'только 10–25 км' : 'все ≤25 км';
             document.getElementById('threatMeta').innerHTML =
                 `Расчёт: <b>${threats.computeMs.toFixed(1)} мс</b> · по <b>${formatNum(displayIndices.length)}</b> об.<br>` +
                 `Фильтр: <b>${modeLbl}</b> · по времени · ${tStr}`;
@@ -1133,7 +1437,7 @@
             }
             listEl.innerHTML = activeList.map((th, i) => {
                 const lvlCls = th.level === 3 ? 'lvl-crit' : 'lvl-high';
-                const badge = th.level === 3 ? '&lt;20 км' : '20–50 км';
+                const badge = th.level === 3 ? '&lt;10 км' : '10–25 км';
                 const badgeCol = th.level === 3 ? '#f87171' : '#fb923c';
                 const dStr = th.dtMin < 1 ? '&lt;1 мин' : th.dtMin < 60 ? Math.round(th.dtMin) + ' мин' : (th.dtMin / 60).toFixed(1) + ' ч';
                 return `<div class="threat-card ${lvlCls}${i === selectedThreatIdx ? ' selected' : ''}" data-idx="${i}">
@@ -1148,6 +1452,7 @@
         function setThreatFilter(mode) {
             threatFilter = (threatFilter === mode && mode !== 'all') ? 'all' : mode;
             selectedThreatIdx = -1;
+            orbitBuffersDirty = true;
             if (!showThreats) {
                 showThreats = true;
                 document.getElementById('btnThreats').classList.add('active');
@@ -1160,11 +1465,15 @@
             const activeList = getActiveThreats();
             if (idx < 0 || idx >= activeList.length) return;
             selectedThreatIdx = idx;
+            orbitBuffersDirty = true;
             const m = activeList[idx].mid;
             cam.tYaw = Math.atan2(m[1], m[0]); cam.tPitch = Math.atan2(m[2], Math.hypot(m[0], m[1]));
             cam.tDist = Math.min(cam.tDist, IS_MOBILE ? 2.85 : 2.35); cam.vYaw = 0; cam.vPitch = 0;
             updateThreatUI(); overlayNeedsRedraw = true;
-            if (IS_MOBILE) { document.getElementById('leftPanel').classList.add('hidden'); document.getElementById('btnLeftPanel').classList.remove('active'); }
+            if (window.innerWidth <= 768) {
+                document.getElementById('leftPanel').classList.add('hidden');
+                document.getElementById('btnLeftPanel').classList.remove('active');
+            }
         }
 
         function selectObjectByIndex(found) {
@@ -1298,14 +1607,10 @@
             countEl.textContent = 'Загружено: 0 объектов';
 
             const groups = [
-                'stations',
                 'cosmos-2251-debris',
                 'iridium-33-debris',
                 'fengyun-1c-debris',
                 'cosmos-1408-debris',
-                '1999-067',
-                'last-30-days',
-                'visual',
                 'active'
             ];
 
@@ -1388,17 +1693,29 @@
                     const th = activeList[bestT];
                     const col = th.level === 3 ? '#f87171' : '#fb923c';
                     const dStr = th.dtMin < 1 ? '&lt;1 мин' : th.dtMin < 60 ? Math.round(th.dtMin) + ' мин' : (th.dtMin / 60).toFixed(1) + ' ч';
-                    showTooltip(px, py, `<b style="color:${col}">Угроза #${bestT+1} (${th.level===3?'&lt;20 км':'20–50 км'}) · через ${dStr}</b><br>${esc(th.o1.name)} ↔ ${esc(th.o2.name)}<br>Дист.: <b>${th.dist.toFixed(1)} км</b> · ΔV: <b>${th.relV.toFixed(2)} км/с</b>`);
+                    showTooltip(px, py, `<b style="color:${col}">Угроза #${bestT+1} (${th.level===3?'&lt;10 км':'10–25 км'}) · через ${dStr}</b><br>${esc(th.o1.name)} ↔ ${esc(th.o2.name)}<br>Дист.: <b>${th.dist.toFixed(1)} км</b> · ΔV: <b>${th.relV.toFixed(2)} км/с</b>`);
                     overlayNeedsRedraw = true; return;
                 }
             } else {
                 hoveredThreatIdx = -1;
             }
-            let bestO = -1, bestD = isClick ? 16 : 12;
-            for (let k = 0; k < displayIndices.length; k++) {
-                const c3 = k*3, x=lastPointPositions[c3], y=lastPointPositions[c3+1], z=lastPointPositions[c3+2];
-                const s = projectToScreen(x,y,z); if (!s) continue;
-                const d = Math.hypot(s.x-px, s.y-py); if (d < bestD && !isOccludedByEarth(x,y,z)) { bestD = d; bestO = displayIndices[k]; }
+            if (pickGridDirty) rebuildPickGrid();
+            const maxR = isClick ? 16 : 12, maxRSq = maxR * maxR;
+            const gx0 = Math.floor((px - maxR) / PICK_CELL_PX), gx1 = Math.floor((px + maxR) / PICK_CELL_PX);
+            const gy0 = Math.floor((py - maxR) / PICK_CELL_PX), gy1 = Math.floor((py + maxR) / PICK_CELL_PX);
+            let bestO = -1, bestDSq = maxRSq;
+            for (let gx = gx0; gx <= gx1; gx++) {
+                for (let gy = gy0; gy <= gy1; gy++) {
+                    const bucket = pickGrid.get((gx << 16) ^ gy);
+                    if (!bucket) continue;
+                    for (let bi = 0; bi < bucket.length; bi++) {
+                        const k = bucket[bi];
+                        if (pickScreenOcc[k] !== 0) continue;
+                        const dx = pickScreenX[k] - px, dy = pickScreenY[k] - py;
+                        const dSq = dx * dx + dy * dy;
+                        if (dSq < bestDSq) { bestDSq = dSq; bestO = displayIndices[k]; }
+                    }
+                }
             }
             hoveredObjIdx = bestO;
             if (bestO >= 0) {
@@ -1443,11 +1760,11 @@
             }
             const dY = cam.tYaw-cam.yaw, dP = cam.tPitch-cam.pitch, dD = cam.tDist-cam.dist;
             if (Math.abs(dY)>0.0004 || Math.abs(dP)>0.0004 || Math.abs(dD)>0.0004) {
-                cam.yaw += dY*0.2; cam.pitch += dP*0.2; cam.dist += dD*0.2; cam.dirty = true; sceneNeedsRedraw = true; overlayNeedsRedraw = true;
+                cam.yaw += dY*0.2; cam.pitch += dP*0.2; cam.dist += dD*0.2; cam.dirty = true; pickGridDirty = true; sceneNeedsRedraw = true; overlayNeedsRedraw = true;
             }
             if (playing && catalog.length) { simTimeOffsetSec += dt*speedMultiplier; updatePositionsBuffer(); sceneNeedsRedraw = true; overlayNeedsRedraw = true; }
             if (cam.dirty) updateCameraMatrix();
-            if (sceneNeedsRedraw) {
+            if (sceneNeedsRedraw || orbitBuffersDirty) {
                 renderWebGL(); sceneNeedsRedraw = false; overlayNeedsRedraw = true; fpsFrames++; fpsAccum += dt;
                 if (fpsAccum >= 0.6) { document.getElementById('telFps').textContent = Math.round(fpsFrames/fpsAccum); fpsFrames = 0; fpsAccum = 0; }
             }
@@ -1461,14 +1778,28 @@
             const lp = document.getElementById('leftPanel'), rp = document.getElementById('rightPanel');
             const bl = document.getElementById('btnLeftPanel'), br = document.getElementById('btnRightPanel');
             if (IS_MOBILE) { lp.classList.add('hidden'); rp.classList.add('hidden'); bl.classList.remove('active'); br.classList.remove('active'); }
-            bl.addEventListener('click', () => { const h = lp.classList.toggle('hidden'); bl.classList.toggle('active', !h); if (IS_MOBILE && !h) { rp.classList.add('hidden'); br.classList.remove('active'); } });
-            br.addEventListener('click', () => { const h = rp.classList.toggle('hidden'); br.classList.toggle('active', !h); if (IS_MOBILE && !h) { lp.classList.add('hidden'); bl.classList.remove('active'); } });
-            document.getElementById('btnResetCam').addEventListener('click', () => { cam.tYaw=0.78; cam.tPitch=0.42; cam.tDist=IS_MOBILE?3.9:3.1; cam.vYaw=0; cam.vPitch=0; selectedThreatIdx=-1; searchedObjIdx=-1; document.getElementById('searchResult').style.display='none'; updateThreatUI(); rebuildDisplayBuffer(false); overlayNeedsRedraw=true; });
+            bl.addEventListener('click', () => {
+                const h = lp.classList.toggle('hidden');
+                bl.classList.toggle('active', !h);
+                if (isMobileViewport() && !h) {
+                    rp.classList.add('hidden');
+                    br.classList.remove('active');
+                }
+            });
+            br.addEventListener('click', () => {
+                const h = rp.classList.toggle('hidden');
+                br.classList.toggle('active', !h);
+                if (isMobileViewport() && !h) {
+                    lp.classList.add('hidden');
+                    bl.classList.remove('active');
+                }
+            });
+            document.getElementById('btnResetCam').addEventListener('click', () => { cam.tYaw=0.78; cam.tPitch=0.42; cam.tDist=isMobileViewport()?3.9:3.1; cam.vYaw=0; cam.vPitch=0; selectedThreatIdx=-1; searchedObjIdx=-1; document.getElementById('searchResult').style.display='none'; updateThreatUI(); rebuildDisplayBuffer(false); overlayNeedsRedraw=true; });
             const bp = document.getElementById('btnPlay'); bp.addEventListener('click', () => { playing=!playing; bp.textContent=playing?'⏸ Пауза':'▶ Пуск'; bp.classList.toggle('active', playing); });
             document.getElementById('speedSelect').addEventListener('change', e => { speedMultiplier = parseFloat(e.target.value) || 120; });
             const bt = document.getElementById('btnThreats'); bt.addEventListener('click', () => { showThreats=!showThreats; bt.classList.toggle('active', showThreats); overlayNeedsRedraw=true; });
             document.getElementById('btnRescan').addEventListener('click', () => { runScreening(); overlayNeedsRedraw=true; });
-            document.getElementById('btnCsv').addEventListener('click', exportCSV);
+            document.getElementById('btnCsv').addEventListener('click', exportExcel);
             document.getElementById('btnReload').addEventListener('click', loadCatalog);
 
             document.getElementById('btnSearch').addEventListener('click', runSearch);
@@ -1483,11 +1814,24 @@
             document.getElementById('filterHigh').addEventListener('click', () => setThreatFilter('high'));
 
             ['chkSat','chkDeb','chkRb'].forEach((id, t) => document.getElementById(id).addEventListener('change', e => { showTypes[t]=e.target.checked; rebuildDisplayBuffer(true); }));
-            document.getElementById('chkOrbits').addEventListener('change', e => { showOrbits=e.target.checked; overlayNeedsRedraw=true; });
+            document.getElementById('chkOrbits').addEventListener('change', e => { showOrbits=e.target.checked; orbitBuffersDirty=true; sceneNeedsRedraw=true; overlayNeedsRedraw=true; });
 
             const lbs = document.querySelectorAll('#limitGroup .seg-btn');
             const syncLim = () => lbs.forEach(b => b.classList.toggle('active', parseInt(b.dataset.limit,10)===displayLimit));
             syncLim(); lbs.forEach(b => b.addEventListener('click', () => { displayLimit=parseInt(b.dataset.limit,10); syncLim(); rebuildDisplayBuffer(true); }));
+
+            const helpModal = document.getElementById('helpModal');
+            const btnHelp = document.getElementById('btnHelp');
+            const btnCloseHelp = document.getElementById('btnCloseHelp');
+            const closeHelp = () => { helpModal.classList.remove('open'); btnHelp.classList.remove('active'); };
+            btnHelp.addEventListener('click', () => {
+                const opening = !helpModal.classList.contains('open');
+                helpModal.classList.toggle('open', opening);
+                btnHelp.classList.toggle('active', opening);
+            });
+            btnCloseHelp.addEventListener('click', closeHelp);
+            helpModal.addEventListener('click', e => { if (e.target === helpModal) closeHelp(); });
+            window.addEventListener('keydown', e => { if (e.key === 'Escape' && helpModal.classList.contains('open')) closeHelp(); });
         }
 
         resize(); initWebGL(); updateCameraMatrix(); setupUI(); requestAnimationFrame(frame); loadCatalog();
