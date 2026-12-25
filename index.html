@@ -76,11 +76,11 @@
         .side-panel::-webkit-scrollbar { width: 5px; }
         .side-panel::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 4px; }
         .left-panel {
-            top: 58px; left: 10px; bottom: 66px; width: 292px;
-            display: flex; flex-direction: column; gap: 10px;
+            top: 58px; left: 10px; bottom: 66px; width: 304px;
+            display: flex; flex-direction: column; gap: 9px;
         }
         .right-panel {
-            top: 58px; right: 10px; width: 252px; max-height: calc(100vh - 124px);
+            top: 58px; right: 10px; width: 256px; max-height: calc(100vh - 124px);
             display: flex; flex-direction: column; gap: 10px;
         }
         .hidden { display: none !important; }
@@ -100,6 +100,35 @@
         }
         .stat-val { font-size: 13px; font-weight: 700; color: #f8fafc; }
         .stat-lbl { font-size: 9px; color: var(--muted); margin-top: 2px; }
+
+        .search-wrap { position: relative; }
+        .search-row { display: flex; gap: 5px; }
+        .search-input {
+            flex: 1; min-width: 0; background: rgba(15, 23, 42, 0.85); color: var(--text);
+            border: 1px solid rgba(96, 165, 250, 0.32); border-radius: 7px;
+            padding: 5px 8px; font-size: 11.5px; outline: none; user-select: text;
+        }
+        .search-input:focus { border-color: var(--accent); }
+        .search-suggest {
+            position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 40;
+            background: rgba(6, 12, 26, 0.98); border: 1px solid rgba(56, 189, 248, 0.45);
+            border-radius: 8px; max-height: 180px; overflow-y: auto; display: none;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65);
+        }
+        .suggest-item {
+            padding: 6px 8px; font-size: 11px; color: #e2e8f0; cursor: pointer;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+            display: flex; justify-content: space-between; gap: 6px;
+        }
+        .suggest-item:last-child { border-bottom: none; }
+        .suggest-item:hover { background: rgba(56, 189, 248, 0.22); }
+        .suggest-item b { color: #fde047; font-weight: 600; }
+        .suggest-meta { color: var(--muted); font-size: 10px; white-space: nowrap; }
+        .search-result {
+            margin-top: 4px; font-size: 10.5px; color: #bae6fd; line-height: 1.4;
+            background: rgba(14, 56, 98, 0.45); border: 1px solid rgba(56, 189, 248, 0.35);
+            border-radius: 6px; padding: 5px 7px; display: none;
+        }
 
         .threat-summary { display: grid; grid-template-columns: 0.8fr 1.1fr 1.1fr; gap: 5px; }
         .t-btn {
@@ -123,7 +152,7 @@
             font-size: 10px; color: var(--muted); line-height: 1.45;
             background: rgba(15, 23, 42, 0.55); border-radius: 6px; padding: 5px 8px;
         }
-        .threat-list { flex: 1; min-height: 100px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
+        .threat-list { flex: 1; min-height: 90px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
         .threat-card {
             background: rgba(15, 23, 42, 0.78); border: 1px solid rgba(148, 163, 184, 0.22);
             border-left: 3px solid var(--high); border-radius: 8px; padding: 7px 8px;
@@ -148,6 +177,7 @@
             padding: 5px 2px; font-size: 11px; font-weight: 600; cursor: pointer;
         }
         .seg-btn.active { background: rgba(56, 189, 248, 0.24); border-color: var(--accent); color: #e0f2fe; }
+        #altHist { width: 100%; height: 76px; display: block; border-radius: 6px; background: rgba(15, 23, 42, 0.55); border: 1px solid rgba(96, 165, 250, 0.18); }
         .info-note { font-size: 10.5px; color: var(--muted); line-height: 1.45; border-top: 1px solid rgba(148, 163, 184, 0.16); padding-top: 7px; }
 
         .bottombar {
@@ -188,8 +218,8 @@
             .brand-title { font-size: 12px; }
             .telemetry-pill { display: none; }
             .chip-btn { padding: 5px 8px; font-size: 11px; }
-            .left-panel { top: auto; left: 6px; right: 6px; bottom: 58px; width: auto; max-height: 48vh; }
-            .right-panel { top: 46px; left: 6px; right: 6px; width: auto; max-height: 48vh; }
+            .left-panel { top: auto; left: 6px; right: 6px; bottom: 58px; width: auto; max-height: 50vh; }
+            .right-panel { top: 46px; left: 6px; right: 6px; width: auto; max-height: 50vh; }
             .bottombar { bottom: 6px; left: 6px; right: 6px; transform: none; justify-content: space-between; padding: 5px; gap: 4px; }
             .bottombar button, .bottombar select { padding: 6px 8px; font-size: 11px; flex: 1 0 auto; }
         }
@@ -207,6 +237,7 @@
         <div class="telemetry-pill">
             <span>База: <b id="telTotal">0</b></span>
             <span>На экране: <b id="telShown">0</b></span>
+            <span>Эпоха: <b id="telEpoch">—</b></span>
             <span>Скрининг: <b id="telScreenMs">—</b></span>
             <span>FPS: <b id="telFps">—</b></span>
         </div>
@@ -231,9 +262,23 @@
             </div>
         </div>
         <div>
+            <div class="section-title"><span>Поиск по имени / NORAD</span></div>
+            <div class="search-wrap">
+                <div class="search-row">
+                    <input class="search-input" id="searchInput" type="text" placeholder="ISS, HUBBLE, 25544..." autocomplete="off">
+                    <button class="chip-btn" id="btnSearch" type="button" style="padding:4px 8px;font-size:11px;">Найти</button>
+                </div>
+                <div class="search-suggest" id="searchSuggest"></div>
+            </div>
+            <div class="search-result" id="searchResult"></div>
+        </div>
+        <div>
             <div class="section-title">
                 <span>Угрозы ≤ 50 км (2 ч)</span>
-                <button class="chip-btn" id="btnRescan" type="button" style="padding:2px 6px;font-size:10px;">Пересчёт</button>
+                <span style="display:flex;gap:4px;">
+                    <button class="chip-btn" id="btnCsv" type="button" style="padding:2px 6px;font-size:10px;" title="Экспорт отчёта в CSV">CSV</button>
+                    <button class="chip-btn" id="btnRescan" type="button" style="padding:2px 6px;font-size:10px;">Пересчёт</button>
+                </span>
             </div>
             <div class="threat-summary">
                 <button class="t-btn t-all active" id="filterAll" type="button"><b id="allThreatCount">0</b>Все</button>
@@ -271,14 +316,17 @@
             </div>
         </div>
         <div>
+            <div class="section-title">Профиль высот (LEO)</div>
+            <canvas id="altHist" width="232" height="76"></canvas>
+        </div>
+        <div>
             <div class="section-title">Визуализация</div>
             <div class="toggle-row">
                 <label class="toggle-label"><input type="checkbox" id="chkOrbits" checked>Орбиты выбранной пары</label>
             </div>
         </div>
         <div class="info-note">
-            <b>О расчётах:</b> данные загружаются напрямую с <b>Celestrak</b> (TLE/JSON) с резервным чтением локального снимка <code>active.tle</code>. Список угроз отсортирован <b>по возрастанию времени</b> до сближения (горизонт 2 ч).<br><br>
-            <b>Фильтр угроз:</b> нажимайте на кнопки <b>«&lt;20 км»</b> или <b>«20–50 км»</b>, чтобы показывать на карте только выбранную категорию.
+            <b>О расчётах:</b> данные с <b>Celestrak</b> (TLE/JSON) + резервные локальные файлы <code>.tle</code>. Скрининг угроз пересчитывается строго по <b>отображаемым на карте объектам</b> и сортируется <b>по возрастанию времени</b> до сближения.
         </div>
     </aside>
 
@@ -329,6 +377,7 @@
             displayedAll: [],
             displayedCrit: [],
             displayedHigh: [],
+            allList: [],
             allCount: 0,
             crit: 0,
             high: 0,
@@ -336,7 +385,7 @@
             computeMs: 0,
             timestamp: null
         };
-        let selectedThreatIdx = -1, hoveredObjIdx = -1, hoveredThreatIdx = -1;
+        let selectedThreatIdx = -1, hoveredObjIdx = -1, hoveredThreatIdx = -1, searchedObjIdx = -1;
 
         const cam = {
             yaw: 0.78, pitch: 0.42, dist: IS_MOBILE ? 3.9 : 3.1,
@@ -416,6 +465,8 @@
             const argPDeg = parseFloat(e.ARG_OF_PERICENTER ?? e.arg_of_pericenter ?? e.argPerigee);
             const mADeg = parseFloat(e.MEAN_ANOMALY ?? e.mean_anomaly ?? e.meanAnomaly);
             const mm = parseFloat(e.MEAN_MOTION ?? e.mean_motion ?? e.meanMotion);
+            const eccRaw = parseFloat(e.ECCENTRICITY ?? e.eccentricity ?? 0);
+            const ecc = (Number.isFinite(eccRaw) && eccRaw >= 0 && eccRaw < 0.95) ? eccRaw : 0;
             const norad = parseInt(e.NORAD_CAT_ID ?? e.norad_cat_id ?? e.noradId, 10);
             if (![incDeg, raanDeg, argPDeg, mADeg, mm, norad].every(Number.isFinite) || mm <= 0) return null;
             const epochRaw = e.EPOCH ?? e.epoch;
@@ -437,7 +488,8 @@
             const u0 = wrapTwoPi((mADeg + argPDeg) * DEG2RAD + omega * ((nowMs - epochMs) / 1000));
 
             return {
-                id: norad, name, type, important, alt, r, incDeg, raanDeg, omega, v, u0,
+                id: norad, name, type, important, alt, r, ecc, periodMin: T / 60,
+                incDeg, raanDeg, omega, v, u0, epochMs,
                 px: cosO, py: sinO, pz: 0,
                 qx: -cosI * sinO, qy: cosI * cosO, qz: sinI,
                 hx: sinI * sinO, hy: -sinI * cosO, hz: cosI
@@ -544,26 +596,37 @@
 
         function runScreening() {
             const t0 = performance.now();
-            const n = catalog.length;
-            if (!n) return;
+            const pool = displayIndices;
+            const n = pool.length;
+            if (n < 2) {
+                threats = {
+                    displayedAll: [], displayedCrit: [], displayedHigh: [], allList: [],
+                    allCount: 0, crit: 0, high: 0, checkedPairs: 0,
+                    computeMs: performance.now() - t0, timestamp: new Date()
+                };
+                selectedThreatIdx = -1;
+                updateThreatUI();
+                overlayNeedsRedraw = true;
+                return;
+            }
 
             const order = new Int32Array(n);
-            for (let i = 0; i < n; i++) order[i] = i;
+            for (let i = 0; i < n; i++) order[i] = pool[i];
             order.sort((a, b) => catalog[a].r - catalog[b].r);
 
             const targets = [];
             const satPool = [], debPool = [];
             for (let i = 0; i < n; i++) {
-                const o = catalog[i];
-                if (o.important || o.type === TYPE_RB) targets.push(i);
-                else if (o.type === TYPE_SAT) satPool.push(i);
-                else debPool.push(i);
+                const idx = order[i], o = catalog[idx];
+                if (o.important || o.type === TYPE_RB) targets.push(idx);
+                else if (o.type === TYPE_SAT) satPool.push(idx);
+                else debPool.push(idx);
             }
-            const addSample = (pool, maxN) => {
-                if (!pool.length) return;
-                const step = Math.max(1, pool.length / maxN);
-                for (let k = 0; k < Math.min(pool.length, maxN); k++) {
-                    targets.push(pool[Math.floor(k * step)]);
+            const addSample = (arr, maxN) => {
+                if (!arr.length) return;
+                const step = Math.max(1, arr.length / maxN);
+                for (let k = 0; k < Math.min(arr.length, maxN); k++) {
+                    targets.push(arr[Math.floor(k * step)]);
                 }
             };
             addSample(satPool, 140);
@@ -613,17 +676,16 @@
                 }
             }
 
-            // Строго по возрастанию времени до сближения (сверху вниз: ближайшие по времени выше)
             const sortByTime = (a, b) => a.dtMin - b.dtMin || a.dist - b.dist;
             critPairs.sort(sortByTime);
             highPairs.sort(sortByTime);
-
             const allSorted = critPairs.concat(highPairs).sort(sortByTime);
 
             threats = {
                 displayedAll: allSorted.slice(0, MAX_DISPLAY_THREATS),
                 displayedCrit: critPairs.slice(0, MAX_DISPLAY_THREATS),
                 displayedHigh: highPairs.slice(0, MAX_DISPLAY_THREATS),
+                allList: allSorted,
                 allCount: allSorted.length,
                 crit: critPairs.length,
                 high: highPairs.length,
@@ -635,6 +697,67 @@
             selectedThreatIdx = -1;
             updateThreatUI();
             overlayNeedsRedraw = true;
+        }
+
+        function exportCSV() {
+            const list = threats.allList;
+            if (!list.length) return;
+            const num = (v, d) => v.toFixed(d).replace('.', ',');
+            const rows = [
+                '№;Уровень;Через (мин);Объект 1;NORAD 1;Объект 2;NORAD 2;Дистанция (км);dV (км/с);Высота (км)'
+            ];
+            list.forEach((th, i) => {
+                const lvl = th.level === 3 ? '<20 км' : '20-50 км';
+                const n1 = `"${th.o1.name.replace(/"/g, '""')}"`;
+                const n2 = `"${th.o2.name.replace(/"/g, '""')}"`;
+                rows.push([
+                    i + 1, lvl, num(th.dtMin, 1),
+                    n1, th.o1.id, n2, th.o2.id,
+                    num(th.dist, 2), num(th.relV, 2), Math.round(th.o1.alt)
+                ].join(';'));
+            });
+            const blob = new Blob(['\uFEFF' + rows.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `leo_threats_${new Date().toISOString().slice(0, 10)}.csv`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function drawAltHistogram() {
+            const c = document.getElementById('altHist');
+            if (!c || !catalog.length) return;
+            const ctx = c.getContext('2d');
+            const w = c.width, h = c.height;
+            ctx.clearRect(0, 0, w, h);
+
+            const bins = 20, minAlt = 200, maxAlt = 2000, step = (maxAlt - minAlt) / bins;
+            const counts = new Float32Array(bins);
+            for (let i = 0; i < catalog.length; i++) {
+                const b = Math.floor((catalog[i].alt - minAlt) / step);
+                if (b >= 0 && b < bins) counts[b]++;
+            }
+            let maxC = 1;
+            for (let b = 0; b < bins; b++) if (counts[b] > maxC) maxC = counts[b];
+
+            const padB = 16, barW = w / bins;
+            for (let b = 0; b < bins; b++) {
+                const bh = (counts[b] / maxC) * (h - padB - 8);
+                const altMid = minAlt + (b + 0.5) * step;
+                ctx.fillStyle = (altMid >= 500 && altMid <= 600) ? '#4ade80'
+                              : (altMid >= 720 && altMid <= 880) ? '#f87171'
+                              : '#38bdf8';
+                ctx.globalAlpha = 0.85;
+                ctx.fillRect(b * barW + 1, h - padB - bh, Math.max(1, barW - 2), bh);
+            }
+            ctx.globalAlpha = 1;
+            ctx.fillStyle = '#93a7c7';
+            ctx.font = '9px system-ui, sans-serif';
+            ctx.textAlign = 'left'; ctx.fillText('200 км', 4, h - 4);
+            ctx.textAlign = 'center'; ctx.fillText('550 (Starlink)', w * 0.25, h - 4);
+            ctx.textAlign = 'center'; ctx.fillText('800 (мусор)', w * 0.60, h - 4);
+            ctx.textAlign = 'right'; ctx.fillText('2000', w - 4, h - 4);
         }
 
         function updateDisplayedStats() {
@@ -660,16 +783,11 @@
             document.getElementById('rbPct').textContent = (rb / den * 100).toFixed(1) + '%';
         }
 
-        function rebuildDisplayBuffer() {
+        function rebuildDisplayBuffer(rescanThreats = false) {
             const forcedSet = new Set();
+            if (searchedObjIdx >= 0 && searchedObjIdx < catalog.length) forcedSet.add(searchedObjIdx);
             for (let i = 0; i < catalog.length; i++) {
                 if (showTypes[catalog[i].type] && catalog[i].important) forcedSet.add(i);
-            }
-            if (showThreats) {
-                for (const th of getActiveThreats()) {
-                    if (showTypes[th.o1.type]) forcedSet.add(th.idx1);
-                    if (showTypes[th.o2.type]) forcedSet.add(th.idx2);
-                }
             }
 
             const satIdx = [], debIdx = [], rbIdx = [];
@@ -726,8 +844,10 @@
             lastPointPositions = new Float32Array(count * 3);
 
             for (let k = 0; k < count; k++) {
-                const o = catalog[displayIndices[k]], c3 = k * 3;
-                if (o.important) { colorBufferData[c3] = 0.22; colorBufferData[c3+1] = 0.85; colorBufferData[c3+2] = 1.0; sizeBufferData[k] = 7.5; }
+                const idx = displayIndices[k];
+                const o = catalog[idx], c3 = k * 3;
+                if (idx === searchedObjIdx) { colorBufferData[c3] = 1.0; colorBufferData[c3+1] = 0.95; colorBufferData[c3+2] = 0.25; sizeBufferData[k] = 9.0; }
+                else if (o.important) { colorBufferData[c3] = 0.22; colorBufferData[c3+1] = 0.85; colorBufferData[c3+2] = 1.0; sizeBufferData[k] = 7.5; }
                 else if (o.type === TYPE_SAT) { colorBufferData[c3] = 0.29; colorBufferData[c3+1] = 0.87; colorBufferData[c3+2] = 0.50; sizeBufferData[k] = 3.0; }
                 else if (o.type === TYPE_RB) { colorBufferData[c3] = 0.98; colorBufferData[c3+1] = 0.57; colorBufferData[c3+2] = 0.24; sizeBufferData[k] = 4.4; }
                 else { colorBufferData[c3] = 0.97; colorBufferData[c3+1] = 0.44; colorBufferData[c3+2] = 0.44; sizeBufferData[k] = 2.6; }
@@ -739,6 +859,7 @@
                 gl.bindBuffer(gl.ARRAY_BUFFER, glState.ptsPosBuf); gl.bufferData(gl.ARRAY_BUFFER, pointsBufferData, gl.DYNAMIC_DRAW);
             }
             updateDisplayedStats();
+            if (rescanThreats) runScreening();
             sceneNeedsRedraw = true; overlayNeedsRedraw = true;
         }
 
@@ -770,6 +891,14 @@
             return gl.getProgramParameter(p, gl.LINK_STATUS) ? p : null;
         }
 
+        function getSunDirUTC() {
+            const d = new Date();
+            const utcH = d.getUTCHours() + d.getUTCMinutes() / 60;
+            const lon = (12 - utcH) * 15 * DEG2RAD;
+            const decl = -23.44 * DEG2RAD * Math.cos(TWO_PI * (d.getUTCMonth() * 30 + d.getUTCDate() + 10) / 365);
+            return [Math.cos(decl) * Math.cos(lon), Math.cos(decl) * Math.sin(lon), Math.sin(decl)];
+        }
+
         function initWebGL() {
             try { gl = glCanvas.getContext('webgl', { antialias: true, alpha: true }) || glCanvas.getContext('experimental-webgl'); }
             catch { gl = null; }
@@ -777,13 +906,17 @@
 
             const earthProg = linkProgram(
                 `attribute vec3 aPos; uniform mat4 uVP; varying vec3 vNormal; void main(){ vNormal=aPos; gl_Position=uVP*vec4(aPos*0.992,1.0); }`,
-                `precision mediump float; varying vec3 vNormal; uniform vec3 uEye;
+                `precision mediump float; varying vec3 vNormal; uniform vec3 uEye; uniform vec3 uSun;
                  void main(){
-                     vec3 N=normalize(vNormal), V=normalize(uEye-N), L=normalize(vec3(0.65,0.45,0.6));
-                     float diff=max(dot(N,L),0.0), lat=asin(clamp(N.z,-1.0,1.0)), lon=atan(N.y,N.x);
+                     vec3 N=normalize(vNormal), V=normalize(uEye-N), L=normalize(uSun);
+                     float ndl=dot(N,L);
+                     float day=smoothstep(-0.15,0.25,ndl);
+                     float lat=asin(clamp(N.z,-1.0,1.0)), lon=atan(N.y,N.x);
                      float grid=max(max(smoothstep(0.975,0.998,abs(cos(lat*6.0))),smoothstep(0.985,0.999,abs(cos(lon*6.0))))*0.25, smoothstep(0.994,0.9995,1.0-abs(N.z))*0.55);
                      float fres=pow(1.0-max(dot(N,V),0.0),2.8);
-                     vec3 col=mix(vec3(0.03,0.11,0.28)*(0.45+0.85*diff), vec3(0.24,0.62,0.98), grid*0.65) + vec3(0.18,0.55,1.0)*fres*0.85;
+                     vec3 nightCol=vec3(0.015,0.04,0.12);
+                     vec3 dayCol=vec3(0.06,0.24,0.52)*(0.6+0.55*max(ndl,0.0));
+                     vec3 col=mix(nightCol,dayCol,day)+vec3(0.24,0.62,0.98)*grid*0.5+vec3(0.18,0.55,1.0)*fres*0.85;
                      gl_FragColor=vec4(col,1.0);
                  }`
             );
@@ -822,7 +955,8 @@
             const starAlpBuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, starAlpBuf); gl.bufferData(gl.ARRAY_BUFFER, sAlp, gl.STATIC_DRAW);
 
             glState = {
-                earthProg, earthLocPos: gl.getAttribLocation(earthProg,'aPos'), earthLocVP: gl.getUniformLocation(earthProg,'uVP'), earthLocEye: gl.getUniformLocation(earthProg,'uEye'),
+                earthProg, earthLocPos: gl.getAttribLocation(earthProg,'aPos'), earthLocVP: gl.getUniformLocation(earthProg,'uVP'),
+                earthLocEye: gl.getUniformLocation(earthProg,'uEye'), earthLocSun: gl.getUniformLocation(earthProg,'uSun'),
                 earthPosBuf, earthIdxBuf, earthIdxCount: eIdx.length,
                 ptsProg, ptsLocPos: gl.getAttribLocation(ptsProg,'aPos'), ptsLocColor: gl.getAttribLocation(ptsProg,'aColor'), ptsLocSize: gl.getAttribLocation(ptsProg,'aSize'),
                 ptsLocVP: gl.getUniformLocation(ptsProg,'uVP'), ptsLocDpr: gl.getUniformLocation(ptsProg,'uDpr'),
@@ -869,6 +1003,7 @@
 
         function renderWebGL() {
             if (!gl || !glState) return;
+            const sun = getSunDirUTC();
             gl.viewport(0, 0, glCanvas.width, glCanvas.height);
             gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
             gl.depthMask(false); gl.useProgram(glState.starProg);
@@ -878,7 +1013,9 @@
             gl.drawArrays(gl.POINTS, 0, glState.starN); gl.disableVertexAttribArray(glState.starLocAlpha);
 
             gl.depthMask(true); gl.useProgram(glState.earthProg);
-            gl.uniformMatrix4fv(glState.earthLocVP, false, cam.vp); gl.uniform3f(glState.earthLocEye, cam.eye[0], cam.eye[1], cam.eye[2]);
+            gl.uniformMatrix4fv(glState.earthLocVP, false, cam.vp);
+            gl.uniform3f(glState.earthLocEye, cam.eye[0], cam.eye[1], cam.eye[2]);
+            gl.uniform3f(glState.earthLocSun, sun[0], sun[1], sun[2]);
             gl.bindBuffer(gl.ARRAY_BUFFER, glState.earthPosBuf); gl.enableVertexAttribArray(glState.earthLocPos); gl.vertexAttribPointer(glState.earthLocPos,3,gl.FLOAT,false,0,0);
             gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, glState.earthIdxBuf); gl.drawElements(gl.TRIANGLES, glState.earthIdxCount, gl.UNSIGNED_SHORT, 0);
 
@@ -903,7 +1040,7 @@
                 const s = projectToScreen(x,y,z), occ = isOccludedByEarth(x,y,z);
                 if (prev && s) {
                     ctx.beginPath(); ctx.moveTo(prev.x, prev.y); ctx.lineTo(s.x, s.y);
-                    ctx.strokeStyle = strokeColor; ctx.globalAlpha = (occ||prevOcc) ? 0.2 : 0.85; ctx.stroke();
+                    ctx.strokeStyle = strokeColor; ctx.globalAlpha = (occ||prevOcc) ? 0.2 : 0.82; ctx.stroke();
                 }
                 prev = s; prevOcc = occ;
             }
@@ -914,6 +1051,22 @@
             const ctx = uiCtx;
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
             ctx.clearRect(0, 0, cssW, cssH);
+
+            if (searchedObjIdx >= 0 && searchedObjIdx < catalog.length && showOrbits) {
+                const so = catalog[searchedObjIdx];
+                drawOrbitRing(so, '#fde047', 1.6);
+                const tmp = new Float64Array(3);
+                evalPosKm(so, simTimeOffsetSec, tmp);
+                const s = projectToScreen(tmp[0]*INV_EARTH_R, tmp[1]*INV_EARTH_R, tmp[2]*INV_EARTH_R);
+                if (s) {
+                    ctx.save();
+                    ctx.strokeStyle = '#fde047'; ctx.lineWidth = 2;
+                    ctx.beginPath(); ctx.arc(s.x, s.y, 9, 0, TWO_PI); ctx.stroke();
+                    ctx.fillStyle = '#fef08a'; ctx.font = '700 10px system-ui, sans-serif';
+                    ctx.fillText(so.name, s.x + 12, s.y + 3);
+                    ctx.restore();
+                }
+            }
 
             const activeList = getActiveThreats();
             if (showThreats && showOrbits && selectedThreatIdx >= 0 && selectedThreatIdx < activeList.length) {
@@ -970,8 +1123,8 @@
             const tStr = threats.timestamp ? threats.timestamp.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit',second:'2-digit'}) : '—';
             const modeLbl = threatFilter === 'crit' ? 'только &lt;20 км' : threatFilter === 'high' ? 'только 20–50 км' : 'все ≤50 км';
             document.getElementById('threatMeta').innerHTML =
-                `Расчёт: <b>${threats.computeMs.toFixed(1)} мс</b> · Фильтр: <b>${modeLbl}</b><br>` +
-                `На карте: <b>${activeList.length}</b> · Сортировка: по времени · ${tStr}`;
+                `Расчёт: <b>${threats.computeMs.toFixed(1)} мс</b> · по <b>${formatNum(displayIndices.length)}</b> об.<br>` +
+                `Фильтр: <b>${modeLbl}</b> · по времени · ${tStr}`;
 
             const listEl = document.getElementById('threatList');
             if (!activeList.length) {
@@ -1000,7 +1153,6 @@
                 document.getElementById('btnThreats').classList.add('active');
             }
             updateThreatUI();
-            rebuildDisplayBuffer();
             overlayNeedsRedraw = true;
         }
 
@@ -1013,6 +1165,75 @@
             cam.tDist = Math.min(cam.tDist, IS_MOBILE ? 2.85 : 2.35); cam.vYaw = 0; cam.vPitch = 0;
             updateThreatUI(); overlayNeedsRedraw = true;
             if (IS_MOBILE) { document.getElementById('leftPanel').classList.add('hidden'); document.getElementById('btnLeftPanel').classList.remove('active'); }
+        }
+
+        function selectObjectByIndex(found) {
+            const resEl = document.getElementById('searchResult');
+            const sugEl = document.getElementById('searchSuggest');
+            sugEl.style.display = 'none';
+            if (found < 0 || found >= catalog.length) {
+                searchedObjIdx = -1;
+                resEl.style.display = 'block';
+                resEl.innerHTML = 'Объект не найден в текущем каталоге.';
+                rebuildDisplayBuffer(false);
+                return;
+            }
+            searchedObjIdx = found;
+            const o = catalog[found];
+            document.getElementById('searchInput').value = o.name;
+            const tmp = new Float64Array(3);
+            evalPosKm(o, simTimeOffsetSec, tmp);
+            cam.tYaw = Math.atan2(tmp[1], tmp[0]);
+            cam.tPitch = Math.atan2(tmp[2], Math.hypot(tmp[0], tmp[1]));
+            cam.tDist = Math.min(cam.tDist, IS_MOBILE ? 2.8 : 2.25);
+            cam.vYaw = 0; cam.vPitch = 0;
+            resEl.style.display = 'block';
+            resEl.innerHTML = `<b>${esc(o.name)}</b> (NORAD ${o.id})<br>h≈<b>${Math.round(o.alt)} км</b> · i=<b>${o.incDeg.toFixed(1)}°</b> · e=<b>${o.ecc.toFixed(4)}</b> · T=<b>${o.periodMin.toFixed(1)} мин</b>`;
+            rebuildDisplayBuffer(false);
+        }
+
+        function updateSuggestions() {
+            const q = document.getElementById('searchInput').value.trim().toUpperCase();
+            const sugEl = document.getElementById('searchSuggest');
+            if (!q || !catalog.length) { sugEl.style.display = 'none'; return; }
+            const matches = [];
+            for (let i = 0; i < catalog.length && matches.length < 10; i++) {
+                const o = catalog[i];
+                if (o.name.toUpperCase().includes(q) || String(o.id).includes(q)) {
+                    matches.push({ idx: i, o });
+                }
+            }
+            if (!matches.length) { sugEl.style.display = 'none'; return; }
+            sugEl.innerHTML = matches.map(m =>
+                `<div class="suggest-item" data-idx="${m.idx}"><span><b>${esc(m.o.name)}</b></span><span class="suggest-meta">${m.o.id} · ${Math.round(m.o.alt)} км</span></div>`
+            ).join('');
+            sugEl.style.display = 'block';
+            sugEl.querySelectorAll('.suggest-item').forEach(el => {
+                el.addEventListener('mousedown', e => {
+                    e.preventDefault();
+                    selectObjectByIndex(parseInt(el.dataset.idx, 10));
+                });
+            });
+        }
+
+        function runSearch() {
+            const q = document.getElementById('searchInput').value.trim().toUpperCase();
+            const resEl = document.getElementById('searchResult');
+            if (!q || !catalog.length) {
+                searchedObjIdx = -1; resEl.style.display = 'none';
+                document.getElementById('searchSuggest').style.display = 'none';
+                rebuildDisplayBuffer(false); return;
+            }
+            let found = -1;
+            for (let i = 0; i < catalog.length; i++) {
+                if (String(catalog[i].id) === q || catalog[i].name.toUpperCase() === q) { found = i; break; }
+            }
+            if (found < 0) {
+                for (let i = 0; i < catalog.length; i++) {
+                    if (catalog[i].name.toUpperCase().includes(q) || String(catalog[i].id).includes(q)) { found = i; break; }
+                }
+            }
+            selectObjectByIndex(found);
         }
 
         async function fetchTextWithTimeout(url, timeoutMs) {
@@ -1034,23 +1255,20 @@
         async function fetchGroupReal(group, timeoutMs) {
             const localFiles = {
                 active: './active.tle',
-                starlink: './starlink.tle'
+                'cosmos-2251-debris': './cosmos-2251-debris.tle',
+                'iridium-33-debris': './iridium-33-debris.tle',
+                'fengyun-1c-debris': './fengyun-1c-debris.tle',
+                'cosmos-1408-debris': './cosmos-1408-debris.tle'
             };
-
-            // 1. Сначала пытаемся взять свежие данные с Celestrak (TLE компактнее JSON)
             const tleTxt = await fetchTextWithTimeout(
-                `https://celestrak.org/NORAD/elements/gp.php?GROUP=${group}&FORMAT=tle`,
-                timeoutMs
+                `https://celestrak.org/NORAD/elements/gp.php?GROUP=${group}&FORMAT=tle`, timeoutMs
             );
             if (tleTxt) {
                 const parsed = parseTLEText(tleTxt);
                 if (parsed.length > 0) return { data: parsed, source: 'live' };
             }
-
-            // 2. Если TLE не ответил — пробуем JSON
             const jsonTxt = await fetchTextWithTimeout(
-                `https://celestrak.org/NORAD/elements/gp.php?GROUP=${group}&FORMAT=json`,
-                timeoutMs
+                `https://celestrak.org/NORAD/elements/gp.php?GROUP=${group}&FORMAT=json`, timeoutMs
             );
             if (jsonTxt) {
                 try {
@@ -1058,8 +1276,6 @@
                     if (Array.isArray(arr) && arr.length > 0) return { data: arr, source: 'live' };
                 } catch {}
             }
-
-            // 3. Fallback: читаем реальный локальный снимок из папки проекта (Live Server / GitHub Pages)
             if (localFiles[group]) {
                 const localTxt = await fetchTextWithTimeout(localFiles[group], 6000);
                 if (localTxt) {
@@ -1067,7 +1283,6 @@
                     if (parsed.length > 0) return { data: parsed, source: 'local' };
                 }
             }
-
             return { data: [], source: 'none' };
         }
 
@@ -1091,19 +1306,18 @@
                 '1999-067',
                 'last-30-days',
                 'visual',
-                'active',
-                'starlink'
+                'active'
             ];
 
             const seenIds = new Set(), loaded = [], nowMs = Date.now();
-            let usedLocalFallback = false;
+            let usedLocalFallback = false, maxEpoch = 0;
             simTimeOffsetSec = 0;
 
             for (let i = 0; i < groups.length; i++) {
                 const g = groups[i];
                 status.textContent = `Группа: ${g} (${i + 1}/${groups.length})`;
                 fill.style.width = (4 + Math.round((i / groups.length) * 90)) + '%';
-                const timeout = (g === 'active' || g === 'starlink') ? 25000 : 12000;
+                const timeout = g === 'active' ? 5000 : 4000;
 
                 const res = await fetchGroupReal(g, timeout);
                 if (res.source === 'local') usedLocalFallback = true;
@@ -1113,13 +1327,14 @@
                     if (obj && !seenIds.has(obj.id)) {
                         seenIds.add(obj.id);
                         loaded.push(obj);
+                        if (obj.epochMs > maxEpoch) maxEpoch = obj.epochMs;
                     }
                 }
                 countEl.textContent = `Загружено: ${formatNum(loaded.length)} объектов`;
             }
 
             if (loaded.length === 0) {
-                status.textContent = 'Не удалось загрузить данные. Проверьте сеть или наличие active.tle / starlink.tle.';
+                status.textContent = 'Не удалось загрузить данные. Проверьте сеть или наличие локальных .tle файлов.';
                 pill.textContent = 'нет данных';
                 pill.classList.add('offline');
                 fill.style.width = '100%';
@@ -1128,8 +1343,12 @@
             }
 
             catalog = loaded;
+            document.getElementById('telEpoch').textContent = maxEpoch > 0
+                ? new Date(maxEpoch).toLocaleDateString('ru-RU')
+                : '—';
+
             if (usedLocalFallback) {
-                pill.textContent = 'Celestrak + локальный снимок TLE';
+                pill.textContent = 'Celestrak + локальный снимок';
                 pill.classList.add('offline');
             } else {
                 pill.textContent = 'Celestrak live (TLE)';
@@ -1140,8 +1359,8 @@
             status.textContent = 'Расчёт сближений...';
             countEl.textContent = `Всего в базе: ${formatNum(catalog.length)} объектов`;
 
-            runScreening();
-            rebuildDisplayBuffer();
+            rebuildDisplayBuffer(true);
+            drawAltHistogram();
             setTimeout(() => { overlay.style.display = 'none'; }, 220);
         }
 
@@ -1244,22 +1463,31 @@
             if (IS_MOBILE) { lp.classList.add('hidden'); rp.classList.add('hidden'); bl.classList.remove('active'); br.classList.remove('active'); }
             bl.addEventListener('click', () => { const h = lp.classList.toggle('hidden'); bl.classList.toggle('active', !h); if (IS_MOBILE && !h) { rp.classList.add('hidden'); br.classList.remove('active'); } });
             br.addEventListener('click', () => { const h = rp.classList.toggle('hidden'); br.classList.toggle('active', !h); if (IS_MOBILE && !h) { lp.classList.add('hidden'); bl.classList.remove('active'); } });
-            document.getElementById('btnResetCam').addEventListener('click', () => { cam.tYaw=0.78; cam.tPitch=0.42; cam.tDist=IS_MOBILE?3.9:3.1; cam.vYaw=0; cam.vPitch=0; selectedThreatIdx=-1; updateThreatUI(); overlayNeedsRedraw=true; });
+            document.getElementById('btnResetCam').addEventListener('click', () => { cam.tYaw=0.78; cam.tPitch=0.42; cam.tDist=IS_MOBILE?3.9:3.1; cam.vYaw=0; cam.vPitch=0; selectedThreatIdx=-1; searchedObjIdx=-1; document.getElementById('searchResult').style.display='none'; updateThreatUI(); rebuildDisplayBuffer(false); overlayNeedsRedraw=true; });
             const bp = document.getElementById('btnPlay'); bp.addEventListener('click', () => { playing=!playing; bp.textContent=playing?'⏸ Пауза':'▶ Пуск'; bp.classList.toggle('active', playing); });
             document.getElementById('speedSelect').addEventListener('change', e => { speedMultiplier = parseFloat(e.target.value) || 120; });
-            const bt = document.getElementById('btnThreats'); bt.addEventListener('click', () => { showThreats=!showThreats; bt.classList.toggle('active', showThreats); rebuildDisplayBuffer(); overlayNeedsRedraw=true; });
-            document.getElementById('btnRescan').addEventListener('click', () => { runScreening(); rebuildDisplayBuffer(); });
+            const bt = document.getElementById('btnThreats'); bt.addEventListener('click', () => { showThreats=!showThreats; bt.classList.toggle('active', showThreats); overlayNeedsRedraw=true; });
+            document.getElementById('btnRescan').addEventListener('click', () => { runScreening(); overlayNeedsRedraw=true; });
+            document.getElementById('btnCsv').addEventListener('click', exportCSV);
             document.getElementById('btnReload').addEventListener('click', loadCatalog);
+
+            document.getElementById('btnSearch').addEventListener('click', runSearch);
+            document.getElementById('searchInput').addEventListener('keydown', e => { if (e.key === 'Enter') runSearch(); });
+            document.getElementById('searchInput').addEventListener('input', updateSuggestions);
+            document.getElementById('searchInput').addEventListener('blur', () => {
+                setTimeout(() => { document.getElementById('searchSuggest').style.display = 'none'; }, 150);
+            });
 
             document.getElementById('filterAll').addEventListener('click', () => setThreatFilter('all'));
             document.getElementById('filterCrit').addEventListener('click', () => setThreatFilter('crit'));
             document.getElementById('filterHigh').addEventListener('click', () => setThreatFilter('high'));
 
-            ['chkSat','chkDeb','chkRb'].forEach((id, t) => document.getElementById(id).addEventListener('change', e => { showTypes[t]=e.target.checked; rebuildDisplayBuffer(); }));
+            ['chkSat','chkDeb','chkRb'].forEach((id, t) => document.getElementById(id).addEventListener('change', e => { showTypes[t]=e.target.checked; rebuildDisplayBuffer(true); }));
             document.getElementById('chkOrbits').addEventListener('change', e => { showOrbits=e.target.checked; overlayNeedsRedraw=true; });
+
             const lbs = document.querySelectorAll('#limitGroup .seg-btn');
-            const sync = () => lbs.forEach(b => b.classList.toggle('active', parseInt(b.dataset.limit,10)===displayLimit));
-            sync(); lbs.forEach(b => b.addEventListener('click', () => { displayLimit=parseInt(b.dataset.limit,10); sync(); rebuildDisplayBuffer(); }));
+            const syncLim = () => lbs.forEach(b => b.classList.toggle('active', parseInt(b.dataset.limit,10)===displayLimit));
+            syncLim(); lbs.forEach(b => b.addEventListener('click', () => { displayLimit=parseInt(b.dataset.limit,10); syncLim(); rebuildDisplayBuffer(true); }));
         }
 
         resize(); initWebGL(); updateCameraMatrix(); setupUI(); requestAnimationFrame(frame); loadCatalog();
