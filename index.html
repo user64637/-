@@ -89,10 +89,7 @@
             color: var(--accent); margin: 0 0 6px 0;
             display: flex; justify-content: space-between; align-items: center; gap: 6px;
         }
-        .sub-badge {
-            font-size: 10px; font-weight: 500; text-transform: none; letter-spacing: 0;
-            color: var(--muted);
-        }
+        .sub-badge { font-size: 10px; font-weight: 500; text-transform: none; letter-spacing: 0; color: var(--muted); }
         .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
         .stat-box {
             background: rgba(30, 58, 110, 0.35); border: 1px solid rgba(96, 165, 250, 0.2);
@@ -213,83 +210,19 @@
         .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #38bdf8, #4ade80); transition: width 0.2s ease; }
 
         @media (max-width: 768px) {
-            .topbar {
-                top: 6px;
-                left: 6px;
-                right: 6px;
-                gap: 6px;
-                flex-wrap: nowrap;
-                align-items: center;
-                justify-content: space-between;
-            }
-            .brand {
-                padding: 5px 8px;
-                gap: 6px;
-                min-width: 0;
-                flex: 0 1 auto;
-            }
-            .brand-title {
-                font-size: 11.5px;
-            }
-            .source-pill {
-                font-size: 9px;
-                padding: 2px 5px;
-                max-width: 82px;
-                overflow: hidden;
-                text-overflow: ellipsis;
-            }
-            .telemetry-pill {
-                display: none;
-            }
-            .top-actions {
-                gap: 4px;
-                flex-shrink: 0;
-            }
-            .chip-btn {
-                padding: 6px 8px;
-                font-size: 11px;
-                border-radius: 8px;
-                white-space: nowrap;
-            }
-
-            .left-panel,
-            .right-panel {
-                top: auto;
-                left: 6px;
-                right: 6px;
-                bottom: 62px;
-                width: auto;
-                max-height: 48vh;
-                padding: 10px;
-                border-radius: 12px;
-            }
-
-            .bottombar {
-                bottom: 6px;
-                left: 6px;
-                right: 6px;
-                transform: none;
-                display: grid;
-                grid-template-columns: 1fr auto 1.15fr 1fr;
-                gap: 4px;
-                padding: 5px;
-                max-width: none;
-                overflow: visible;
-            }
-            .bottombar button,
-            .bottombar select {
-                padding: 7px 4px;
-                font-size: 11px;
-                text-align: center;
-                min-width: 0;
-            }
-
-            #tooltip {
-                max-width: calc(100vw - 16px);
-                font-size: 10.5px;
-            }
+            .topbar { top: 6px; left: 6px; right: 6px; gap: 6px; flex-wrap: nowrap; align-items: center; justify-content: space-between; }
+            .brand { padding: 5px 8px; gap: 6px; min-width: 0; flex: 0 1 auto; }
+            .brand-title { font-size: 11.5px; }
+            .source-pill { font-size: 9px; padding: 2px 5px; max-width: 82px; overflow: hidden; text-overflow: ellipsis; }
+            .telemetry-pill { display: none; }
+            .top-actions { gap: 4px; flex-shrink: 0; }
+            .chip-btn { padding: 6px 8px; font-size: 11px; border-radius: 8px; white-space: nowrap; }
+            .left-panel, .right-panel { top: auto; left: 6px; right: 6px; bottom: 62px; width: auto; max-height: 48vh; padding: 10px; border-radius: 12px; }
+            .bottombar { bottom: 6px; left: 6px; right: 6px; transform: none; display: grid; grid-template-columns: 1fr auto 1.15fr 1fr; gap: 4px; padding: 5px; max-width: none; overflow: visible; }
+            .bottombar button, .bottombar select { padding: 7px 4px; font-size: 11px; text-align: center; min-width: 0; }
+            #tooltip { max-width: calc(100vw - 16px); font-size: 10.5px; }
         }
-    
+
         .help-backdrop {
             position: fixed; inset: 0; z-index: 60;
             background: rgba(2, 6, 15, 0.72); backdrop-filter: blur(6px);
@@ -322,10 +255,7 @@
             border-top: 1px solid rgba(148, 163, 184, 0.2);
             font-size: 11.5px; color: var(--muted); line-height: 1.45;
         }
-        @media (max-width: 768px) {
-            .help-grid { grid-template-columns: 1fr; }
-        }
-
+        @media (max-width: 768px) { .help-grid { grid-template-columns: 1fr; } }
     </style>
 </head>
 <body>
@@ -380,7 +310,7 @@
             <div class="section-title">
                 <span>Опасные сближения ≤ 25 км (2 ч)</span>
                 <span style="display:flex;gap:4px;">
-                    <button class="chip-btn" id="btnCsv" type="button" style="padding:2px 6px;font-size:10px;" title="Экспорт отчёта в Excel">Excel</button>
+                    <button class="chip-btn" id="btnCsv" type="button" style="padding:2px 6px;font-size:10px;" title="Скачать таблицу в формате CSV">Таблица</button>
                     <button class="chip-btn" id="btnRescan" type="button" style="padding:2px 6px;font-size:10px;">Пересчёт</button>
                 </span>
             </div>
@@ -455,7 +385,6 @@
         <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
     </div>
 
-
     <div class="help-backdrop" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
         <div class="help-modal">
             <div class="help-head">
@@ -466,7 +395,7 @@
                 <div class="help-item"><b>Верхняя телеметрия</b><span>Показывает размер базы TLE, число объектов на экране, эпоху данных, время скрининга (мс) и текущий FPS.</span></div>
                 <div class="help-item"><b>Угрозы и фильтры (&lt;10 / 10–25 км)</b><span>Список сближений на 2 ч вперёд с сортировкой по времени. Клик по карточке фокусирует камеру и подсвечивает орбиты пары.</span></div>
                 <div class="help-item"><b>Поиск по имени / NORAD</b><span>Быстрый поиск спутника или обломка с автодополнением, выделением орбиты и автофокусом.</span></div>
-                <div class="help-item"><b>Excel (экспорт отчёта)</b><span>Выгружает найденные сближения в таблицу .xls (дистанция, ΔV, время до сближения, высота, NORAD).</span></div>
+                <div class="help-item"><b>Таблица (экспорт CSV)</b><span>Выгружает найденные сближения в универсальный файл .csv (дистанция, ΔV, время до сближения, высота, NORAD).</span></div>
                 <div class="help-item"><b>Типы и лимит точек</b><span>Включение/отключение КА, обломков и ступеней РН; лимиты 2K / 6K / 12K / Все для баланса FPS на ПК и телефоне.</span></div>
                 <div class="help-item"><b>Профиль высот и время</b><span>Гистограмма распределения LEO (200–2000 км). Внизу: Пуск/Пауза, ускорение 1×–600×, показ угроз и Обновить.</span></div>
             </div>
@@ -502,16 +431,8 @@
         let playing = false, speedMultiplier = 120, simTimeOffsetSec = 0;
 
         let threats = {
-            displayedAll: [],
-            displayedCrit: [],
-            displayedHigh: [],
-            allList: [],
-            allCount: 0,
-            crit: 0,
-            high: 0,
-            checkedPairs: 0,
-            computeMs: 0,
-            timestamp: null
+            displayedAll: [], displayedCrit: [], displayedHigh: [], allList: [],
+            allCount: 0, crit: 0, high: 0, checkedPairs: 0, computeMs: 0, timestamp: null
         };
         let selectedThreatIdx = -1, hoveredObjIdx = -1, hoveredThreatIdx = -1, searchedObjIdx = -1;
 
@@ -568,8 +489,7 @@
                     const l2 = lines[i + 1];
                     if (l2.length >= 69 && l2.startsWith('2 ')) {
                         const name = (i > 0 && !lines[i - 1].startsWith('1 ') && !lines[i - 1].startsWith('2 '))
-                            ? lines[i - 1]
-                            : ('OBJ-' + l2.substring(2, 7).trim());
+                            ? lines[i - 1] : ('OBJ-' + l2.substring(2, 7).trim());
                         const yr2 = parseInt(l1.substring(18, 20).trim(), 10);
                         const day = parseFloat(l1.substring(20, 32).trim());
                         const year = yr2 >= 57 ? 1900 + yr2 : 2000 + yr2;
@@ -729,26 +649,21 @@
 
         function runScreening() {
             const t0 = performance.now();
-            const pool = displayIndices;
-            const n = pool.length;
+            const pool = displayIndices, n = pool.length;
             if (n < 2) {
                 threats = {
                     displayedAll: [], displayedCrit: [], displayedHigh: [], allList: [],
                     allCount: 0, crit: 0, high: 0, checkedPairs: 0,
                     computeMs: performance.now() - t0, timestamp: new Date()
                 };
-                selectedThreatIdx = -1;
-                updateThreatUI();
-                overlayNeedsRedraw = true;
-                return;
+                selectedThreatIdx = -1; updateThreatUI(); overlayNeedsRedraw = true; return;
             }
 
             const order = new Int32Array(n);
             for (let i = 0; i < n; i++) order[i] = pool[i];
             order.sort((a, b) => catalog[a].r - catalog[b].r);
 
-            const targets = [];
-            const satPool = [], debPool = [];
+            const targets = [], satPool = [], debPool = [];
             for (let i = 0; i < n; i++) {
                 const idx = order[i], o = catalog[idx];
                 if (o.important || o.type === TYPE_RB) targets.push(idx);
@@ -758,12 +673,9 @@
             const addSample = (arr, maxN) => {
                 if (!arr.length) return;
                 const step = Math.max(1, arr.length / maxN);
-                for (let k = 0; k < Math.min(arr.length, maxN); k++) {
-                    targets.push(arr[Math.floor(k * step)]);
-                }
+                for (let k = 0; k < Math.min(arr.length, maxN); k++) targets.push(arr[Math.floor(k * step)]);
             };
-            addSample(satPool, 140);
-            addSample(debPool, 80);
+            addSample(satPool, 140); addSample(debPool, 80);
 
             const findLowIdx = minR => {
                 let lo = 0, hi = n;
@@ -771,8 +683,7 @@
                 return lo;
             };
 
-            const seenPairs = new Set();
-            const critPairs = [], highPairs = [];
+            const seenPairs = new Set(), critPairs = [], highPairs = [];
             let checked = 0;
             const tmp1 = new Float64Array(3), tmp2 = new Float64Array(3);
 
@@ -793,8 +704,7 @@
                     if (!hit) continue;
                     const relV = relativeSpeedKmS(o1, o2, hit.t);
 
-                    evalPosKm(o1, hit.t, tmp1);
-                    evalPosKm(o2, hit.t, tmp2);
+                    evalPosKm(o1, hit.t, tmp1); evalPosKm(o2, hit.t, tmp2);
                     const sameConstellation = (
                         (o1.name.startsWith('STARLINK-') && o2.name.startsWith('STARLINK-')) ||
                         (o1.name.startsWith('ONEWEB-') && o2.name.startsWith('ONEWEB-')) ||
@@ -811,89 +721,52 @@
                         dtMin: Math.max(0, (hit.t - simTimeOffsetSec) / 60),
                         relV, level: isCrit ? 3 : 2,
                         riskLabel: isCrit ? 'Критич.' : 'Высокий',
-                        p1: [tmp1[0], tmp1[1], tmp1[2]],
-                        p2: [tmp2[0], tmp2[1], tmp2[2]],
+                        p1: [tmp1[0], tmp1[1], tmp1[2]], p2: [tmp2[0], tmp2[1], tmp2[2]],
                         mid: [(tmp1[0] + tmp2[0]) * 0.5, (tmp1[1] + tmp2[1]) * 0.5, (tmp1[2] + tmp2[2]) * 0.5]
                     };
-                    if (isCrit) critPairs.push(entry);
-                    else highPairs.push(entry);
+                    if (isCrit) critPairs.push(entry); else highPairs.push(entry);
                 }
             }
 
             const sortByTime = (a, b) => a.dtMin - b.dtMin || a.dist - b.dist;
-            critPairs.sort(sortByTime);
-            highPairs.sort(sortByTime);
+            critPairs.sort(sortByTime); highPairs.sort(sortByTime);
             const allSorted = critPairs.concat(highPairs).sort(sortByTime);
 
             threats = {
                 displayedAll: allSorted.slice(0, MAX_DISPLAY_THREATS),
                 displayedCrit: critPairs.slice(0, MAX_DISPLAY_THREATS),
                 displayedHigh: highPairs.slice(0, MAX_DISPLAY_THREATS),
-                allList: allSorted,
-                allCount: allSorted.length,
-                crit: critPairs.length,
-                high: highPairs.length,
-                checkedPairs: checked,
-                computeMs: performance.now() - t0,
-                timestamp: new Date()
+                allList: allSorted, allCount: allSorted.length, crit: critPairs.length, high: highPairs.length,
+                checkedPairs: checked, computeMs: performance.now() - t0, timestamp: new Date()
             };
-
-            selectedThreatIdx = -1;
-            orbitBuffersDirty = true;
-            updateThreatUI();
-            overlayNeedsRedraw = true;
+            selectedThreatIdx = -1; orbitBuffersDirty = true; updateThreatUI(); overlayNeedsRedraw = true;
         }
 
-        function exportExcel() {
+        function exportCSV() {
             const list = threats.allList;
             if (!list.length) return;
-            const escXml = s => String(s == null ? '' : s)
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;');
             const headers = [
                 '№', 'Уровень', 'Риск', 'Через (мин)', 'Объект 1', 'NORAD 1',
                 'Объект 2', 'NORAD 2', 'Дистанция (км)', 'dV (км/с)', 'Высота (км)'
             ];
-            let rowsXml = '<Row>' + headers.map(h =>
-                `<Cell ss:StyleID="hdr"><Data ss:Type="String">${escXml(h)}</Data></Cell>`
-            ).join('') + '</Row>';
+            const escCsv = v => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`;
+            const lines = [headers.map(escCsv).join(';')];
             list.forEach((th, i) => {
                 const lvl = th.level === 3 ? '<10 км' : '10–25 км';
                 const risk = th.riskLabel || (th.level === 3 ? 'Критич.' : 'Высокий');
-                rowsXml += '<Row>' +
-                    `<Cell><Data ss:Type="Number">${i + 1}</Data></Cell>` +
-                    `<Cell><Data ss:Type="String">${escXml(lvl)}</Data></Cell>` +
-                    `<Cell><Data ss:Type="String">${escXml(risk)}</Data></Cell>` +
-                    `<Cell><Data ss:Type="Number">${th.dtMin.toFixed(1)}</Data></Cell>` +
-                    `<Cell><Data ss:Type="String">${escXml(th.o1.name)}</Data></Cell>` +
-                    `<Cell><Data ss:Type="Number">${th.o1.id}</Data></Cell>` +
-                    `<Cell><Data ss:Type="String">${escXml(th.o2.name)}</Data></Cell>` +
-                    `<Cell><Data ss:Type="Number">${th.o2.id}</Data></Cell>` +
-                    `<Cell><Data ss:Type="Number">${th.dist.toFixed(2)}</Data></Cell>` +
-                    `<Cell><Data ss:Type="Number">${th.relV.toFixed(2)}</Data></Cell>` +
-                    `<Cell><Data ss:Type="Number">${Math.round(th.o1.alt)}</Data></Cell>` +
-                    '</Row>';
+                lines.push([
+                    i + 1, lvl, risk, th.dtMin.toFixed(1).replace('.', ','),
+                    th.o1.name, th.o1.id, th.o2.name, th.o2.id,
+                    th.dist.toFixed(2).replace('.', ','),
+                    th.relV.toFixed(2).replace('.', ','),
+                    Math.round(th.o1.alt)
+                ].map(escCsv).join(';'));
             });
-            const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<?mso-application progid="Excel.Sheet"?>
-<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
-          xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">
-  <Styles>
-    <Style ss:ID="hdr">
-      <Font ss:Bold="1"/>
-      <Interior ss:Color="#DCE6F1" ss:Pattern="Solid"/>
-    </Style>
-  </Styles>
-  <Worksheet ss:Name="Опасные сближения">
-    <Table>${rowsXml}</Table>
-  </Worksheet>
-</Workbook>`;
-            const blob = new Blob([xml], { type: 'application/vnd.ms-excel;charset=utf-8;' });
+            const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = `leo_threats_${new Date().toISOString().slice(0, 10)}.xls`;
+            a.download = `leo_threats_${new Date().toISOString().slice(0, 10)}.csv`;
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
@@ -903,10 +776,8 @@
         function drawAltHistogram() {
             const c = document.getElementById('altHist');
             if (!c || !catalog.length) return;
-            const ctx = c.getContext('2d');
-            const w = c.width, h = c.height;
+            const ctx = c.getContext('2d'), w = c.width, h = c.height;
             ctx.clearRect(0, 0, w, h);
-
             const bins = 20, minAlt = 200, maxAlt = 2000, step = (maxAlt - minAlt) / bins;
             const counts = new Float32Array(bins);
             for (let i = 0; i < catalog.length; i++) {
@@ -915,20 +786,14 @@
             }
             let maxC = 1;
             for (let b = 0; b < bins; b++) if (counts[b] > maxC) maxC = counts[b];
-
             const padB = 16, barW = w / bins;
             for (let b = 0; b < bins; b++) {
-                const bh = (counts[b] / maxC) * (h - padB - 8);
-                const altMid = minAlt + (b + 0.5) * step;
-                ctx.fillStyle = (altMid >= 500 && altMid <= 600) ? '#4ade80'
-                              : (altMid >= 720 && altMid <= 880) ? '#f87171'
-                              : '#38bdf8';
+                const bh = (counts[b] / maxC) * (h - padB - 8), altMid = minAlt + (b + 0.5) * step;
+                ctx.fillStyle = (altMid >= 500 && altMid <= 600) ? '#4ade80' : (altMid >= 720 && altMid <= 880) ? '#f87171' : '#38bdf8';
                 ctx.globalAlpha = 0.85;
                 ctx.fillRect(b * barW + 1, h - padB - bh, Math.max(1, barW - 2), bh);
             }
-            ctx.globalAlpha = 1;
-            ctx.fillStyle = '#93a7c7';
-            ctx.font = '9px system-ui, sans-serif';
+            ctx.globalAlpha = 1; ctx.fillStyle = '#93a7c7'; ctx.font = '9px system-ui, sans-serif';
             ctx.textAlign = 'left'; ctx.fillText('200 км', 4, h - 4);
             ctx.textAlign = 'center'; ctx.fillText('550 (LEO)', w * 0.25, h - 4);
             ctx.textAlign = 'center'; ctx.fillText('800 (мусор)', w * 0.60, h - 4);
@@ -940,9 +805,7 @@
             const shown = displayIndices.length;
             for (let k = 0; k < shown; k++) {
                 const t = catalog[displayIndices[k]].type;
-                if (t === TYPE_SAT) s++;
-                else if (t === TYPE_DEB) d++;
-                else rb++;
+                if (t === TYPE_SAT) s++; else if (t === TYPE_DEB) d++; else rb++;
             }
             document.getElementById('totalCount').textContent = formatNum(shown);
             document.getElementById('satCount').textContent = formatNum(s);
@@ -951,7 +814,6 @@
             document.getElementById('catalogBaseLabel').textContent = `в базе: ${formatNum(catalog.length)}`;
             document.getElementById('telTotal').textContent = formatNum(catalog.length);
             document.getElementById('telShown').textContent = formatNum(shown);
-
             const den = Math.max(1, shown);
             document.getElementById('satPct').textContent = (s / den * 100).toFixed(1) + '%';
             document.getElementById('debPct').textContent = (d / den * 100).toFixed(1) + '%';
@@ -961,25 +823,18 @@
         function rebuildDisplayBuffer(rescanThreats = false) {
             const forcedSet = new Set();
             if (searchedObjIdx >= 0 && searchedObjIdx < catalog.length) forcedSet.add(searchedObjIdx);
-            for (let i = 0; i < catalog.length; i++) {
-                if (showTypes[catalog[i].type] && catalog[i].important) forcedSet.add(i);
-            }
-
+            for (let i = 0; i < catalog.length; i++) if (showTypes[catalog[i].type] && catalog[i].important) forcedSet.add(i);
             const satIdx = [], debIdx = [], rbIdx = [];
             for (let i = 0; i < catalog.length; i++) {
                 if (forcedSet.has(i)) continue;
                 const o = catalog[i];
                 if (!showTypes[o.type]) continue;
-                if (o.type === TYPE_SAT) satIdx.push(i);
-                else if (o.type === TYPE_DEB) debIdx.push(i);
-                else rbIdx.push(i);
+                if (o.type === TYPE_SAT) satIdx.push(i); else if (o.type === TYPE_DEB) debIdx.push(i); else rbIdx.push(i);
             }
-
             const totalAvailable = forcedSet.size + satIdx.length + debIdx.length + rbIdx.length;
             const cap = displayLimit === 0 ? totalAvailable : Math.min(displayLimit, totalAvailable);
             const out = Array.from(forcedSet);
-            const need = Math.max(0, cap - out.length);
-            const poolTotal = satIdx.length + debIdx.length + rbIdx.length;
+            const need = Math.max(0, cap - out.length), poolTotal = satIdx.length + debIdx.length + rbIdx.length;
 
             if (need >= poolTotal) {
                 for (let i = 0; i < rbIdx.length; i++) out.push(rbIdx[i]);
@@ -994,19 +849,14 @@
                     for (let k = 0; k < take; k++) out.push(arr[Math.floor(k * step)]);
                 };
                 const rbShare = Math.min(rbIdx.length, Math.max(Math.round(need * (rbIdx.length / poolTotal)), Math.min(rbIdx.length, 40)));
-                const remAfterRb = Math.max(0, need - rbShare);
-                const debPool = debIdx.length + satIdx.length;
+                const remAfterRb = Math.max(0, need - rbShare), debPool = debIdx.length + satIdx.length;
                 const debShare = debPool > 0 ? Math.min(debIdx.length, Math.round(remAfterRb * (debIdx.length / debPool))) : 0;
                 const satShare = Math.min(satIdx.length, Math.max(0, need - rbShare - debShare));
-                takeSample(rbIdx, rbShare);
-                takeSample(debIdx, debShare);
-                takeSample(satIdx, satShare);
+                takeSample(rbIdx, rbShare); takeSample(debIdx, debShare); takeSample(satIdx, satShare);
                 if (out.length < cap) {
                     const used = new Set(out);
                     for (const pool of [satIdx, debIdx, rbIdx]) {
-                        for (let i = 0; i < pool.length && out.length < cap; i++) {
-                            if (!used.has(pool[i])) { out.push(pool[i]); used.add(pool[i]); }
-                        }
+                        for (let i = 0; i < pool.length && out.length < cap; i++) if (!used.has(pool[i])) { out.push(pool[i]); used.add(pool[i]); }
                     }
                 }
             }
@@ -1022,8 +872,7 @@
             pickScreenOcc = new Uint8Array(count);
 
             for (let k = 0; k < count; k++) {
-                const idx = displayIndices[k];
-                const o = catalog[idx], c3 = k * 3;
+                const idx = displayIndices[k], o = catalog[idx], c3 = k * 3;
                 if (idx === searchedObjIdx) { colorBufferData[c3] = 1.0; colorBufferData[c3+1] = 0.95; colorBufferData[c3+2] = 0.25; sizeBufferData[k] = 9.0; }
                 else if (o.important) { colorBufferData[c3] = 0.22; colorBufferData[c3+1] = 0.85; colorBufferData[c3+2] = 1.0; sizeBufferData[k] = 7.5; }
                 else if (o.type === TYPE_SAT) { colorBufferData[c3] = 0.29; colorBufferData[c3+1] = 0.87; colorBufferData[c3+2] = 0.50; sizeBufferData[k] = 3.0; }
@@ -1036,9 +885,7 @@
                 gl.bindBuffer(gl.ARRAY_BUFFER, glState.ptsSizeBuf); gl.bufferData(gl.ARRAY_BUFFER, sizeBufferData, gl.STATIC_DRAW);
                 gl.bindBuffer(gl.ARRAY_BUFFER, glState.ptsPosBuf); gl.bufferData(gl.ARRAY_BUFFER, pointsBufferData, gl.DYNAMIC_DRAW);
             }
-            pickGridDirty = true;
-            orbitBuffersDirty = true;
-            updateDisplayedStats();
+            pickGridDirty = true; orbitBuffersDirty = true; updateDisplayedStats();
             if (rescanThreats) runScreening();
             sceneNeedsRedraw = true; overlayNeedsRedraw = true;
         }
@@ -1048,11 +895,10 @@
             for (let k = 0; k < count; k++) {
                 const o = catalog[displayIndices[k]], u = o.u0 + o.omega * t;
                 const cu = Math.cos(u), su = Math.sin(u), rN = o.r * INV_EARTH_R;
-                const x = rN * (cu * o.px + su * o.qx), y = rN * (cu * o.py + su * o.qy), z = rN * (cu * o.pz + su * o.qz);
                 const c3 = k * 3;
-                pointsBufferData[c3] = lastPointPositions[c3] = x;
-                pointsBufferData[c3+1] = lastPointPositions[c3+1] = y;
-                pointsBufferData[c3+2] = lastPointPositions[c3+2] = z;
+                pointsBufferData[c3] = lastPointPositions[c3] = rN * (cu * o.px + su * o.qx);
+                pointsBufferData[c3+1] = lastPointPositions[c3+1] = rN * (cu * o.py + su * o.qy);
+                pointsBufferData[c3+2] = lastPointPositions[c3+2] = rN * (cu * o.pz + su * o.qz);
             }
             if (gl && glState && !contextLost && count > 0) {
                 gl.bindBuffer(gl.ARRAY_BUFFER, glState.ptsPosBuf);
@@ -1071,47 +917,34 @@
             const p = gl.createProgram(); gl.attachShader(p, vs); gl.attachShader(p, fs); gl.linkProgram(p);
             return gl.getProgramParameter(p, gl.LINK_STATUS) ? p : null;
         }
-
         function getSunDirUTC() {
-            const d = new Date();
-            const utcH = d.getUTCHours() + d.getUTCMinutes() / 60;
+            const d = new Date(), utcH = d.getUTCHours() + d.getUTCMinutes() / 60;
             const lon = (12 - utcH) * 15 * DEG2RAD;
             const decl = -23.44 * DEG2RAD * Math.cos(TWO_PI * (d.getUTCMonth() * 30 + d.getUTCDate() + 10) / 365);
             return [Math.cos(decl) * Math.cos(lon), Math.cos(decl) * Math.sin(lon), Math.sin(decl)];
         }
 
         function createOrbitRingVBO(o, segs = 96) {
-            const rN = o.r * INV_EARTH_R;
-            const verts = new Float32Array((segs + 1) * 3);
+            const rN = o.r * INV_EARTH_R, verts = new Float32Array((segs + 1) * 3);
             for (let i = 0; i <= segs; i++) {
                 const u = TWO_PI * i / segs, cu = Math.cos(u), su = Math.sin(u);
                 verts[i * 3] = rN * (cu * o.px + su * o.qx);
                 verts[i * 3 + 1] = rN * (cu * o.py + su * o.qy);
                 verts[i * 3 + 2] = rN * (cu * o.pz + su * o.qz);
             }
-            const buf = gl.createBuffer();
-            gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-            gl.bufferData(gl.ARRAY_BUFFER, verts, gl.STATIC_DRAW);
+            const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, verts, gl.STATIC_DRAW);
             return { buf, count: segs + 1 };
         }
-
         function clearOrbitVBOs() {
             if (!gl) { activeOrbitVbos = []; return; }
-            for (const item of activeOrbitVbos) {
-                if (item && item.buf) gl.deleteBuffer(item.buf);
-            }
+            for (const item of activeOrbitVbos) if (item && item.buf) gl.deleteBuffer(item.buf);
             activeOrbitVbos = [];
         }
-
         function rebuildOrbitVBOs() {
             clearOrbitVBOs();
-            if (!gl || !glState || contextLost || !showOrbits) {
-                orbitBuffersDirty = false;
-                return;
-            }
+            if (!gl || !glState || contextLost || !showOrbits) { orbitBuffersDirty = false; return; }
             if (searchedObjIdx >= 0 && searchedObjIdx < catalog.length) {
-                const vbo = createOrbitRingVBO(catalog[searchedObjIdx]);
-                activeOrbitVbos.push({ ...vbo, color: [0.99, 0.88, 0.28, 0.88] });
+                activeOrbitVbos.push({ ...createOrbitRingVBO(catalog[searchedObjIdx]), color: [0.99, 0.88, 0.28, 0.88] });
             }
             const activeList = getActiveThreats();
             if (showThreats && selectedThreatIdx >= 0 && selectedThreatIdx < activeList.length) {
@@ -1132,15 +965,12 @@
                 `precision mediump float; varying vec3 vNormal; uniform vec3 uEye; uniform vec3 uSun;
                  void main(){
                      vec3 N=normalize(vNormal), V=normalize(uEye-N), L=normalize(uSun);
-                     float ndl=dot(N,L);
-                     float day=smoothstep(-0.15,0.25,ndl);
+                     float ndl=dot(N,L), day=smoothstep(-0.15,0.25,ndl);
                      float lat=asin(clamp(N.z,-1.0,1.0)), lon=atan(N.y,N.x);
                      float grid=max(max(smoothstep(0.975,0.998,abs(cos(lat*6.0))),smoothstep(0.985,0.999,abs(cos(lon*6.0))))*0.25, smoothstep(0.994,0.9995,1.0-abs(N.z))*0.55);
                      float fres=pow(1.0-max(dot(N,V),0.0),2.8);
-                     vec3 nightCol=vec3(0.015,0.04,0.12);
-                     vec3 dayCol=vec3(0.06,0.24,0.52)*(0.6+0.55*max(ndl,0.0));
-                     vec3 col=mix(nightCol,dayCol,day)+vec3(0.24,0.62,0.98)*grid*0.5+vec3(0.18,0.55,1.0)*fres*0.85;
-                     gl_FragColor=vec4(col,1.0);
+                     vec3 nightCol=vec3(0.015,0.04,0.12), dayCol=vec3(0.06,0.24,0.52)*(0.6+0.55*max(ndl,0.0));
+                     gl_FragColor=vec4(mix(nightCol,dayCol,day)+vec3(0.24,0.62,0.98)*grid*0.5+vec3(0.18,0.55,1.0)*fres*0.85,1.0);
                  }`
             );
             const ptsProg = linkProgram(
@@ -1195,8 +1025,7 @@
             };
 
             gl.enable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
-            contextLost = false;
-            orbitBuffersDirty = true;
+            contextLost = false; orbitBuffersDirty = true;
             if (pointsBufferData.length > 0) {
                 gl.bindBuffer(gl.ARRAY_BUFFER, glState.ptsColorBuf); gl.bufferData(gl.ARRAY_BUFFER, colorBufferData, gl.STATIC_DRAW);
                 gl.bindBuffer(gl.ARRAY_BUFFER, glState.ptsSizeBuf); gl.bufferData(gl.ARRAY_BUFFER, sizeBufferData, gl.STATIC_DRAW);
@@ -1206,23 +1035,14 @@
         }
 
         glCanvas.addEventListener('webglcontextlost', e => {
-            e.preventDefault();
-            contextLost = true;
-            activeOrbitVbos = [];
+            e.preventDefault(); contextLost = true; activeOrbitVbos = [];
             const pill = document.getElementById('sourcePill');
             if (pill) { pill.textContent = 'WebGL пауза'; pill.classList.add('offline'); }
         }, false);
-
         glCanvas.addEventListener('webglcontextrestored', () => {
-            initWebGL();
-            resize();
-            sceneNeedsRedraw = true;
-            overlayNeedsRedraw = true;
+            initWebGL(); resize(); sceneNeedsRedraw = true; overlayNeedsRedraw = true;
             const pill = document.getElementById('sourcePill');
-            if (pill && catalog.length) {
-                pill.textContent = 'Celestrak live (TLE)';
-                pill.classList.remove('offline');
-            }
+            if (pill && catalog.length) { pill.textContent = 'Celestrak live (TLE)'; pill.classList.remove('offline'); }
         }, false);
 
         function updateCameraMatrix() {
@@ -1241,8 +1061,7 @@
             vp[1]=p5*v1; vp[5]=p5*v5; vp[9]=p5*v9; vp[13]=p5*v13;
             vp[2]=p10*v2; vp[6]=p10*v6; vp[10]=p10*v10; vp[14]=p10*v14+p14;
             vp[3]=p11*v2; vp[7]=p11*v6; vp[11]=p11*v10; vp[15]=p11*v14;
-            cam.dirty = false;
-            pickGridDirty = true;
+            cam.dirty = false; pickGridDirty = true;
         }
 
         function projectToScreen(x, y, z) {
@@ -1258,33 +1077,23 @@
             return (cx*cx+cy*cy+cz*cz) < 0.985;
         }
 
-        
         function rebuildPickGrid() {
             pickGrid.clear();
             const count = displayIndices.length;
             if (pickScreenX.length !== count) {
-                pickScreenX = new Float32Array(count);
-                pickScreenY = new Float32Array(count);
-                pickScreenOcc = new Uint8Array(count);
+                pickScreenX = new Float32Array(count); pickScreenY = new Float32Array(count); pickScreenOcc = new Uint8Array(count);
             }
             const vp = cam.vp;
             for (let k = 0; k < count; k++) {
-                const c3 = k * 3;
-                const x = lastPointPositions[c3], y = lastPointPositions[c3 + 1], z = lastPointPositions[c3 + 2];
+                const c3 = k * 3, x = lastPointPositions[c3], y = lastPointPositions[c3 + 1], z = lastPointPositions[c3 + 2];
                 const cw = vp[3] * x + vp[7] * y + vp[11] * z + vp[15];
                 if (cw <= 0.001) { pickScreenOcc[k] = 2; continue; }
                 const sx = ((vp[0] * x + vp[4] * y + vp[8] * z + vp[12]) / cw * 0.5 + 0.5) * cssW;
                 const sy = (0.5 - (vp[1] * x + vp[5] * y + vp[9] * z + vp[13]) / cw * 0.5) * cssH;
-                pickScreenX[k] = sx;
-                pickScreenY[k] = sy;
-                if (sx < 0 || sx >= cssW || sy < 0 || sy >= cssH || isOccludedByEarth(x, y, z)) {
-                    pickScreenOcc[k] = 2;
-                    continue;
-                }
+                pickScreenX[k] = sx; pickScreenY[k] = sy;
+                if (sx < 0 || sx >= cssW || sy < 0 || sy >= cssH || isOccludedByEarth(x, y, z)) { pickScreenOcc[k] = 2; continue; }
                 pickScreenOcc[k] = 0;
-                const gx = Math.floor(sx / PICK_CELL_PX);
-                const gy = Math.floor(sy / PICK_CELL_PX);
-                const key = (gx << 16) ^ gy;
+                const key = (Math.floor(sx / PICK_CELL_PX) << 16) ^ Math.floor(sy / PICK_CELL_PX);
                 let bucket = pickGrid.get(key);
                 if (!bucket) { bucket = []; pickGrid.set(key, bucket); }
                 bucket.push(k);
@@ -1312,20 +1121,16 @@
             gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, glState.earthIdxBuf); gl.drawElements(gl.TRIANGLES, glState.earthIdxCount, gl.UNSIGNED_SHORT, 0);
 
             if (activeOrbitVbos.length > 0) {
-                gl.depthMask(false);
-                gl.useProgram(glState.orbitProg);
-                gl.uniformMatrix4fv(glState.orbitLocVP, false, cam.vp);
-                gl.enableVertexAttribArray(glState.orbitLocPos);
+                gl.depthMask(false); gl.useProgram(glState.orbitProg);
+                gl.uniformMatrix4fv(glState.orbitLocVP, false, cam.vp); gl.enableVertexAttribArray(glState.orbitLocPos);
                 for (const item of activeOrbitVbos) {
                     gl.uniform4fv(glState.orbitLocColor, item.color);
-                    gl.bindBuffer(gl.ARRAY_BUFFER, item.buf);
-                    gl.vertexAttribPointer(glState.orbitLocPos, 3, gl.FLOAT, false, 0, 0);
+                    gl.bindBuffer(gl.ARRAY_BUFFER, item.buf); gl.vertexAttribPointer(glState.orbitLocPos, 3, gl.FLOAT, false, 0, 0);
                     gl.drawArrays(gl.LINE_STRIP, 0, item.count);
                 }
             }
             if (displayIndices.length > 0) {
-                gl.depthMask(true);
-                gl.useProgram(glState.ptsProg);
+                gl.depthMask(true); gl.useProgram(glState.ptsProg);
                 gl.uniformMatrix4fv(glState.ptsLocVP, false, cam.vp); gl.uniform1f(glState.ptsLocDpr, dpr);
                 gl.bindBuffer(gl.ARRAY_BUFFER, glState.ptsPosBuf); gl.enableVertexAttribArray(glState.ptsLocPos); gl.vertexAttribPointer(glState.ptsLocPos,3,gl.FLOAT,false,0,0);
                 gl.bindBuffer(gl.ARRAY_BUFFER, glState.ptsColorBuf); gl.enableVertexAttribArray(glState.ptsLocColor); gl.vertexAttribPointer(glState.ptsLocColor,3,gl.FLOAT,false,0,0);
@@ -1335,40 +1140,20 @@
             }
         }
 
-        function drawOrbitRing(o, strokeColor, lineWidth) {
-            const ctx = uiCtx, segs = 96, rN = o.r * INV_EARTH_R;
-            ctx.save(); ctx.lineWidth = lineWidth;
-            let prev = null, prevOcc = false;
-            for (let i = 0; i <= segs; i++) {
-                const u = TWO_PI*i/segs, cu = Math.cos(u), su = Math.sin(u);
-                const x = rN*(cu*o.px+su*o.qx), y = rN*(cu*o.py+su*o.qy), z = rN*(cu*o.pz+su*o.qz);
-                const s = projectToScreen(x,y,z), occ = isOccludedByEarth(x,y,z);
-                if (prev && s) {
-                    ctx.beginPath(); ctx.moveTo(prev.x, prev.y); ctx.lineTo(s.x, s.y);
-                    ctx.strokeStyle = strokeColor; ctx.globalAlpha = (occ||prevOcc) ? 0.2 : 0.82; ctx.stroke();
-                }
-                prev = s; prevOcc = occ;
-            }
-            ctx.restore();
-        }
-
         function renderOverlay(nowTs) {
             const ctx = uiCtx;
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
             ctx.clearRect(0, 0, cssW, cssH);
 
             if (searchedObjIdx >= 0 && searchedObjIdx < catalog.length && showOrbits) {
-                const so = catalog[searchedObjIdx];
-                const tmp = new Float64Array(3);
+                const so = catalog[searchedObjIdx], tmp = new Float64Array(3);
                 evalPosKm(so, simTimeOffsetSec, tmp);
                 const s = projectToScreen(tmp[0]*INV_EARTH_R, tmp[1]*INV_EARTH_R, tmp[2]*INV_EARTH_R);
                 if (s) {
-                    ctx.save();
-                    ctx.strokeStyle = '#fde047'; ctx.lineWidth = 2;
+                    ctx.save(); ctx.strokeStyle = '#fde047'; ctx.lineWidth = 2;
                     ctx.beginPath(); ctx.arc(s.x, s.y, 9, 0, TWO_PI); ctx.stroke();
                     ctx.fillStyle = '#fef08a'; ctx.font = '700 10px system-ui, sans-serif';
-                    ctx.fillText(so.name, s.x + 12, s.y + 3);
-                    ctx.restore();
+                    ctx.fillText(so.name, s.x + 12, s.y + 3); ctx.restore();
                 }
             }
 
@@ -1383,14 +1168,11 @@
             if (showThreats && activeList.length > 0) {
                 const pulse = 0.5 + 0.5 * Math.sin(nowTs * 0.005);
                 for (let i = 0; i < activeList.length; i++) {
-                    const th = activeList[i];
-                    const mx=th.mid[0]*INV_EARTH_R, my=th.mid[1]*INV_EARTH_R, mz=th.mid[2]*INV_EARTH_R;
+                    const th = activeList[i], mx=th.mid[0]*INV_EARTH_R, my=th.mid[1]*INV_EARTH_R, mz=th.mid[2]*INV_EARTH_R;
                     const s = projectToScreen(mx,my,mz); if (!s) continue;
                     const occ = isOccludedByEarth(mx,my,mz), isSel = i===selectedThreatIdx, isHov = i===hoveredThreatIdx;
-                    const color = th.level === 3 ? '#ef4444' : '#f97316';
-                    const baseR = isSel ? 12 : isHov ? 10 : 7.5;
-                    ctx.save();
-                    ctx.globalAlpha = occ ? (isSel?0.65:0.34) : 1.0;
+                    const color = th.level === 3 ? '#ef4444' : '#f97316', baseR = isSel ? 12 : isHov ? 10 : 7.5;
+                    ctx.save(); ctx.globalAlpha = occ ? (isSel?0.65:0.34) : 1.0;
                     ctx.beginPath(); ctx.arc(s.x, s.y, baseR+4+pulse*(th.level===3?7:4), 0, TWO_PI);
                     ctx.strokeStyle=color; ctx.lineWidth=isSel?2.2:1.4; ctx.globalAlpha*=(1-pulse*0.55); ctx.stroke();
                     ctx.globalAlpha = occ ? (isSel?0.72:0.4) : 0.95;
@@ -1419,16 +1201,13 @@
             document.getElementById('criticalCount').textContent = formatNum(threats.crit);
             document.getElementById('highCount').textContent = formatNum(threats.high);
             document.getElementById('telScreenMs').textContent = threats.computeMs.toFixed(1) + ' мс';
-
             document.getElementById('filterAll').classList.toggle('active', threatFilter === 'all');
             document.getElementById('filterCrit').classList.toggle('active', threatFilter === 'crit');
             document.getElementById('filterHigh').classList.toggle('active', threatFilter === 'high');
 
             const tStr = threats.timestamp ? threats.timestamp.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit',second:'2-digit'}) : '—';
             const modeLbl = threatFilter === 'crit' ? 'только &lt;10 км' : threatFilter === 'high' ? 'только 10–25 км' : 'все ≤25 км';
-            document.getElementById('threatMeta').innerHTML =
-                `Расчёт: <b>${threats.computeMs.toFixed(1)} мс</b> · по <b>${formatNum(displayIndices.length)}</b> об.<br>` +
-                `Фильтр: <b>${modeLbl}</b> · по времени · ${tStr}`;
+            document.getElementById('threatMeta').innerHTML = `Расчёт: <b>${threats.computeMs.toFixed(1)} мс</b> · по <b>${formatNum(displayIndices.length)}</b> об.<br>Фильтр: <b>${modeLbl}</b> · по времени · ${tStr}`;
 
             const listEl = document.getElementById('threatList');
             if (!activeList.length) {
@@ -1437,8 +1216,7 @@
             }
             listEl.innerHTML = activeList.map((th, i) => {
                 const lvlCls = th.level === 3 ? 'lvl-crit' : 'lvl-high';
-                const badge = th.level === 3 ? '&lt;10 км' : '10–25 км';
-                const badgeCol = th.level === 3 ? '#f87171' : '#fb923c';
+                const badge = th.level === 3 ? '&lt;10 км' : '10–25 км', badgeCol = th.level === 3 ? '#f87171' : '#fb923c';
                 const dStr = th.dtMin < 1 ? '&lt;1 мин' : th.dtMin < 60 ? Math.round(th.dtMin) + ' мин' : (th.dtMin / 60).toFixed(1) + ' ч';
                 return `<div class="threat-card ${lvlCls}${i === selectedThreatIdx ? ' selected' : ''}" data-idx="${i}">
                     <div class="threat-head"><span>#${i + 1} · <span style="color:${badgeCol}">${badge}</span></span><span>через ${dStr}</span></div>
@@ -1451,51 +1229,38 @@
 
         function setThreatFilter(mode) {
             threatFilter = (threatFilter === mode && mode !== 'all') ? 'all' : mode;
-            selectedThreatIdx = -1;
-            orbitBuffersDirty = true;
-            if (!showThreats) {
-                showThreats = true;
-                document.getElementById('btnThreats').classList.add('active');
-            }
-            updateThreatUI();
-            overlayNeedsRedraw = true;
+            selectedThreatIdx = -1; orbitBuffersDirty = true;
+            if (!showThreats) { showThreats = true; document.getElementById('btnThreats').classList.add('active'); }
+            updateThreatUI(); overlayNeedsRedraw = true;
         }
 
         function focusThreat(idx) {
             const activeList = getActiveThreats();
             if (idx < 0 || idx >= activeList.length) return;
-            selectedThreatIdx = idx;
-            orbitBuffersDirty = true;
+            selectedThreatIdx = idx; orbitBuffersDirty = true;
             const m = activeList[idx].mid;
             cam.tYaw = Math.atan2(m[1], m[0]); cam.tPitch = Math.atan2(m[2], Math.hypot(m[0], m[1]));
-            cam.tDist = Math.min(cam.tDist, IS_MOBILE ? 2.85 : 2.35); cam.vYaw = 0; cam.vPitch = 0;
+            cam.tDist = Math.min(cam.tDist, isMobileViewport() ? 2.85 : 2.35); cam.vYaw = 0; cam.vPitch = 0;
             updateThreatUI(); overlayNeedsRedraw = true;
-            if (window.innerWidth <= 768) {
+            if (isMobileViewport()) {
                 document.getElementById('leftPanel').classList.add('hidden');
                 document.getElementById('btnLeftPanel').classList.remove('active');
             }
         }
 
         function selectObjectByIndex(found) {
-            const resEl = document.getElementById('searchResult');
-            const sugEl = document.getElementById('searchSuggest');
+            const resEl = document.getElementById('searchResult'), sugEl = document.getElementById('searchSuggest');
             sugEl.style.display = 'none';
             if (found < 0 || found >= catalog.length) {
-                searchedObjIdx = -1;
-                resEl.style.display = 'block';
-                resEl.innerHTML = 'Объект не найден в текущем каталоге.';
-                rebuildDisplayBuffer(false);
-                return;
+                searchedObjIdx = -1; resEl.style.display = 'block'; resEl.innerHTML = 'Объект не найден в текущем каталоге.';
+                rebuildDisplayBuffer(false); return;
             }
             searchedObjIdx = found;
             const o = catalog[found];
             document.getElementById('searchInput').value = o.name;
-            const tmp = new Float64Array(3);
-            evalPosKm(o, simTimeOffsetSec, tmp);
-            cam.tYaw = Math.atan2(tmp[1], tmp[0]);
-            cam.tPitch = Math.atan2(tmp[2], Math.hypot(tmp[0], tmp[1]));
-            cam.tDist = Math.min(cam.tDist, IS_MOBILE ? 2.8 : 2.25);
-            cam.vYaw = 0; cam.vPitch = 0;
+            const tmp = new Float64Array(3); evalPosKm(o, simTimeOffsetSec, tmp);
+            cam.tYaw = Math.atan2(tmp[1], tmp[0]); cam.tPitch = Math.atan2(tmp[2], Math.hypot(tmp[0], tmp[1]));
+            cam.tDist = Math.min(cam.tDist, isMobileViewport() ? 2.8 : 2.25); cam.vYaw = 0; cam.vPitch = 0;
             resEl.style.display = 'block';
             resEl.innerHTML = `<b>${esc(o.name)}</b> (NORAD ${o.id})<br>h≈<b>${Math.round(o.alt)} км</b> · i=<b>${o.incDeg.toFixed(1)}°</b> · e=<b>${o.ecc.toFixed(4)}</b> · T=<b>${o.periodMin.toFixed(1)} мин</b>`;
             rebuildDisplayBuffer(false);
@@ -1508,20 +1273,13 @@
             const matches = [];
             for (let i = 0; i < catalog.length && matches.length < 10; i++) {
                 const o = catalog[i];
-                if (o.name.toUpperCase().includes(q) || String(o.id).includes(q)) {
-                    matches.push({ idx: i, o });
-                }
+                if (o.name.toUpperCase().includes(q) || String(o.id).includes(q)) matches.push({ idx: i, o });
             }
             if (!matches.length) { sugEl.style.display = 'none'; return; }
-            sugEl.innerHTML = matches.map(m =>
-                `<div class="suggest-item" data-idx="${m.idx}"><span><b>${esc(m.o.name)}</b></span><span class="suggest-meta">${m.o.id} · ${Math.round(m.o.alt)} км</span></div>`
-            ).join('');
+            sugEl.innerHTML = matches.map(m => `<div class="suggest-item" data-idx="${m.idx}"><span><b>${esc(m.o.name)}</b></span><span class="suggest-meta">${m.o.id} · ${Math.round(m.o.alt)} км</span></div>`).join('');
             sugEl.style.display = 'block';
             sugEl.querySelectorAll('.suggest-item').forEach(el => {
-                el.addEventListener('mousedown', e => {
-                    e.preventDefault();
-                    selectObjectByIndex(parseInt(el.dataset.idx, 10));
-                });
+                el.addEventListener('mousedown', e => { e.preventDefault(); selectObjectByIndex(parseInt(el.dataset.idx, 10)); });
             });
         }
 
@@ -1546,19 +1304,14 @@
         }
 
         async function fetchTextWithTimeout(url, timeoutMs) {
-            const ctrl = new AbortController();
-            const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+            const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), timeoutMs);
             try {
                 const resp = await fetch(url, { signal: ctrl.signal });
                 if (!resp.ok) return null;
                 const txt = await resp.text();
                 if (!txt || txt.trimStart().startsWith('<')) return null;
                 return txt;
-            } catch {
-                return null;
-            } finally {
-                clearTimeout(timer);
-            }
+            } catch { return null; } finally { clearTimeout(timer); }
         }
 
         async function fetchGroupReal(group, timeoutMs) {
@@ -1569,103 +1322,51 @@
                 'fengyun-1c-debris': './fengyun-1c-debris.tle',
                 'cosmos-1408-debris': './cosmos-1408-debris.tle'
             };
-            const tleTxt = await fetchTextWithTimeout(
-                `https://celestrak.org/NORAD/elements/gp.php?GROUP=${group}&FORMAT=tle`, timeoutMs
-            );
-            if (tleTxt) {
-                const parsed = parseTLEText(tleTxt);
-                if (parsed.length > 0) return { data: parsed, source: 'live' };
-            }
-            const jsonTxt = await fetchTextWithTimeout(
-                `https://celestrak.org/NORAD/elements/gp.php?GROUP=${group}&FORMAT=json`, timeoutMs
-            );
-            if (jsonTxt) {
-                try {
-                    const arr = JSON.parse(jsonTxt);
-                    if (Array.isArray(arr) && arr.length > 0) return { data: arr, source: 'live' };
-                } catch {}
-            }
+            const tleTxt = await fetchTextWithTimeout(`https://celestrak.org/NORAD/elements/gp.php?GROUP=${group}&FORMAT=tle`, timeoutMs);
+            if (tleTxt) { const parsed = parseTLEText(tleTxt); if (parsed.length > 0) return { data: parsed, source: 'live' }; }
+            const jsonTxt = await fetchTextWithTimeout(`https://celestrak.org/NORAD/elements/gp.php?GROUP=${group}&FORMAT=json`, timeoutMs);
+            if (jsonTxt) { try { const arr = JSON.parse(jsonTxt); if (Array.isArray(arr) && arr.length > 0) return { data: arr, source: 'live' }; } catch {} }
             if (localFiles[group]) {
                 const localTxt = await fetchTextWithTimeout(localFiles[group], 6000);
-                if (localTxt) {
-                    const parsed = parseTLEText(localTxt);
-                    if (parsed.length > 0) return { data: parsed, source: 'local' };
-                }
+                if (localTxt) { const parsed = parseTLEText(localTxt); if (parsed.length > 0) return { data: parsed, source: 'local' }; }
             }
             return { data: [], source: 'none' };
         }
 
         async function loadCatalog() {
-            const overlay = document.getElementById('loadingOverlay');
-            const status = document.getElementById('loadingStatus');
-            const countEl = document.getElementById('loadingCount');
-            const fill = document.getElementById('progressFill');
-            const pill = document.getElementById('sourcePill');
-
-            overlay.style.display = 'block';
-            fill.style.width = '4%';
-            countEl.textContent = 'Загружено: 0 объектов';
-
-            const groups = [
-                'cosmos-2251-debris',
-                'iridium-33-debris',
-                'fengyun-1c-debris',
-                'cosmos-1408-debris',
-                'active'
-            ];
-
+            const overlay = document.getElementById('loadingOverlay'), status = document.getElementById('loadingStatus');
+            const countEl = document.getElementById('loadingCount'), fill = document.getElementById('progressFill'), pill = document.getElementById('sourcePill');
+            overlay.style.display = 'block'; fill.style.width = '4%'; countEl.textContent = 'Загружено: 0 объектов';
+            const groups = ['cosmos-2251-debris', 'iridium-33-debris', 'fengyun-1c-debris', 'cosmos-1408-debris', 'active'];
             const seenIds = new Set(), loaded = [], nowMs = Date.now();
-            let usedLocalFallback = false, maxEpoch = 0;
-            simTimeOffsetSec = 0;
+            let usedLocalFallback = false, maxEpoch = 0; simTimeOffsetSec = 0;
 
             for (let i = 0; i < groups.length; i++) {
                 const g = groups[i];
                 status.textContent = `Группа: ${g} (${i + 1}/${groups.length})`;
                 fill.style.width = (4 + Math.round((i / groups.length) * 90)) + '%';
-                const timeout = g === 'active' ? 5000 : 4000;
-
-                const res = await fetchGroupReal(g, timeout);
+                const res = await fetchGroupReal(g, g === 'active' ? 5000 : 4000);
                 if (res.source === 'local') usedLocalFallback = true;
-
                 for (let j = 0; j < res.data.length; j++) {
                     const obj = buildOrbitalObject(res.data[j], nowMs);
-                    if (obj && !seenIds.has(obj.id)) {
-                        seenIds.add(obj.id);
-                        loaded.push(obj);
-                        if (obj.epochMs > maxEpoch) maxEpoch = obj.epochMs;
-                    }
+                    if (obj && !seenIds.has(obj.id)) { seenIds.add(obj.id); loaded.push(obj); if (obj.epochMs > maxEpoch) maxEpoch = obj.epochMs; }
                 }
                 countEl.textContent = `Загружено: ${formatNum(loaded.length)} объектов`;
             }
 
             if (loaded.length === 0) {
                 status.textContent = 'Не удалось загрузить данные. Проверьте сеть или наличие локальных .tle файлов.';
-                pill.textContent = 'нет данных';
-                pill.classList.add('offline');
-                fill.style.width = '100%';
-                setTimeout(() => { overlay.style.display = 'none'; }, 1800);
-                return;
+                pill.textContent = 'нет данных'; pill.classList.add('offline'); fill.style.width = '100%';
+                setTimeout(() => { overlay.style.display = 'none'; }, 1800); return;
             }
 
             catalog = loaded;
-            document.getElementById('telEpoch').textContent = maxEpoch > 0
-                ? new Date(maxEpoch).toLocaleDateString('ru-RU')
-                : '—';
-
-            if (usedLocalFallback) {
-                pill.textContent = 'Celestrak + локальный снимок';
-                pill.classList.add('offline');
-            } else {
-                pill.textContent = 'Celestrak live (TLE)';
-                pill.classList.remove('offline');
-            }
-
-            fill.style.width = '100%';
-            status.textContent = 'Расчёт сближений...';
+            document.getElementById('telEpoch').textContent = maxEpoch > 0 ? new Date(maxEpoch).toLocaleDateString('ru-RU') : '—';
+            if (usedLocalFallback) { pill.textContent = 'Celestrak + локальный снимок'; pill.classList.add('offline'); }
+            else { pill.textContent = 'Celestrak live (TLE)'; pill.classList.remove('offline'); }
+            fill.style.width = '100%'; status.textContent = 'Расчёт сближений...';
             countEl.textContent = `Всего в базе: ${formatNum(catalog.length)} объектов`;
-
-            rebuildDisplayBuffer(true);
-            drawAltHistogram();
+            rebuildDisplayBuffer(true); drawAltHistogram();
             setTimeout(() => { overlay.style.display = 'none'; }, 220);
         }
 
@@ -1690,15 +1391,13 @@
                 hoveredThreatIdx = bestT;
                 if (bestT >= 0) {
                     if (isClick) focusThreat(bestT);
-                    const th = activeList[bestT];
-                    const col = th.level === 3 ? '#f87171' : '#fb923c';
+                    const th = activeList[bestT], col = th.level === 3 ? '#f87171' : '#fb923c';
                     const dStr = th.dtMin < 1 ? '&lt;1 мин' : th.dtMin < 60 ? Math.round(th.dtMin) + ' мин' : (th.dtMin / 60).toFixed(1) + ' ч';
                     showTooltip(px, py, `<b style="color:${col}">Угроза #${bestT+1} (${th.level===3?'&lt;10 км':'10–25 км'}) · через ${dStr}</b><br>${esc(th.o1.name)} ↔ ${esc(th.o2.name)}<br>Дист.: <b>${th.dist.toFixed(1)} км</b> · ΔV: <b>${th.relV.toFixed(2)} км/с</b>`);
                     overlayNeedsRedraw = true; return;
                 }
-            } else {
-                hoveredThreatIdx = -1;
-            }
+            } else { hoveredThreatIdx = -1; }
+
             if (pickGridDirty) rebuildPickGrid();
             const maxR = isClick ? 16 : 12, maxRSq = maxR * maxR;
             const gx0 = Math.floor((px - maxR) / PICK_CELL_PX), gx1 = Math.floor((px + maxR) / PICK_CELL_PX);
@@ -1711,8 +1410,7 @@
                     for (let bi = 0; bi < bucket.length; bi++) {
                         const k = bucket[bi];
                         if (pickScreenOcc[k] !== 0) continue;
-                        const dx = pickScreenX[k] - px, dy = pickScreenY[k] - py;
-                        const dSq = dx * dx + dy * dy;
+                        const dx = pickScreenX[k] - px, dy = pickScreenY[k] - py, dSq = dx * dx + dy * dy;
                         if (dSq < bestDSq) { bestDSq = dSq; bestO = displayIndices[k]; }
                     }
                 }
@@ -1779,35 +1477,29 @@
             const bl = document.getElementById('btnLeftPanel'), br = document.getElementById('btnRightPanel');
             if (IS_MOBILE) { lp.classList.add('hidden'); rp.classList.add('hidden'); bl.classList.remove('active'); br.classList.remove('active'); }
             bl.addEventListener('click', () => {
-                const h = lp.classList.toggle('hidden');
-                bl.classList.toggle('active', !h);
-                if (isMobileViewport() && !h) {
-                    rp.classList.add('hidden');
-                    br.classList.remove('active');
-                }
+                const h = lp.classList.toggle('hidden'); bl.classList.toggle('active', !h);
+                if (isMobileViewport() && !h) { rp.classList.add('hidden'); br.classList.remove('active'); }
             });
             br.addEventListener('click', () => {
-                const h = rp.classList.toggle('hidden');
-                br.classList.toggle('active', !h);
-                if (isMobileViewport() && !h) {
-                    lp.classList.add('hidden');
-                    bl.classList.remove('active');
-                }
+                const h = rp.classList.toggle('hidden'); br.classList.toggle('active', !h);
+                if (isMobileViewport() && !h) { lp.classList.add('hidden'); bl.classList.remove('active'); }
             });
-            document.getElementById('btnResetCam').addEventListener('click', () => { cam.tYaw=0.78; cam.tPitch=0.42; cam.tDist=isMobileViewport()?3.9:3.1; cam.vYaw=0; cam.vPitch=0; selectedThreatIdx=-1; searchedObjIdx=-1; document.getElementById('searchResult').style.display='none'; updateThreatUI(); rebuildDisplayBuffer(false); overlayNeedsRedraw=true; });
+            document.getElementById('btnResetCam').addEventListener('click', () => {
+                cam.tYaw=0.78; cam.tPitch=0.42; cam.tDist=isMobileViewport()?3.9:3.1; cam.vYaw=0; cam.vPitch=0;
+                selectedThreatIdx=-1; searchedObjIdx=-1; document.getElementById('searchResult').style.display='none';
+                updateThreatUI(); rebuildDisplayBuffer(false); overlayNeedsRedraw=true;
+            });
             const bp = document.getElementById('btnPlay'); bp.addEventListener('click', () => { playing=!playing; bp.textContent=playing?'⏸ Пауза':'▶ Пуск'; bp.classList.toggle('active', playing); });
             document.getElementById('speedSelect').addEventListener('change', e => { speedMultiplier = parseFloat(e.target.value) || 120; });
-            const bt = document.getElementById('btnThreats'); bt.addEventListener('click', () => { showThreats=!showThreats; bt.classList.toggle('active', showThreats); overlayNeedsRedraw=true; });
+            const bt = document.getElementById('btnThreats'); bt.addEventListener('click', () => { showThreats=!showThreats; bt.classList.toggle('active', showThreats); orbitBuffersDirty=true; sceneNeedsRedraw=true; overlayNeedsRedraw=true; });
             document.getElementById('btnRescan').addEventListener('click', () => { runScreening(); overlayNeedsRedraw=true; });
-            document.getElementById('btnCsv').addEventListener('click', exportExcel);
+            document.getElementById('btnCsv').addEventListener('click', exportCSV);
             document.getElementById('btnReload').addEventListener('click', loadCatalog);
 
             document.getElementById('btnSearch').addEventListener('click', runSearch);
             document.getElementById('searchInput').addEventListener('keydown', e => { if (e.key === 'Enter') runSearch(); });
             document.getElementById('searchInput').addEventListener('input', updateSuggestions);
-            document.getElementById('searchInput').addEventListener('blur', () => {
-                setTimeout(() => { document.getElementById('searchSuggest').style.display = 'none'; }, 150);
-            });
+            document.getElementById('searchInput').addEventListener('blur', () => { setTimeout(() => { document.getElementById('searchSuggest').style.display = 'none'; }, 150); });
 
             document.getElementById('filterAll').addEventListener('click', () => setThreatFilter('all'));
             document.getElementById('filterCrit').addEventListener('click', () => setThreatFilter('crit'));
@@ -1820,14 +1512,11 @@
             const syncLim = () => lbs.forEach(b => b.classList.toggle('active', parseInt(b.dataset.limit,10)===displayLimit));
             syncLim(); lbs.forEach(b => b.addEventListener('click', () => { displayLimit=parseInt(b.dataset.limit,10); syncLim(); rebuildDisplayBuffer(true); }));
 
-            const helpModal = document.getElementById('helpModal');
-            const btnHelp = document.getElementById('btnHelp');
-            const btnCloseHelp = document.getElementById('btnCloseHelp');
+            const helpModal = document.getElementById('helpModal'), btnHelp = document.getElementById('btnHelp'), btnCloseHelp = document.getElementById('btnCloseHelp');
             const closeHelp = () => { helpModal.classList.remove('open'); btnHelp.classList.remove('active'); };
             btnHelp.addEventListener('click', () => {
                 const opening = !helpModal.classList.contains('open');
-                helpModal.classList.toggle('open', opening);
-                btnHelp.classList.toggle('active', opening);
+                helpModal.classList.toggle('open', opening); btnHelp.classList.toggle('active', opening);
             });
             btnCloseHelp.addEventListener('click', closeHelp);
             helpModal.addEventListener('click', e => { if (e.target === helpModal) closeHelp(); });
