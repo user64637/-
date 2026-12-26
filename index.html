@@ -12,7 +12,6 @@
             --text: #eef4ff;
             --muted: #93a7c7;
             --sat: #4ade80;
-            --rb: #fb923c;
             --deb: #f87171;
             --crit: #ef4444;
             --high: #f97316;
@@ -59,6 +58,7 @@
             padding: 7px 12px; font-size: 11px; color: var(--muted); white-space: nowrap;
         }
         .telemetry-pill b { color: var(--text); font-weight: 600; }
+        .telemetry-pill .clock-val { color: #bae6fd; font-variant-numeric: tabular-nums; }
         .top-actions { display: flex; gap: 6px; }
         .chip-btn {
             background: var(--panel); backdrop-filter: blur(10px); color: var(--text);
@@ -68,6 +68,15 @@
         .chip-btn:hover { background: rgba(30, 58, 110, 0.85); border-color: var(--accent); }
         .chip-btn.active { background: rgba(56, 189, 248, 0.25); border-color: var(--accent); color: #e0f2fe; }
 
+        .fps-banner {
+            position: fixed; top: 56px; left: 50%; transform: translateX(-50%); z-index: 35;
+            display: none; align-items: center; gap: 10px;
+            background: rgba(124, 45, 18, 0.94); border: 1px solid rgba(251, 146, 60, 0.65);
+            color: #ffedd5; border-radius: 10px; padding: 7px 12px; font-size: 11.5px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55); max-width: calc(100vw - 20px);
+        }
+        .fps-banner.show { display: flex; }
+
         .side-panel {
             position: fixed; z-index: 15; background: var(--panel); backdrop-filter: blur(12px);
             border: 1px solid var(--border); border-radius: 12px; padding: 12px;
@@ -76,11 +85,11 @@
         .side-panel::-webkit-scrollbar { width: 5px; }
         .side-panel::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 4px; }
         .left-panel {
-            top: 58px; left: 10px; bottom: 66px; width: 304px;
+            top: 58px; left: 10px; bottom: 86px; width: 312px;
             display: flex; flex-direction: column; gap: 9px;
         }
         .right-panel {
-            top: 58px; right: 10px; width: 256px; max-height: calc(100vh - 124px);
+            top: 58px; right: 10px; width: 262px; max-height: calc(100vh - 144px);
             display: flex; flex-direction: column; gap: 10px;
         }
         .hidden { display: none !important; }
@@ -90,16 +99,16 @@
             display: flex; justify-content: space-between; align-items: center; gap: 6px;
         }
         .sub-badge { font-size: 10px; font-weight: 500; text-transform: none; letter-spacing: 0; color: var(--muted); }
-        .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+        .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
         .stat-box {
             background: rgba(30, 58, 110, 0.35); border: 1px solid rgba(96, 165, 250, 0.2);
-            border-radius: 7px; padding: 6px 3px; text-align: center;
+            border-radius: 7px; padding: 6px 4px; text-align: center;
         }
-        .stat-val { font-size: 13px; font-weight: 700; color: #f8fafc; }
+        .stat-val { font-size: 14px; font-weight: 700; color: #f8fafc; }
         .stat-lbl { font-size: 9px; color: var(--muted); margin-top: 2px; }
 
         .search-wrap { position: relative; }
-        .search-row { display: flex; gap: 5px; }
+        .search-row { display: flex; gap: 4px; }
         .search-input {
             flex: 1; min-width: 0; background: rgba(15, 23, 42, 0.85); color: var(--text);
             border: 1px solid rgba(96, 165, 250, 0.32); border-radius: 7px;
@@ -122,20 +131,30 @@
         .suggest-item b { color: #fde047; font-weight: 600; }
         .suggest-meta { color: var(--muted); font-size: 10px; white-space: nowrap; }
         .search-result {
-            margin-top: 4px; font-size: 10.5px; color: #bae6fd; line-height: 1.4;
-            background: rgba(14, 56, 98, 0.45); border: 1px solid rgba(56, 189, 248, 0.35);
-            border-radius: 6px; padding: 5px 7px; display: none;
+            margin-top: 5px; font-size: 10.5px; color: #e0f2fe; line-height: 1.45;
+            background: rgba(14, 56, 98, 0.48); border: 1px solid rgba(56, 189, 248, 0.38);
+            border-radius: 7px; padding: 6px 8px; display: none;
         }
+        .obj-threats-box {
+            margin-top: 5px; padding-top: 5px; border-top: 1px solid rgba(56, 189, 248, 0.25);
+        }
+        .obj-threat-item {
+            display: flex; justify-content: space-between; align-items: center; gap: 6px;
+            margin-top: 4px; padding: 4px 6px; border-radius: 6px;
+            background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(148, 163, 184, 0.22);
+            cursor: pointer; font-size: 10px;
+        }
+        .obj-threat-item:hover { border-color: var(--accent); background: rgba(30, 58, 110, 0.6); }
 
-        .threat-summary { display: grid; grid-template-columns: 0.8fr 1.1fr 1.1fr; gap: 5px; }
+        .threat-summary { display: grid; grid-template-columns: 0.85fr 1.07fr 1.08fr; gap: 5px; }
         .t-btn {
             border-radius: 8px; padding: 6px 4px; text-align: center; font-size: 10px;
             border: 1px solid rgba(148, 163, 184, 0.28);
             background: rgba(15, 23, 42, 0.65); color: var(--muted);
             cursor: pointer; transition: transform 0.1s, opacity 0.15s, border-color 0.15s, box-shadow 0.15s;
-            opacity: 0.55; font-family: inherit;
+            opacity: 0.58; font-family: inherit;
         }
-        .t-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+        .t-btn:hover { opacity: 0.92; transform: translateY(-1px); }
         .t-btn b { display: block; font-size: 15px; line-height: 1.15; margin-bottom: 1px; }
         .t-btn.t-all { color: #bae6fd; border-color: rgba(56, 189, 248, 0.35); background: rgba(56, 189, 248, 0.12); }
         .t-btn.t-crit { color: #fca5a5; border-color: rgba(239, 68, 68, 0.45); background: rgba(239, 68, 68, 0.14); }
@@ -144,6 +163,24 @@
         .t-btn.t-all.active { border-color: #38bdf8; box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.5); background: rgba(56, 189, 248, 0.24); }
         .t-btn.t-crit.active { border-color: #ef4444; box-shadow: 0 0 0 1px rgba(239, 68, 68, 0.55); background: rgba(239, 68, 68, 0.28); }
         .t-btn.t-high.active { border-color: #f97316; box-shadow: 0 0 0 1px rgba(249, 115, 22, 0.55); background: rgba(249, 115, 22, 0.28); }
+
+        .mode-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-top: 6px; }
+        .tab-btn {
+            background: rgba(15, 23, 42, 0.8); color: var(--muted);
+            border: 1px solid rgba(148, 163, 184, 0.24); border-radius: 7px;
+            padding: 5px 6px; font-size: 11px; font-weight: 600; cursor: pointer;
+        }
+        .tab-btn.active { background: rgba(56, 189, 248, 0.22); border-color: var(--accent); color: #e0f2fe; }
+        .all-controls {
+            display: none; gap: 4px; margin-top: 6px;
+        }
+        .all-controls.open { display: flex; }
+        .all-controls input, .all-controls select {
+            background: rgba(15, 23, 42, 0.9); color: var(--text);
+            border: 1px solid rgba(96, 165, 250, 0.32); border-radius: 7px;
+            padding: 4px 7px; font-size: 11px; outline: none;
+        }
+        .all-controls input { flex: 1; min-width: 0; user-select: text; }
 
         .threat-meta {
             font-size: 10px; color: var(--muted); line-height: 1.45;
@@ -156,49 +193,97 @@
             font-size: 11px; line-height: 1.38; cursor: pointer;
         }
         .threat-card:hover { background: rgba(30, 41, 70, 0.9); }
-        .threat-card.selected { border-color: var(--accent); background: rgba(14, 56, 98, 0.65); }
+        .threat-card.selected { border-color: var(--accent); background: rgba(14, 56, 98, 0.68); }
         .threat-card.lvl-crit { border-left-color: var(--crit); }
         .threat-card.lvl-high { border-left-color: var(--high); }
         .threat-head { display: flex; justify-content: space-between; align-items: center; font-weight: 700; margin-bottom: 3px; }
         .threat-objs { color: #e2e8f0; word-break: break-word; font-size: 10.5px; }
         .threat-nums { color: var(--muted); font-size: 10px; margin-top: 3px; }
         .threat-nums b { color: #f1f5f9; }
+                .live-tca-box {
+            margin-top: 6px; padding: 5px 7px; border-radius: 6px;
+            background: rgba(6, 14, 30, 0.78); border: 1px solid rgba(56, 189, 248, 0.35);
+            font-size: 10px; line-height: 1.45; color: #dbeafe;
+            transition: border-color 0.2s, background 0.2s;
+        }
+        .live-tca-box.at-tca {
+            background: rgba(127, 29, 29, 0.55); border-color: #ef4444; color: #fee2e2;
+        }
+        .live-dist-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+        .live-dist-val { font-weight: 700; color: #38bdf8; font-variant-numeric: tabular-nums; }
+        .live-tca-box.at-tca .live-dist-val { color: #fde047; }
+        .live-tca-badge { font-size: 9.5px; font-weight: 700; color: #fde047; }
+        .impact-row {
+            margin-top: 3px; padding-top: 3px; border-top: 1px solid rgba(148, 163, 184, 0.18);
+            color: #fca5a5; font-size: 9.8px;
+        }
+        .impact-row b { color: #fef08a; }
+
+        .threat-actions {
+            display: flex; gap: 5px; margin-top: 6px; padding-top: 5px;
+            border-top: 1px solid rgba(56, 189, 248, 0.22);
+        }
+        .tca-btn {
+            flex: 1; background: rgba(56, 189, 248, 0.22); color: #e0f2fe;
+            border: 1px solid rgba(56, 189, 248, 0.6); border-radius: 6px;
+            padding: 4px 6px; font-size: 10.5px; font-weight: 600; cursor: pointer;
+        }
+        .tca-btn:hover { background: rgba(56, 189, 248, 0.38); }
+        .load-more-btn {
+            background: rgba(30, 58, 110, 0.55); color: #bae6fd;
+            border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 7px;
+            padding: 6px; font-size: 11px; font-weight: 600; cursor: pointer; text-align: center;
+        }
+        .load-more-btn:hover { background: rgba(56, 189, 248, 0.25); }
 
         .legend-row, .toggle-row { display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; padding: 4px 0; gap: 6px; }
         .toggle-label { display: flex; align-items: center; gap: 7px; cursor: pointer; flex: 1; }
         .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
-        .seg-group { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
-        .seg-btn {
-            background: rgba(15, 23, 42, 0.8); color: var(--muted);
-            border: 1px solid rgba(148, 163, 184, 0.22); border-radius: 6px;
-            padding: 5px 2px; font-size: 11px; font-weight: 600; cursor: pointer;
+        #altHist { width: 100%; height: 82px; display: block; border-radius: 6px; background: rgba(15, 23, 42, 0.55); border: 1px solid rgba(96, 165, 250, 0.18); }
+        .risk-belt-box {
+            margin-top: 6px; padding: 6px 8px; border-radius: 7px;
+            background: rgba(14, 56, 98, 0.38); border: 1px solid rgba(56, 189, 248, 0.32);
+            font-size: 10.5px; line-height: 1.45; color: #e0f2fe;
         }
-        .seg-btn.active { background: rgba(56, 189, 248, 0.24); border-color: var(--accent); color: #e0f2fe; }
-        #altHist { width: 100%; height: 76px; display: block; border-radius: 6px; background: rgba(15, 23, 42, 0.55); border: 1px solid rgba(96, 165, 250, 0.18); }
+        .risk-belt-box b { color: #38bdf8; }
+        .risk-belt-sub { color: #fca5a5; font-size: 10px; margin-top: 2px; }
         .info-note { font-size: 10.5px; color: var(--muted); line-height: 1.45; border-top: 1px solid rgba(148, 163, 184, 0.16); padding-top: 7px; }
 
         .bottombar {
             position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%); z-index: 20;
-            display: flex; align-items: center; gap: 6px;
+            display: flex; flex-direction: column; gap: 6px;
             background: var(--panel); backdrop-filter: blur(12px);
-            border: 1px solid var(--border); border-radius: 12px; padding: 6px 8px;
-            max-width: calc(100vw - 20px); overflow-x: auto;
+            border: 1px solid var(--border); border-radius: 12px; padding: 7px 10px;
+            width: min(640px, calc(100vw - 20px));
+        }
+        .bottom-controls {
+            display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: nowrap;
         }
         .bottombar button, .bottombar select {
             background: rgba(30, 58, 110, 0.65); color: var(--text);
             border: 1px solid rgba(96, 165, 250, 0.35); border-radius: 8px;
-            padding: 7px 11px; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap;
+            padding: 6px 10px; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap;
         }
         .bottombar button.active { background: linear-gradient(135deg, #059669, #10b981); border-color: #34d399; }
         .bottombar button.threat-btn { background: rgba(185, 28, 28, 0.45); border-color: rgba(248, 113, 113, 0.55); }
         .bottombar button.threat-btn.active { background: linear-gradient(135deg, #dc2626, #ea580c); border-color: #fca5a5; }
-        .bottombar select { padding: 7px 6px; background: rgba(15, 23, 42, 0.9); }
+        .bottombar select { padding: 6px 5px; background: rgba(15, 23, 42, 0.9); }
+        .timeline-row {
+            display: flex; align-items: center; gap: 8px; font-size: 10.5px; color: var(--muted);
+        }
+        .timeline-row input[type="range"] {
+            flex: 1; accent-color: #38bdf8; cursor: pointer; height: 4px; margin: 0;
+        }
+        .time-offset-pill {
+            min-width: 72px; text-align: right; font-weight: 600; color: #bae6fd;
+            font-variant-numeric: tabular-nums; white-space: nowrap;
+        }
 
         #tooltip {
             position: fixed; z-index: 30; pointer-events: none;
             background: rgba(5, 10, 22, 0.95); border: 1px solid rgba(56, 189, 248, 0.55);
             border-radius: 8px; padding: 7px 10px; font-size: 11px; line-height: 1.45;
-            max-width: 260px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6); display: none;
+            max-width: 270px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6); display: none;
         }
         .loading-overlay {
             position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 50;
@@ -213,15 +298,19 @@
             .topbar { top: 6px; left: 6px; right: 6px; gap: 6px; flex-wrap: nowrap; align-items: center; justify-content: space-between; }
             .brand { padding: 5px 8px; gap: 6px; min-width: 0; flex: 0 1 auto; }
             .brand-title { font-size: 11.5px; }
-            .source-pill { font-size: 9px; padding: 2px 5px; max-width: 82px; overflow: hidden; text-overflow: ellipsis; }
+            .source-pill { font-size: 9px; padding: 2px 5px; max-width: 76px; overflow: hidden; text-overflow: ellipsis; }
             .telemetry-pill { display: none; }
             .top-actions { gap: 4px; flex-shrink: 0; }
             .chip-btn { padding: 6px 8px; font-size: 11px; border-radius: 8px; white-space: nowrap; }
-            .left-panel, .right-panel { top: auto; left: 6px; right: 6px; bottom: 62px; width: auto; max-height: 48vh; padding: 10px; border-radius: 12px; }
-            .bottombar { bottom: 6px; left: 6px; right: 6px; transform: none; display: grid; grid-template-columns: 1fr auto 1.15fr 1fr; gap: 4px; padding: 5px; max-width: none; overflow: visible; }
-            .bottombar button, .bottombar select { padding: 7px 4px; font-size: 11px; text-align: center; min-width: 0; }
+            .left-panel, .right-panel { top: auto; left: 6px; right: 6px; bottom: 88px; width: auto; max-height: 48vh; padding: 10px; border-radius: 12px; }
+            .bottombar { bottom: 6px; left: 6px; right: 6px; transform: none; width: auto; padding: 6px; gap: 5px; }
+            .bottom-controls { display: grid; grid-template-columns: 1fr auto auto 1.1fr 0.9fr; gap: 4px; }
+            .bottombar button, .bottombar select { padding: 6px 4px; font-size: 10.5px; text-align: center; min-width: 0; }
             #tooltip { max-width: calc(100vw - 16px); font-size: 10.5px; }
+            .left-panel, .right-panel { max-height: 54vh; }
+            .threat-list { flex: none; overflow-y: visible; }
         }
+        @media (max-width: 480px) { .source-pill { display: none; } }
 
         .help-backdrop {
             position: fixed; inset: 0; z-index: 60;
@@ -230,7 +319,7 @@
         }
         .help-backdrop.open { display: flex; }
         .help-modal {
-            width: min(680px, 100%); max-height: 86vh; overflow-y: auto;
+            width: min(700px, 100%); max-height: 86vh; overflow-y: auto;
             background: rgba(8, 15, 31, 0.98); border: 1px solid rgba(56, 189, 248, 0.45);
             border-radius: 14px; padding: 18px 20px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
             color: var(--text); user-select: text;
@@ -270,6 +359,7 @@
         <div class="telemetry-pill">
             <span>База: <b id="telTotal">0</b></span>
             <span>На экране: <b id="telShown">0</b></span>
+            <span>UTC: <b id="telSimClock" class="clock-val">--:--:--</b></span>
             <span>Эпоха: <b id="telEpoch">—</b></span>
             <span>Скрининг: <b id="telScreenMs">—</b></span>
             <span>FPS: <b id="telFps">—</b></span>
@@ -282,24 +372,30 @@
         </div>
     </div>
 
+    <div class="fps-banner" id="fpsBanner">
+        <span>Низкий FPS — включить облегчённый режим отрисовки (расчёт угроз останется по 100% базы)?</span>
+        <button class="chip-btn active" id="btnEnableLite" type="button" style="padding:4px 8px;font-size:11px;">Включить</button>
+        <button class="chip-btn" id="btnDismissFps" type="button" style="padding:4px 8px;font-size:11px;">✕</button>
+    </div>
+
     <aside class="side-panel left-panel" id="leftPanel">
         <div>
             <div class="section-title">
-                <span>Каталог LEO</span>
+                <span>Каталог LEO (100%)</span>
                 <span class="sub-badge" id="catalogBaseLabel">в базе: 0</span>
             </div>
             <div class="stats-grid">
                 <div class="stat-box"><div class="stat-val" id="totalCount">0</div><div class="stat-lbl">НА КАРТЕ</div></div>
                 <div class="stat-box"><div class="stat-val" id="satCount" style="color:var(--sat)">0</div><div class="stat-lbl">КА</div></div>
-                <div class="stat-box"><div class="stat-val" id="debCount" style="color:var(--deb)">0</div><div class="stat-lbl">ОБЛОМКИ</div></div>
-                <div class="stat-box"><div class="stat-val" id="rbCount" style="color:var(--rb)">0</div><div class="stat-lbl">СТУПЕНИ</div></div>
+                <div class="stat-box"><div class="stat-val" id="debCount" style="color:var(--deb)">0</div><div class="stat-lbl">МУСОР</div></div>
             </div>
         </div>
         <div>
-            <div class="section-title"><span>Поиск по имени / NORAD</span></div>
+            <div class="section-title"><span>Поиск и проверка объекта (100% базы)</span></div>
             <div class="search-wrap">
                 <div class="search-row">
                     <input class="search-input" id="searchInput" type="text" placeholder="ISS, HUBBLE, 25544..." autocomplete="off">
+                    <button class="chip-btn" id="btnUnpin" type="button" style="padding:4px 8px;font-size:11px;" title="Открепить объект и скрыть его орбиту">Открепить</button>
                     <button class="chip-btn" id="btnSearch" type="button" style="padding:4px 8px;font-size:11px;">Найти</button>
                 </div>
                 <div class="search-suggest" id="searchSuggest"></div>
@@ -308,7 +404,7 @@
         </div>
         <div>
             <div class="section-title">
-                <span>Опасные сближения ≤ 25 км (2 ч)</span>
+                <span>Угрозы КА ↔ Мусор ≤ 25 км (2 ч)</span>
                 <span style="display:flex;gap:4px;">
                     <button class="chip-btn" id="btnCsv" type="button" style="padding:2px 6px;font-size:10px;" title="Скачать таблицу в формате CSV">Таблица</button>
                     <button class="chip-btn" id="btnRescan" type="button" style="padding:2px 6px;font-size:10px;">Пересчёт</button>
@@ -316,8 +412,20 @@
             </div>
             <div class="threat-summary">
                 <button class="t-btn t-all active" id="filterAll" type="button"><b id="allThreatCount">0</b>Все</button>
-                <button class="t-btn t-crit" id="filterCrit" type="button"><b id="criticalCount">0</b>&lt;10 км</button>
-                <button class="t-btn t-high" id="filterHigh" type="button"><b id="highCount">0</b>10–25 км</button>
+                <button class="t-btn t-crit" id="filterCrit" type="button"><b id="criticalCount">0</b>&lt;5 км</button>
+                <button class="t-btn t-high" id="filterHigh" type="button"><b id="highCount">0</b>5–25 км</button>
+            </div>
+            <div class="mode-tabs">
+                <button class="tab-btn active" id="tabTop12" type="button">Топ-12 ближайших</button>
+                <button class="tab-btn" id="tabAllThreats" type="button">Все угрозы</button>
+            </div>
+            <div class="all-controls" id="allThreatsControls">
+                <input id="threatSearchInput" type="text" placeholder="Фильтр по имени / NORAD..." autocomplete="off">
+                <select id="threatSortSelect" title="Сортировка списка угроз">
+                    <option value="time">По времени</option>
+                    <option value="dist">По дист.</option>
+                    <option value="vel">По ΔV</option>
+                </select>
             </div>
         </div>
         <div class="threat-meta" id="threatMeta">Ожидание расчёта орбит...</div>
@@ -328,30 +436,22 @@
         <div>
             <div class="section-title">Отображение типов</div>
             <div class="legend-row">
-                <label class="toggle-label"><input type="checkbox" id="chkSat" checked><span class="dot" style="background:var(--sat)"></span>Спутники</label>
+                <label class="toggle-label"><input type="checkbox" id="chkSat" checked><span class="dot" style="background:var(--sat)"></span>Действующие КА</label>
                 <span id="satPct" style="color:var(--muted);font-size:10.5px;">0%</span>
             </div>
             <div class="legend-row">
-                <label class="toggle-label"><input type="checkbox" id="chkDeb" checked><span class="dot" style="background:var(--deb)"></span>Обломки</label>
+                <label class="toggle-label"><input type="checkbox" id="chkDeb" checked><span class="dot" style="background:var(--deb)"></span>Космический мусор</label>
                 <span id="debPct" style="color:var(--muted);font-size:10.5px;">0%</span>
             </div>
-            <div class="legend-row">
-                <label class="toggle-label"><input type="checkbox" id="chkRb" checked><span class="dot" style="background:var(--rb)"></span>Ступени РН</label>
-                <span id="rbPct" style="color:var(--muted);font-size:10.5px;">0%</span>
-            </div>
-        </div>
-        <div>
-            <div class="section-title">Лимит точек (FPS)</div>
-            <div class="seg-group" id="limitGroup">
-                <button class="seg-btn" data-limit="2000" type="button">2K</button>
-                <button class="seg-btn" data-limit="6000" type="button">6K</button>
-                <button class="seg-btn" data-limit="12000" type="button">12K</button>
-                <button class="seg-btn" data-limit="0" type="button">Все</button>
+            <div class="toggle-row hidden" id="liteModeRow" style="margin-top:4px;">
+                <span style="font-size:10.5px;color:#fdba74;">Облегчённый рендер (6K)</span>
+                <button class="chip-btn" id="btnRestoreFull" type="button" style="padding:3px 7px;font-size:10px;">100%</button>
             </div>
         </div>
         <div>
             <div class="section-title">Профиль высот (LEO)</div>
-            <canvas id="altHist" width="232" height="76"></canvas>
+            <canvas id="altHist" width="236" height="82"></canvas>
+            <div class="risk-belt-box" id="riskBeltBox">Расчёт пояса риска...</div>
         </div>
         <div>
             <div class="section-title">Визуализация</div>
@@ -360,20 +460,30 @@
             </div>
         </div>
         <div class="info-note">
-            <b>О расчётах:</b> данные с <b>Celestrak</b> (TLE/JSON) + резервные локальные файлы <code>.tle</code>. Скрининг угроз пересчитывается строго по <b>отображаемым на карте объектам</b> и сортируется <b>по возрастанию времени</b> до сближения.
+            <b>О расчётах:</b> данные <b>Celestrak</b> (TLE/JSON) + резервные <code>.tle</code>. Учитывается <b>эксцентриситет орбит (e)</b> по уравнению Кеплера. Скрининг проверяет <b>100% пар «КА ↔ Мусор»</b> в коридоре ≤ 25 км на 2 ч вперёд без отброса данных.
         </div>
     </aside>
 
     <div class="bottombar">
-        <button id="btnPlay" type="button">▶ Пуск</button>
-        <select id="speedSelect" title="Ускорение времени">
-            <option value="1">1×</option>
-            <option value="30">30×</option>
-            <option value="120" selected>120×</option>
-            <option value="600">600×</option>
-        </select>
-        <button id="btnThreats" class="threat-btn active" type="button">⚠ Угрозы</button>
-        <button id="btnReload" type="button">↻ Обновить</button>
+        <div class="bottom-controls">
+            <button id="btnPlay" type="button">▶ Пуск</button>
+            <select id="speedSelect" title="Ускорение времени">
+                <option value="1">1×</option>
+                <option value="10">10×</option>
+                <option value="30">30×</option>
+                <option value="120" selected>120×</option>
+                <option value="600">600×</option>
+            </select>
+            <button id="btnNow" type="button" title="Сбросить время на текущее (UTC)">Сейчас</button>
+            <button id="btnThreats" class="threat-btn active" type="button">⚠ Угрозы</button>
+            <button id="btnReload" type="button">↻ Обновить</button>
+        </div>
+        <div class="timeline-row">
+            <span>−2 ч</span>
+            <input id="timeSlider" type="range" min="-7200" max="7200" step="10" value="0" title="Перемотка времени (±2 часа)">
+            <span>+2 ч</span>
+            <span class="time-offset-pill" id="timeOffsetLbl">00:00 UTC</span>
+        </div>
     </div>
 
     <div id="tooltip"></div>
@@ -392,15 +502,15 @@
                 <button class="help-close" id="btnCloseHelp" type="button" aria-label="Закрыть справку">✕</button>
             </div>
             <div class="help-grid">
-                <div class="help-item"><b>Верхняя телеметрия</b><span>Показывает размер базы TLE, число объектов на экране, эпоху данных, время скрининга (мс) и текущий FPS.</span></div>
-                <div class="help-item"><b>Угрозы и фильтры (&lt;10 / 10–25 км)</b><span>Список сближений на 2 ч вперёд с сортировкой по времени. Клик по карточке фокусирует камеру и подсвечивает орбиты пары.</span></div>
-                <div class="help-item"><b>Поиск по имени / NORAD</b><span>Быстрый поиск спутника или обломка с автодополнением, выделением орбиты и автофокусом.</span></div>
-                <div class="help-item"><b>Таблица (экспорт CSV)</b><span>Выгружает найденные сближения в универсальный файл .csv (дистанция, ΔV, время до сближения, высота, NORAD).</span></div>
-                <div class="help-item"><b>Типы и лимит точек</b><span>Включение/отключение КА, обломков и ступеней РН; лимиты 2K / 6K / 12K / Все для баланса FPS на ПК и телефоне.</span></div>
-                <div class="help-item"><b>Профиль высот и время</b><span>Гистограмма распределения LEO (200–2000 км). Внизу: Пуск/Пауза, ускорение 1×–600×, показ угроз и Обновить.</span></div>
+                <div class="help-item"><b>Полная база и эллиптические орбиты</b><span>Отображается 100% каталога LEO (КА и космический мусор — обломки и ступени РН). Координаты и орбиты рассчитываются с учётом эксцентриситета (e) по уравнению Кеплера.</span></div>
+                <div class="help-item"><b>100% скрининг «КА ↔ Мусор»</b><span>Проверяются все пары между действующими спутниками и неуправляемым мусором на 2 ч вперёд (≤ 25 км). Пары КА ↔ КА исключены, так как аппараты маневрируют.</span></div>
+                <div class="help-item"><b>«Топ-12» и «Все угрозы»</b><span>На глобусе видны 12 ближайших меток, а во вкладке «Все угрозы» доступны поиск, сортировка (время, дистанция, ΔV) и вывод любой выбранной пары на 3D-карту.</span></div>
+                <div class="help-item"><b>Перемотка к TCA и таймлайн ±2 ч</b><span>Кнопка «К моменту сближения» в выбранной карточке переводит симуляцию за 90 с до пролёта (30×). Внизу — ползунок ±2 ч, живые часы UTC и кнопка «Сейчас».</span></div>
+                <div class="help-item"><b>Проверка одного объекта (2 ч / 24 ч)</b><span>Поиск по имени/NORAD или клик по объекту на глобусе запускает мгновенную проверку выбранного тела против 100% базы на 2 ч и 24 ч.</span></div>
+                <div class="help-item"><b>Пояс риска и экспорт CSV</b><span>Под гистограммой высот автоматически выводится самый плотный эшелон LEO и пик мусора. Кнопка «Таблица» выгружает полный отчёт в CSV для Excel.</span></div>
             </div>
             <div class="help-foot">
-                <b>Управление:</b> перетаскивание — вращение глобуса, колёсико / щипок — масштаб, <b>Сброс</b> — вернуть камеру и снять выделение. На телефонах панели открываются по одной внизу экрана.
+                <b>Управление:</b> перетаскивание — вращение глобуса, колёсико / щипок — масштаб, клик по точке — выбор и проверка объекта, <b>Сброс</b> — вернуть камеру. При падении FPS на слабом устройстве сайт автоматически предложит облегчённый рендер.
             </div>
         </div>
     </div>
@@ -415,26 +525,44 @@
         const TWO_PI = Math.PI * 2;
         const HORIZON_SEC = 7200;
         const SCREEN_DIST_KM = 25;
-        const CRIT_DIST_KM = 10;
+        const CRIT_DIST_KM = 5;
+        const TNT_MJ_PER_KG = 4.184;
+        const NASA_BREAKUP_MJ_PER_KG = 0.04;
         const MIN_REL_VEL_KMS = 0.25;
-        const MAX_DISPLAY_THREATS = 12;
-        const TYPE_SAT = 0, TYPE_DEB = 1, TYPE_RB = 2;
+        const MAX_TOP_THREATS = 12;
+        const ALL_PAGE_SIZE = 50;
+        const BUCKET_KM = 50;
+        const BUCKET_MIN_R = 6400;
+        const BUCKET_MAX_R = 9200;
+        const BUCKET_COUNT = Math.ceil((BUCKET_MAX_R - BUCKET_MIN_R) / BUCKET_KM) + 1;
+
+        const TYPE_SAT = 0, TYPE_DEB = 1;
         const isMobileViewport = () => window.innerWidth <= 768 || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
         let IS_MOBILE = isMobileViewport();
 
+        let baseTimeMs = Date.now();
         let catalog = [];
         let displayIndices = [];
-        let displayLimit = isMobileViewport() ? 2000 : 6000;
-        let showTypes = { 0: true, 1: true, 2: true };
+        let liteRenderLimit = 0;
+        let fpsLowStreak = 0, fpsBannerDismissed = false;
+        let showTypes = { 0: true, 1: true };
         let showThreats = true, showOrbits = true;
         let threatFilter = 'all';
+        let threatTab = 'top12';
+        let threatSearchQuery = '';
+        let threatSortMode = 'time';
+        let allVisibleCount = ALL_PAGE_SIZE;
+
         let playing = false, speedMultiplier = 120, simTimeOffsetSec = 0;
+        let screenJobId = 0;
 
         let threats = {
-            displayedAll: [], displayedCrit: [], displayedHigh: [], allList: [],
-            allCount: 0, crit: 0, high: 0, checkedPairs: 0, computeMs: 0, timestamp: null
+            displayedAll: [], displayedCrit: [], displayedHigh: [],
+            allList: [], critList: [], highList: [],
+            allCount: 0, crit: 0, high: 0, checkedPairs: 0, computeMs: 0,
+            timestamp: null, scanning: false
         };
-        let selectedThreatIdx = -1, hoveredObjIdx = -1, hoveredThreatIdx = -1, searchedObjIdx = -1;
+        let selectedThreat = null, hoveredObjIdx = -1, hoveredThreatObj = null, searchedObjIdx = -1;
 
         const cam = {
             yaw: 0.78, pitch: 0.42, dist: isMobileViewport() ? 3.9 : 3.1,
@@ -448,13 +576,14 @@
         let pickGrid = new Map();
         let pickScreenX = new Float32Array(0), pickScreenY = new Float32Array(0), pickScreenOcc = new Uint8Array(0);
         let pickGridDirty = true;
+
         const glCanvas = document.getElementById('glCanvas');
         const uiCanvas = document.getElementById('uiCanvas');
         const uiCtx = uiCanvas.getContext('2d');
         let cssW = 1, cssH = 1, dpr = 1;
         let pointsBufferData = new Float32Array(0), colorBufferData = new Float32Array(0);
         let sizeBufferData = new Float32Array(0), lastPointPositions = new Float32Array(0);
-        let lastFrameTs = 0, lastPulseTs = 0, fpsFrames = 0, fpsAccum = 0;
+        let lastFrameTs = 0, lastPulseTs = 0, lastClockUiTs = 0, fpsFrames = 0, fpsAccum = 0;
         let sceneNeedsRedraw = true, overlayNeedsRedraw = true;
 
         function esc(s) {
@@ -462,21 +591,147 @@
         }
         function wrapTwoPi(rad) { const r = rad % TWO_PI; return r < 0 ? r + TWO_PI : r; }
         function formatNum(n) { return Math.round(n).toLocaleString('ru-RU'); }
+        function impactEnergyMjKg(relV) { return 0.5 * relV * relV; }
+        function formatImpactText(relV) {
+            const eMj = impactEnergyMjKg(relV);
+            const tnt = eMj / TNT_MJ_PER_KG;
+            const verdict = eMj >= NASA_BREAKUP_MJ_PER_KG ? 'разрушение КА' : 'повреждение КА';
+            return `При попадании: <b>${eMj.toFixed(1)} МДж/кг</b> (≈${tnt.toFixed(1)}× TNT) — ${verdict}`;
+        }
+        function liveDistanceKm(th) { return Math.sqrt(distSqAt(th.o1, th.o2, simTimeOffsetSec)); }
 
-        function getActiveThreats() {
+        function formatSimClockUTC(offsetSec) {
+            const d = new Date(baseTimeMs + offsetSec * 1000);
+            return d.toISOString().substring(11, 19);
+        }
+        function formatOffsetStr(offsetSec) {
+            const absS = Math.abs(Math.round(offsetSec));
+            if (absS < 5) return 'сейчас';
+            const sign = offsetSec >= 0 ? '+' : '−';
+            const hh = Math.floor(absS / 3600);
+            const mm = Math.floor((absS % 3600) / 60);
+            const ss = absS % 60;
+            const pad = v => String(v).padStart(2, '0');
+            return hh > 0 ? `${sign}${hh}:${pad(mm)}:${pad(ss)}` : `${sign}${pad(mm)}:${pad(ss)}`;
+        }
+        function formatRelMinutes(tSec) {
+            const dtMin = (tSec - simTimeOffsetSec) / 60;
+            if (Math.abs(dtMin) < 0.35) return '<span style="color:#fde047;">сейчас!</span>';
+            if (dtMin > 0) {
+                if (dtMin < 1) return 'через &lt;1 мин';
+                if (dtMin < 60) return `через ${Math.round(dtMin)} мин`;
+                return `через ${(dtMin / 60).toFixed(1)} ч`;
+            }
+            const past = Math.abs(dtMin);
+            if (past < 1) return 'прошло &lt;1 мин';
+            if (past < 60) return `прошло ${Math.round(past)} мин`;
+            return `прошло ${(past / 60).toFixed(1)} ч`;
+        }
+                function updateUnpinButton() {
+            const btn = document.getElementById('btnUnpin');
+            if (!btn) return;
+            btn.classList.toggle('active', (searchedObjIdx >= 0) || (selectedThreat !== null));
+        }
+
+        function unpinSelection() {
+            searchedObjIdx = -1;
+            selectedThreat = null;
+            hoveredThreatObj = null;
+            document.getElementById('searchInput').value = '';
+            document.getElementById('searchResult').style.display = 'none';
+            document.getElementById('searchSuggest').style.display = 'none';
+            orbitBuffersDirty = true;
+            updateUnpinButton();
+            rebuildDisplayBuffer();
+            updateThreatUI();
+            sceneNeedsRedraw = true;
+            overlayNeedsRedraw = true;
+        }
+        function updateLiveSelectedThreatUI() {
+            if (!selectedThreat) return;
+            const box = document.querySelector('.threat-card.selected .live-tca-box');
+            if (!box) return;
+            const curD = liveDistanceKm(selectedThreat);
+            const dtSec = simTimeOffsetSec - selectedThreat.tSec;
+            const atTca = Math.abs(dtSec) <= 20;
+            box.classList.toggle('at-tca', atTca);
+            const distEl = box.querySelector('.live-dist-val');
+            const badgeEl = box.querySelector('.live-tca-badge');
+            if (distEl) distEl.textContent = curD < 100 ? `${curD.toFixed(1)} км` : `${formatNum(curD)} км`;
+            if (badgeEl) {
+                if (atTca) {
+                    badgeEl.textContent = selectedThreat.dist < CRIT_DIST_KM
+                        ? 'ПРОХОД TCA · ЗОНА ОШИБКИ TLE'
+                        : 'ПРОХОД TCA · ПРОМАХ';
+                } else if (dtSec < 0) {
+                    badgeEl.textContent = `min TCA: ${selectedThreat.dist.toFixed(1)} км`;
+                } else {
+                    badgeEl.textContent = `пройдено (min ${selectedThreat.dist.toFixed(1)} км)`;
+                }
+            }
+        }
+        function updateClockUI() {
+            const utcStr = formatSimClockUTC(simTimeOffsetSec);
+            const offStr = formatOffsetStr(simTimeOffsetSec);
+            const telClock = document.getElementById('telSimClock');
+            if (telClock) telClock.textContent = `${utcStr} (${offStr})`;
+            const offLbl = document.getElementById('timeOffsetLbl');
+            if (offLbl) offLbl.textContent = `${utcStr} · ${offStr}`;
+            const slider = document.getElementById('timeSlider');
+            if (slider && document.activeElement !== slider) {
+                const clamped = Math.max(-7200, Math.min(7200, Math.round(simTimeOffsetSec)));
+                slider.value = String(clamped);
+            }
+            updateLiveSelectedThreatUI();
+            document.querySelectorAll('.threat-card[data-tsec]').forEach(el => {
+                const tSec = parseFloat(el.dataset.tsec);
+                const span = el.querySelector('.card-eta');
+                if (span && Number.isFinite(tSec)) span.innerHTML = formatRelMinutes(tSec);
+            });
+        }
+
+        function getTop12List() {
             if (threatFilter === 'crit') return threats.displayedCrit;
             if (threatFilter === 'high') return threats.displayedHigh;
             return threats.displayedAll;
         }
+        function getFilteredFullList() {
+            let base = threatFilter === 'crit' ? threats.critList
+                : threatFilter === 'high' ? threats.highList
+                : threats.allList;
+            if (threatSearchQuery) {
+                const q = threatSearchQuery;
+                base = base.filter(th =>
+                    th.o1.name.toUpperCase().includes(q) || String(th.o1.id).includes(q) ||
+                    th.o2.name.toUpperCase().includes(q) || String(th.o2.id).includes(q)
+                );
+            }
+            if (threatSortMode === 'dist') {
+                return base.slice().sort((a, b) => a.dist - b.dist || a.tSec - b.tSec);
+            }
+            if (threatSortMode === 'vel') {
+                return base.slice().sort((a, b) => b.relV - a.relV || a.dist - b.dist);
+            }
+            return base;
+        }
+        function getGlobeMarkersList() {
+            const top = getTop12List();
+            if (!selectedThreat) return top.map((th, i) => ({ th, label: String(i + 1) }));
+            const inTop = top.indexOf(selectedThreat);
+            const markers = top.map((th, i) => ({ th, label: String(i + 1) }));
+            if (inTop < 0) {
+                const rank = threats.allList.indexOf(selectedThreat);
+                markers.push({ th: selectedThreat, label: rank >= 0 ? `#${rank + 1}` : '★' });
+            }
+            return markers;
+        }
 
         function classifyType(name, rawType) {
             const rt = (rawType || '').toUpperCase();
-            if (rt === 'ROCKET BODY' || rt === 'R/B') return TYPE_RB;
-            if (rt === 'DEBRIS' || rt === 'DEB') return TYPE_DEB;
+            if (rt === 'ROCKET BODY' || rt === 'R/B' || rt === 'DEBRIS' || rt === 'DEB') return TYPE_DEB;
             if (rt === 'PAYLOAD') return TYPE_SAT;
             const n = (name || '').toUpperCase();
-            if (n.includes('R/B') || n.includes('ROCKET BODY')) return TYPE_RB;
-            if (n.includes('DEB') || n.includes('FRAGMENT')) return TYPE_DEB;
+            if (n.includes('R/B') || n.includes('ROCKET BODY') || n.includes('DEB') || n.includes('FRAGMENT')) return TYPE_DEB;
             return TYPE_SAT;
         }
 
@@ -519,7 +774,7 @@
             const mADeg = parseFloat(e.MEAN_ANOMALY ?? e.mean_anomaly ?? e.meanAnomaly);
             const mm = parseFloat(e.MEAN_MOTION ?? e.mean_motion ?? e.meanMotion);
             const eccRaw = parseFloat(e.ECCENTRICITY ?? e.eccentricity ?? 0);
-            const ecc = (Number.isFinite(eccRaw) && eccRaw >= 0 && eccRaw < 0.95) ? eccRaw : 0;
+            const ecc = (Number.isFinite(eccRaw) && eccRaw >= 0 && eccRaw < 0.75) ? eccRaw : 0;
             const norad = parseInt(e.NORAD_CAT_ID ?? e.norad_cat_id ?? e.noradId, 10);
             if (![incDeg, raanDeg, argPDeg, mADeg, mm, norad].every(Number.isFinite) || mm <= 0) return null;
             const epochRaw = e.EPOCH ?? e.epoch;
@@ -527,87 +782,149 @@
             if (!Number.isFinite(epochMs)) return null;
 
             const T = 86400 / mm;
-            const r = Math.cbrt((MU * T * T) / (4 * Math.PI * Math.PI));
-            const alt = r - EARTH_RADIUS;
-            if (!Number.isFinite(alt) || alt < 120 || alt > 2200) return null;
+            const a = Math.cbrt((MU * T * T) / (4 * Math.PI * Math.PI));
+            const rPer = a * (1 - ecc);
+            const rApo = a * (1 + ecc);
+            const alt = a - EARTH_RADIUS;
+            const altPer = rPer - EARTH_RADIUS;
+            const altApo = rApo - EARTH_RADIUS;
+            if (!Number.isFinite(alt) || altPer < 100 || alt > 2200) return null;
 
             const name = String(e.OBJECT_NAME ?? e.object_name ?? e.name ?? ('OBJ-' + norad)).trim();
             const type = classifyType(name, e.OBJECT_TYPE ?? e.object_type);
             const important = /\bISS\b|ZARYA|МКС|HUBBLE|TIANGONG|TIANHE/i.test(name);
-            const inc = incDeg * DEG2RAD, raan = raanDeg * DEG2RAD;
-            const cosI = Math.cos(inc), sinI = Math.sin(inc), cosO = Math.cos(raan), sinO = Math.sin(raan);
-            const omega = (mm * TWO_PI) / 86400;
-            const v = Math.sqrt(MU / r);
-            const u0 = wrapTwoPi((mADeg + argPDeg) * DEG2RAD + omega * ((nowMs - epochMs) / 1000));
+
+            const inc = incDeg * DEG2RAD, raan = raanDeg * DEG2RAD, argP = argPDeg * DEG2RAD;
+            const cosI = Math.cos(inc), sinI = Math.sin(inc);
+            const cosO = Math.cos(raan), sinO = Math.sin(raan);
+            const cosW = Math.cos(argP), sinW = Math.sin(argP);
+
+            const px = cosO * cosW - sinO * sinW * cosI;
+            const py = sinO * cosW + cosO * sinW * cosI;
+            const pz = sinW * sinI;
+
+            const qx = -cosO * sinW - sinO * cosW * cosI;
+            const qy = -sinO * sinW + cosO * cosW * cosI;
+            const qz = cosW * sinI;
+
+            const hx = sinO * sinI;
+            const hy = -cosO * sinI;
+            const hz = cosI;
+
+            const omega = TWO_PI / T;
+            const m0 = wrapTwoPi(mADeg * DEG2RAD + omega * ((nowMs - epochMs) / 1000));
+            const bFac = Math.sqrt(Math.max(1e-9, 1 - ecc * ecc));
+            const p = a * (1 - ecc * ecc);
+            const sqrtMuA = Math.sqrt(MU * a);
 
             return {
-                id: norad, name, type, important, alt, r, ecc, periodMin: T / 60,
-                incDeg, raanDeg, omega, v, u0, epochMs,
-                px: cosO, py: sinO, pz: 0,
-                qx: -cosI * sinO, qy: cosI * cosO, qz: sinI,
-                hx: sinI * sinO, hy: -sinI * cosO, hz: cosI
+                id: norad, name, type, important,
+                alt, altPer, altApo, a, rPer, rApo, p, ecc, bFac, sqrtMuA,
+                periodMin: T / 60, T, incDeg, raanDeg, argPDeg, omega, m0, epochMs,
+                px, py, pz, qx, qy, qz, hx, hy, hz
             };
         }
 
+        function solveKepler(M, e) {
+            if (e < 1e-4) return M;
+            let E = M + e * Math.sin(M);
+            if (e < 0.004) return E;
+            for (let k = 0; k < 4; k++) {
+                const dE = (E - e * Math.sin(E) - M) / (1 - e * Math.cos(E));
+                E -= dE;
+                if (Math.abs(dE) < 1e-7) break;
+            }
+            return E;
+        }
+
         function evalPosKm(o, tSec, out) {
-            const u = o.u0 + o.omega * tSec, cu = Math.cos(u), su = Math.sin(u), r = o.r;
-            out[0] = r * (cu * o.px + su * o.qx);
-            out[1] = r * (cu * o.py + su * o.qy);
-            out[2] = r * (cu * o.pz + su * o.qz);
+            const M = wrapTwoPi(o.m0 + o.omega * tSec);
+            const E = solveKepler(M, o.ecc);
+            const cE = Math.cos(E), sE = Math.sin(E);
+            const xo = o.a * (cE - o.ecc);
+            const yo = o.a * o.bFac * sE;
+            out[0] = xo * o.px + yo * o.qx;
+            out[1] = xo * o.py + yo * o.qy;
+            out[2] = xo * o.pz + yo * o.qz;
+        }
+
+        function evalVelKmS(o, tSec, out) {
+            const M = wrapTwoPi(o.m0 + o.omega * tSec);
+            const E = solveKepler(M, o.ecc);
+            const cE = Math.cos(E), sE = Math.sin(E);
+            const r = o.a * (1 - o.ecc * cE);
+            const fac = o.sqrtMuA / r;
+            const vxo = -fac * sE;
+            const vyo = fac * o.bFac * cE;
+            out[0] = vxo * o.px + vyo * o.qx;
+            out[1] = vxo * o.py + vyo * o.qy;
+            out[2] = vxo * o.pz + vyo * o.qz;
         }
 
         function distSqAt(o1, o2, tSec) {
-            const u1 = o1.u0 + o1.omega * tSec, c1 = Math.cos(u1), s1 = Math.sin(u1), r1 = o1.r;
-            const u2 = o2.u0 + o2.omega * tSec, c2 = Math.cos(u2), s2 = Math.sin(u2), r2 = o2.r;
-            const dx = r1 * (c1 * o1.px + s1 * o1.qx) - r2 * (c2 * o2.px + s2 * o2.qx);
-            const dy = r1 * (c1 * o1.py + s1 * o1.qy) - r2 * (c2 * o2.py + s2 * o2.qy);
-            const dz = r1 * (c1 * o1.pz + s1 * o1.qz) - r2 * (c2 * o2.pz + s2 * o2.qz);
+            const M1 = wrapTwoPi(o1.m0 + o1.omega * tSec), E1 = solveKepler(M1, o1.ecc);
+            const x1 = o1.a * (Math.cos(E1) - o1.ecc), y1 = o1.a * o1.bFac * Math.sin(E1);
+            const M2 = wrapTwoPi(o2.m0 + o2.omega * tSec), E2 = solveKepler(M2, o2.ecc);
+            const x2 = o2.a * (Math.cos(E2) - o2.ecc), y2 = o2.a * o2.bFac * Math.sin(E2);
+            const dx = (x1 * o1.px + y1 * o1.qx) - (x2 * o2.px + y2 * o2.qx);
+            const dy = (x1 * o1.py + y1 * o1.qy) - (x2 * o2.py + y2 * o2.qy);
+            const dz = (x1 * o1.pz + y1 * o1.qz) - (x2 * o2.pz + y2 * o2.qz);
             return dx * dx + dy * dy + dz * dz;
+        }
+
+        function relativeSpeedKmS(o1, o2, tSec) {
+            const v1 = new Float64Array(3), v2 = new Float64Array(3);
+            evalVelKmS(o1, tSec, v1); evalVelKmS(o2, tSec, v2);
+            return Math.hypot(v1[0] - v2[0], v1[1] - v2[1], v1[2] - v2[2]);
         }
 
         function refineMinGolden(o1, o2, a, b) {
             const phi = 0.61803398875;
             let c = b - phi * (b - a), d = a + phi * (b - a);
             let fc = distSqAt(o1, o2, c), fd = distSqAt(o1, o2, d);
-            for (let k = 0; k < 10; k++) {
+            for (let k = 0; k < 11; k++) {
                 if (fc < fd) { b = d; d = c; fd = fc; c = b - phi * (b - a); fc = distSqAt(o1, o2, c); }
                 else { a = c; c = d; fc = fd; d = a + phi * (b - a); fd = distSqAt(o1, o2, d); }
             }
             return fc < fd ? { dist: Math.sqrt(fc), t: c } : { dist: Math.sqrt(fd), t: d };
         }
 
-        function relativeSpeedKmS(o1, o2, tSec) {
-            const u1 = o1.u0 + o1.omega * tSec, c1 = Math.cos(u1), s1 = Math.sin(u1), v1 = o1.v;
-            const u2 = o2.u0 + o2.omega * tSec, c2 = Math.cos(u2), s2 = Math.sin(u2), v2 = o2.v;
-            const dvx = v1 * (-s1 * o1.px + c1 * o1.qx) - v2 * (-s2 * o2.px + c2 * o2.qx);
-            const dvy = v1 * (-s1 * o1.py + c1 * o1.qy) - v2 * (-s2 * o2.py + c2 * o2.qy);
-            const dvz = v1 * (-s1 * o1.pz + c1 * o1.qz) - v2 * (-s2 * o2.pz + c2 * o2.qz);
-            return Math.sqrt(dvx * dvx + dvy * dvy + dvz * dvz);
+        function meanAnomalyAtDir(o, nx, ny, nz) {
+            const cosNu = nx * o.px + ny * o.py + nz * o.pz;
+            const sinNu = nx * o.qx + ny * o.qy + nz * o.qz;
+            const rNode = o.p / (1 + o.ecc * cosNu);
+            const E = Math.atan2(o.bFac * sinNu, o.ecc + cosNu);
+            const M = wrapTwoPi(E - o.ecc * Math.sin(E));
+            return { M, rNode };
         }
 
-        function checkConjunctionAnalytic(o1, o2, tStart, horizonSec, threshKm) {
+        function checkConjunctionElliptic(o1, o2, tStart, horizonSec, threshKm) {
+            if (o1.rApo + threshKm < o2.rPer || o2.rApo + threshKm < o1.rPer) return null;
+
             const dx = o1.hy * o2.hz - o1.hz * o2.hy;
             const dy = o1.hz * o2.hx - o1.hx * o2.hz;
             const dz = o1.hx * o2.hy - o1.hy * o2.hx;
             const sinAlpha = Math.sqrt(dx * dx + dy * dy + dz * dz);
-            if (sinAlpha < 0.035) {
-                const steps = 16, dt = horizonSec / steps;
+
+            if (sinAlpha < 0.04) {
+                const steps = Math.max(18, Math.min(240, Math.ceil(horizonSec / 360)));
+                const dt = horizonSec / steps;
                 let bestSq = Infinity, bestT = tStart;
                 for (let k = 0; k <= steps; k++) {
                     const t = tStart + k * dt, sq = distSqAt(o1, o2, t);
                     if (sq < bestSq) { bestSq = sq; bestT = t; }
                 }
-                if (bestSq > threshKm * threshKm * 12) return null;
+                if (bestSq > threshKm * threshKm * 18) return null;
                 const res = refineMinGolden(o1, o2, Math.max(tStart, bestT - dt), Math.min(tStart + horizonSec, bestT + dt));
                 return res.dist <= threshKm ? res : null;
             }
+
             const invS = 1 / sinAlpha, nx = dx * invS, ny = dy * invS, nz = dz * invS;
-            const u1n = Math.atan2(nx * o1.qx + ny * o1.qy + nz * o1.qz, nx * o1.px + ny * o1.py + nz * o1.pz);
-            const u2n = Math.atan2(nx * o2.qx + ny * o2.qy + nz * o2.qz, nx * o2.px + ny * o2.py + nz * o2.pz);
-            const rMin = o1.r < o2.r ? o1.r : o2.r;
+            const rMin = o1.rPer < o2.rPer ? o1.rPer : o2.rPer;
             const sinPhi = Math.min(1, threshKm / (rMin * sinAlpha));
-            if (sinPhi >= 0.98) {
-                const steps = 18, dt = horizonSec / steps;
+            if (sinPhi >= 0.96) {
+                const steps = Math.max(18, Math.min(240, Math.ceil(horizonSec / 360)));
+                const dt = horizonSec / steps;
                 let bestSq = Infinity, bestT = tStart;
                 for (let k = 0; k <= steps; k++) {
                     const t = tStart + k * dt, sq = distSqAt(o1, o2, t);
@@ -616,17 +933,30 @@
                 const res = refineMinGolden(o1, o2, Math.max(tStart, bestT - dt), Math.min(tStart + horizonSec, bestT + dt));
                 return res.dist <= threshKm ? res : null;
             }
-            const phiMargin = Math.asin(sinPhi) + 0.02;
-            const tMargin = phiMargin / o1.omega + phiMargin / o2.omega;
-            const T1 = TWO_PI / o1.omega, T2 = TWO_PI / o2.omega, tEnd = tStart + horizonSec;
+
+            const arcSpan = Math.min(1, (1.5 * threshKm) / (rMin * sinAlpha));
+            const eccSpread = (o1.rApo - o1.rPer) + (o2.rApo - o2.rPer);
+            const nodeRadLimit = threshKm + eccSpread * arcSpan + 8;
+
+            const phiMargin = Math.asin(sinPhi) + 0.025;
+            const tMargin = phiMargin / (o1.omega * Math.max(0.25, 1 - o1.ecc)) + phiMargin / (o2.omega * Math.max(0.25, 1 - o2.ecc));
+            const T1 = o1.T, T2 = o2.T, tEnd = tStart + horizonSec;
+            const kMax = Math.ceil((horizonSec + 2 * tMargin) / T1) + 1;
+            const m1Now = wrapTwoPi(o1.m0 + o1.omega * tStart);
+            const m2Now = wrapTwoPi(o2.m0 + o2.omega * tStart);
+
             let bestDist = Infinity, bestT = tStart, found = false;
-            const u1Now = o1.u0 + o1.omega * tStart, u2Now = o2.u0 + o2.omega * tStart;
 
             for (let s = 0; s < 2; s++) {
-                const shift = s === 0 ? 0 : Math.PI;
-                const t1First = tStart + wrapTwoPi(u1n + shift - u1Now) / o1.omega;
-                const t2First = tStart + wrapTwoPi(u2n + shift - u2Now) / o2.omega;
-                for (let k = -1; k <= 3; k++) {
+                const sign = s === 0 ? 1 : -1;
+                const d1 = meanAnomalyAtDir(o1, sign * nx, sign * ny, sign * nz);
+                const d2 = meanAnomalyAtDir(o2, sign * nx, sign * ny, sign * nz);
+                if (Math.abs(d1.rNode - d2.rNode) > nodeRadLimit) continue;
+
+                const t1First = tStart + wrapTwoPi(d1.M - m1Now) / o1.omega;
+                const t2First = tStart + wrapTwoPi(d2.M - m2Now) / o2.omega;
+
+                for (let k = -1; k <= kMax; k++) {
                     const t1 = t1First + k * T1;
                     if (t1 > tEnd + tMargin) break;
                     if (t1 < tStart - tMargin) continue;
@@ -634,8 +964,8 @@
                     for (let dm = -1; dm <= 1; dm++) {
                         const t2 = t2First + (mBase + dm) * T2;
                         if (Math.abs(t1 - t2) <= tMargin) {
-                            const lo = Math.max(tStart, Math.min(t1, t2) - 6);
-                            const hi = Math.min(tEnd, Math.max(t1, t2) + 6);
+                            const lo = Math.max(tStart, Math.min(t1, t2) - 8);
+                            const hi = Math.min(tEnd, Math.max(t1, t2) + 8);
                             if (hi >= lo) {
                                 const res = refineMinGolden(o1, o2, lo, hi);
                                 if (res.dist < bestDist) { bestDist = res.dist; bestT = res.t; found = true; }
@@ -647,115 +977,176 @@
             return (found && bestDist <= threshKm) ? { dist: bestDist, t: bestT } : null;
         }
 
-        function runScreening() {
+        function bucketIdx(rKm) {
+            const b = Math.floor((rKm - BUCKET_MIN_R) / BUCKET_KM);
+            return b < 0 ? 0 : b >= BUCKET_COUNT ? BUCKET_COUNT - 1 : b;
+        }
+
+        function runScreeningAsync() {
+            const jobId = ++screenJobId;
             const t0 = performance.now();
-            const pool = displayIndices, n = pool.length;
-            if (n < 2) {
+            const tStart = simTimeOffsetSec;
+
+            const satIndices = [], debIndices = [];
+            for (let i = 0; i < catalog.length; i++) {
+                if (catalog[i].type === TYPE_SAT) satIndices.push(i);
+                else debIndices.push(i);
+            }
+
+            if (!satIndices.length || !debIndices.length) {
                 threats = {
-                    displayedAll: [], displayedCrit: [], displayedHigh: [], allList: [],
+                    displayedAll: [], displayedCrit: [], displayedHigh: [],
+                    allList: [], critList: [], highList: [],
                     allCount: 0, crit: 0, high: 0, checkedPairs: 0,
-                    computeMs: performance.now() - t0, timestamp: new Date()
+                    computeMs: performance.now() - t0, timestamp: new Date(), scanning: false
                 };
-                selectedThreatIdx = -1; updateThreatUI(); overlayNeedsRedraw = true; return;
+                selectedThreat = null; updateThreatUI(); overlayNeedsRedraw = true; return;
             }
 
-            const order = new Int32Array(n);
-            for (let i = 0; i < n; i++) order[i] = pool[i];
-            order.sort((a, b) => catalog[a].r - catalog[b].r);
-
-            const targets = [], satPool = [], debPool = [];
-            for (let i = 0; i < n; i++) {
-                const idx = order[i], o = catalog[idx];
-                if (o.important || o.type === TYPE_RB) targets.push(idx);
-                else if (o.type === TYPE_SAT) satPool.push(idx);
-                else debPool.push(idx);
+            const satBuckets = Array.from({ length: BUCKET_COUNT }, () => []);
+            for (let i = 0; i < satIndices.length; i++) {
+                const sIdx = satIndices[i], s = catalog[sIdx];
+                const b0 = bucketIdx(s.rPer), b1 = bucketIdx(s.rApo);
+                for (let b = b0; b <= b1; b++) satBuckets[b].push(sIdx);
             }
-            const addSample = (arr, maxN) => {
-                if (!arr.length) return;
-                const step = Math.max(1, arr.length / maxN);
-                for (let k = 0; k < Math.min(arr.length, maxN); k++) targets.push(arr[Math.floor(k * step)]);
-            };
-            addSample(satPool, 140); addSample(debPool, 80);
 
-            const findLowIdx = minR => {
-                let lo = 0, hi = n;
-                while (lo < hi) { const mid = (lo + hi) >> 1; if (catalog[order[mid]].r < minR) lo = mid + 1; else hi = mid; }
-                return lo;
-            };
+            threats.scanning = true;
+            document.getElementById('threatMeta').innerHTML = `100% скрининг КА ↔ Мусор: <b>0%</b>...`;
 
-            const seenPairs = new Set(), critPairs = [], highPairs = [];
-            let checked = 0;
+            const seenStamp = new Int32Array(catalog.length);
+            let stamp = 0;
+            const critPairs = [], highPairs = [];
+            let checked = 0, debPos = 0;
             const tmp1 = new Float64Array(3), tmp2 = new Float64Array(3);
 
-            for (let ti = 0; ti < targets.length; ti++) {
-                const idx1 = targets[ti], o1 = catalog[idx1];
-                const startPos = findLowIdx(o1.r - SCREEN_DIST_KM), maxR = o1.r + SCREEN_DIST_KM;
-                for (let p = startPos; p < n; p++) {
-                    const idx2 = order[p], o2 = catalog[idx2];
-                    if (o2.r > maxR) break;
-                    if (idx1 === idx2) continue;
-                    const a = idx1 < idx2 ? idx1 : idx2, b = idx1 < idx2 ? idx2 : idx1;
-                    const key = a + ':' + b;
-                    if (seenPairs.has(key)) continue;
-                    seenPairs.add(key);
+            function processChunk() {
+                if (jobId !== screenJobId) return;
+                const chunkStart = performance.now();
 
-                    checked++;
-                    const hit = checkConjunctionAnalytic(o1, o2, simTimeOffsetSec, HORIZON_SEC, SCREEN_DIST_KM);
-                    if (!hit) continue;
-                    const relV = relativeSpeedKmS(o1, o2, hit.t);
+                while (debPos < debIndices.length) {
+                    const dIdx = debIndices[debPos++], oDeb = catalog[dIdx];
+                    stamp++;
+                    const b0 = bucketIdx(oDeb.rPer - SCREEN_DIST_KM);
+                    const b1 = bucketIdx(oDeb.rApo + SCREEN_DIST_KM);
 
-                    evalPosKm(o1, hit.t, tmp1); evalPosKm(o2, hit.t, tmp2);
-                    const sameConstellation = (
-                        (o1.name.startsWith('STARLINK-') && o2.name.startsWith('STARLINK-')) ||
-                        (o1.name.startsWith('ONEWEB-') && o2.name.startsWith('ONEWEB-')) ||
-                        (o1.name.startsWith('KUIPER-') && o2.name.startsWith('KUIPER-'))
-                    ) && Math.abs(o1.incDeg - o2.incDeg) < 0.8 && Math.abs(o1.raanDeg - o2.raanDeg) < 3.0;
-                    if (sameConstellation && hit.dist > 3.0) continue;
+                    for (let b = b0; b <= b1; b++) {
+                        const bucket = satBuckets[b];
+                        for (let bi = 0; bi < bucket.length; bi++) {
+                            const sIdx = bucket[bi];
+                            if (seenStamp[sIdx] === stamp) continue;
+                            seenStamp[sIdx] = stamp;
 
-                    const involvesActiveOrStation = (o1.type === TYPE_SAT || o2.type === TYPE_SAT || o1.important || o2.important);
-                    const isCrit = (hit.dist < CRIT_DIST_KM) && (involvesActiveOrStation || relV >= MIN_REL_VEL_KMS);
-                    if (!involvesActiveOrStation && hit.dist >= CRIT_DIST_KM && relV < 4.0) continue;
+                            const oSat = catalog[sIdx];
+                            checked++;
+                            const hit = checkConjunctionElliptic(oSat, oDeb, tStart, HORIZON_SEC, SCREEN_DIST_KM);
+                            if (!hit) continue;
 
-                    const entry = {
-                        idx1, idx2, o1, o2, dist: hit.dist, tSec: hit.t,
-                        dtMin: Math.max(0, (hit.t - simTimeOffsetSec) / 60),
-                        relV, level: isCrit ? 3 : 2,
-                        riskLabel: isCrit ? 'Критич.' : 'Высокий',
-                        p1: [tmp1[0], tmp1[1], tmp1[2]], p2: [tmp2[0], tmp2[1], tmp2[2]],
-                        mid: [(tmp1[0] + tmp2[0]) * 0.5, (tmp1[1] + tmp2[1]) * 0.5, (tmp1[2] + tmp2[2]) * 0.5]
-                    };
-                    if (isCrit) critPairs.push(entry); else highPairs.push(entry);
+                            const relV = relativeSpeedKmS(oSat, oDeb, hit.t);
+                            if (relV < MIN_REL_VEL_KMS) continue;
+
+                            evalPosKm(oSat, hit.t, tmp1);
+                            evalPosKm(oDeb, hit.t, tmp2);
+                            const isCrit = hit.dist < CRIT_DIST_KM;
+                            const entry = {
+                                idx1: sIdx, idx2: dIdx, o1: oSat, o2: oDeb,
+                                dist: hit.dist, tSec: hit.t,
+                                relV, level: isCrit ? 3 : 2,
+                                riskLabel: isCrit ? 'Критич.' : 'Высокий',
+                                p1: [tmp1[0], tmp1[1], tmp1[2]],
+                                p2: [tmp2[0], tmp2[1], tmp2[2]],
+                                mid: [(tmp1[0] + tmp2[0]) * 0.5, (tmp1[1] + tmp2[1]) * 0.5, (tmp1[2] + tmp2[2]) * 0.5]
+                            };
+                            if (isCrit) critPairs.push(entry); else highPairs.push(entry);
+                        }
+                    }
+
+                    if (performance.now() - chunkStart > 14 && debPos < debIndices.length) {
+                        const pct = Math.round((debPos / debIndices.length) * 100);
+                        document.getElementById('threatMeta').innerHTML = `100% скрининг КА ↔ Мусор: <b>${pct}%</b> (${formatNum(critPairs.length + highPairs.length)} пар)...`;
+                        setTimeout(processChunk, 0);
+                        return;
+                    }
                 }
+
+                const sortByTime = (a, b) => a.tSec - b.tSec || a.dist - b.dist;
+                critPairs.sort(sortByTime);
+                highPairs.sort(sortByTime);
+                const allSorted = critPairs.concat(highPairs).sort(sortByTime);
+
+                threats = {
+                    displayedAll: allSorted.slice(0, MAX_TOP_THREATS),
+                    displayedCrit: critPairs.slice(0, MAX_TOP_THREATS),
+                    displayedHigh: highPairs.slice(0, MAX_TOP_THREATS),
+                    allList: allSorted, critList: critPairs, highList: highPairs,
+                    allCount: allSorted.length, crit: critPairs.length, high: highPairs.length,
+                    checkedPairs: checked, computeMs: performance.now() - t0,
+                    timestamp: new Date(), scanning: false
+                };
+                selectedThreat = null;
+                allVisibleCount = ALL_PAGE_SIZE;
+                orbitBuffersDirty = true;
+                updateThreatUI();
+                overlayNeedsRedraw = true;
             }
 
-            const sortByTime = (a, b) => a.dtMin - b.dtMin || a.dist - b.dist;
-            critPairs.sort(sortByTime); highPairs.sort(sortByTime);
-            const allSorted = critPairs.concat(highPairs).sort(sortByTime);
+            setTimeout(processChunk, 0);
+        }
 
-            threats = {
-                displayedAll: allSorted.slice(0, MAX_DISPLAY_THREATS),
-                displayedCrit: critPairs.slice(0, MAX_DISPLAY_THREATS),
-                displayedHigh: highPairs.slice(0, MAX_DISPLAY_THREATS),
-                allList: allSorted, allCount: allSorted.length, crit: critPairs.length, high: highPairs.length,
-                checkedPairs: checked, computeMs: performance.now() - t0, timestamp: new Date()
-            };
-            selectedThreatIdx = -1; orbitBuffersDirty = true; updateThreatUI(); overlayNeedsRedraw = true;
+        function screenSingleObject(objIdx) {
+            const target = catalog[objIdx];
+            const oppType = target.type === TYPE_SAT ? TYPE_DEB : TYPE_SAT;
+            const tStart = simTimeOffsetSec;
+            const hits2h = [], hits24h = [];
+            const tmp1 = new Float64Array(3), tmp2 = new Float64Array(3);
+
+            for (let i = 0; i < catalog.length; i++) {
+                if (i === objIdx) continue;
+                const other = catalog[i];
+                if (other.type !== oppType) continue;
+                if (target.rApo + SCREEN_DIST_KM < other.rPer || other.rApo + SCREEN_DIST_KM < target.rPer) continue;
+
+                const hit = checkConjunctionElliptic(target, other, tStart, 86400, SCREEN_DIST_KM);
+                if (!hit) continue;
+                const relV = relativeSpeedKmS(target, other, hit.t);
+                if (relV < MIN_REL_VEL_KMS) continue;
+
+                const oSat = target.type === TYPE_SAT ? target : other;
+                const oDeb = target.type === TYPE_SAT ? other : target;
+                const sIdx = target.type === TYPE_SAT ? objIdx : i;
+                const dIdx = target.type === TYPE_SAT ? i : objIdx;
+                evalPosKm(oSat, hit.t, tmp1); evalPosKm(oDeb, hit.t, tmp2);
+
+                const entry = {
+                    idx1: sIdx, idx2: dIdx, o1: oSat, o2: oDeb, other,
+                    dist: hit.dist, tSec: hit.t, relV,
+                    level: hit.dist < CRIT_DIST_KM ? 3 : 2,
+                    riskLabel: hit.dist < CRIT_DIST_KM ? 'Критич.' : 'Высокий',
+                    p1: [tmp1[0], tmp1[1], tmp1[2]], p2: [tmp2[0], tmp2[1], tmp2[2]],
+                    mid: [(tmp1[0] + tmp2[0]) * 0.5, (tmp1[1] + tmp2[1]) * 0.5, (tmp1[2] + tmp2[2]) * 0.5]
+                };
+                hits24h.push(entry);
+                if (hit.t <= tStart + HORIZON_SEC) hits2h.push(entry);
+            }
+            const byTime = (a, b) => a.tSec - b.tSec || a.dist - b.dist;
+            hits2h.sort(byTime); hits24h.sort(byTime);
+            return { hits2h, hits24h };
         }
 
         function exportCSV() {
             const list = threats.allList;
             if (!list.length) return;
             const headers = [
-                '№', 'Уровень', 'Риск', 'Через (мин)', 'Объект 1', 'NORAD 1',
-                'Объект 2', 'NORAD 2', 'Дистанция (км)', 'dV (км/с)', 'Высота (км)'
+                '№', 'Уровень', 'Риск', 'Время TCA (UTC)', 'Через (мин)', 'КА', 'NORAD КА',
+                'Мусор', 'NORAD мусора', 'Дистанция (км)', 'dV (км/с)', 'Высота КА (км)'
             ];
             const escCsv = v => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`;
             const lines = [headers.map(escCsv).join(';')];
             list.forEach((th, i) => {
-                const lvl = th.level === 3 ? '<10 км' : '10–25 км';
-                const risk = th.riskLabel || (th.level === 3 ? 'Критич.' : 'Высокий');
+                const lvl = th.level === 3 ? '<5 км' : '5–25 км';
+                const dtMin = Math.max(0, (th.tSec - simTimeOffsetSec) / 60);
                 lines.push([
-                    i + 1, lvl, risk, th.dtMin.toFixed(1).replace('.', ','),
+                    i + 1, lvl, th.riskLabel, formatSimClockUTC(th.tSec),
+                    dtMin.toFixed(1).replace('.', ','),
                     th.o1.name, th.o1.id, th.o2.name, th.o2.id,
                     th.dist.toFixed(2).replace('.', ','),
                     th.relV.toFixed(2).replace('.', ','),
@@ -773,71 +1164,109 @@
             setTimeout(() => URL.revokeObjectURL(url), 1000);
         }
 
-        function drawAltHistogram() {
+        function drawAltHistogramAndRiskBelt() {
             const c = document.getElementById('altHist');
+            const box = document.getElementById('riskBeltBox');
             if (!c || !catalog.length) return;
             const ctx = c.getContext('2d'), w = c.width, h = c.height;
             ctx.clearRect(0, 0, w, h);
-            const bins = 20, minAlt = 200, maxAlt = 2000, step = (maxAlt - minAlt) / bins;
-            const counts = new Float32Array(bins);
+
+            const minAlt = 200, maxAlt = 2000, bandKm = 50;
+            const bandCount = Math.floor((maxAlt - minAlt) / bandKm);
+            const totalBands = new Int32Array(bandCount);
+            const debBands = new Int32Array(bandCount);
+
+            for (let i = 0; i < catalog.length; i++) {
+                const o = catalog[i];
+                const bi = Math.floor((o.alt - minAlt) / bandKm);
+                if (bi >= 0 && bi < bandCount) {
+                    totalBands[bi]++;
+                    if (o.type === TYPE_DEB) debBands[bi]++;
+                }
+            }
+
+            let peakTotalIdx = 0, peakDebIdx = 0;
+            for (let b = 1; b < bandCount; b++) {
+                if (totalBands[b] > totalBands[peakTotalIdx]) peakTotalIdx = b;
+                if (debBands[b] > debBands[peakDebIdx]) peakDebIdx = b;
+            }
+            const tLow = minAlt + peakTotalIdx * bandKm, tHigh = tLow + bandKm;
+            const dLow = minAlt + peakDebIdx * bandKm, dHigh = dLow + bandKm;
+            if (box) {
+                box.innerHTML =
+                    `<b>Пояс риска (пик):</b> ${tLow}–${tHigh} км · <b>${formatNum(totalBands[peakTotalIdx])}</b> об.` +
+                    `<div class="risk-belt-sub">Пик мусора: ${dLow}–${dHigh} км · <b>${formatNum(debBands[peakDebIdx])}</b> фрагм.</div>`;
+            }
+
+            const bins = 24, step = (maxAlt - minAlt) / bins;
+            const counts = new Float32Array(bins), debC = new Float32Array(bins);
             for (let i = 0; i < catalog.length; i++) {
                 const b = Math.floor((catalog[i].alt - minAlt) / step);
-                if (b >= 0 && b < bins) counts[b]++;
+                if (b >= 0 && b < bins) {
+                    counts[b]++;
+                    if (catalog[i].type === TYPE_DEB) debC[b]++;
+                }
             }
             let maxC = 1;
             for (let b = 0; b < bins; b++) if (counts[b] > maxC) maxC = counts[b];
+
             const padB = 16, barW = w / bins;
             for (let b = 0; b < bins; b++) {
-                const bh = (counts[b] / maxC) * (h - padB - 8), altMid = minAlt + (b + 0.5) * step;
-                ctx.fillStyle = (altMid >= 500 && altMid <= 600) ? '#4ade80' : (altMid >= 720 && altMid <= 880) ? '#f87171' : '#38bdf8';
+                const bh = (counts[b] / maxC) * (h - padB - 8);
+                const dbh = (debC[b] / maxC) * (h - padB - 8);
+                ctx.fillStyle = '#38bdf8';
                 ctx.globalAlpha = 0.85;
                 ctx.fillRect(b * barW + 1, h - padB - bh, Math.max(1, barW - 2), bh);
+                if (dbh > 0.5) {
+                    ctx.fillStyle = '#f87171';
+                    ctx.fillRect(b * barW + 1, h - padB - dbh, Math.max(1, barW - 2), dbh);
+                }
             }
             ctx.globalAlpha = 1; ctx.fillStyle = '#93a7c7'; ctx.font = '9px system-ui, sans-serif';
             ctx.textAlign = 'left'; ctx.fillText('200 км', 4, h - 4);
-            ctx.textAlign = 'center'; ctx.fillText('550 (LEO)', w * 0.25, h - 4);
-            ctx.textAlign = 'center'; ctx.fillText('800 (мусор)', w * 0.60, h - 4);
+            ctx.textAlign = 'center'; ctx.fillText('550', w * 0.22, h - 4);
+            ctx.textAlign = 'center'; ctx.fillText('800 (мусор)', w * 0.52, h - 4);
             ctx.textAlign = 'right'; ctx.fillText('2000', w - 4, h - 4);
         }
 
         function updateDisplayedStats() {
-            let s = 0, d = 0, rb = 0;
+            let s = 0, d = 0;
             const shown = displayIndices.length;
             for (let k = 0; k < shown; k++) {
-                const t = catalog[displayIndices[k]].type;
-                if (t === TYPE_SAT) s++; else if (t === TYPE_DEB) d++; else rb++;
+                if (catalog[displayIndices[k]].type === TYPE_SAT) s++; else d++;
             }
             document.getElementById('totalCount').textContent = formatNum(shown);
             document.getElementById('satCount').textContent = formatNum(s);
             document.getElementById('debCount').textContent = formatNum(d);
-            document.getElementById('rbCount').textContent = formatNum(rb);
             document.getElementById('catalogBaseLabel').textContent = `в базе: ${formatNum(catalog.length)}`;
             document.getElementById('telTotal').textContent = formatNum(catalog.length);
             document.getElementById('telShown').textContent = formatNum(shown);
             const den = Math.max(1, shown);
             document.getElementById('satPct').textContent = (s / den * 100).toFixed(1) + '%';
             document.getElementById('debPct').textContent = (d / den * 100).toFixed(1) + '%';
-            document.getElementById('rbPct').textContent = (rb / den * 100).toFixed(1) + '%';
+            document.getElementById('liteModeRow').classList.toggle('hidden', liteRenderLimit === 0);
         }
 
-        function rebuildDisplayBuffer(rescanThreats = false) {
+        function rebuildDisplayBuffer() {
             const forcedSet = new Set();
             if (searchedObjIdx >= 0 && searchedObjIdx < catalog.length) forcedSet.add(searchedObjIdx);
+            if (selectedThreat) { forcedSet.add(selectedThreat.idx1); forcedSet.add(selectedThreat.idx2); }
             for (let i = 0; i < catalog.length; i++) if (showTypes[catalog[i].type] && catalog[i].important) forcedSet.add(i);
-            const satIdx = [], debIdx = [], rbIdx = [];
+
+            const satIdx = [], debIdx = [];
             for (let i = 0; i < catalog.length; i++) {
                 if (forcedSet.has(i)) continue;
                 const o = catalog[i];
                 if (!showTypes[o.type]) continue;
-                if (o.type === TYPE_SAT) satIdx.push(i); else if (o.type === TYPE_DEB) debIdx.push(i); else rbIdx.push(i);
+                if (o.type === TYPE_SAT) satIdx.push(i); else debIdx.push(i);
             }
-            const totalAvailable = forcedSet.size + satIdx.length + debIdx.length + rbIdx.length;
-            const cap = displayLimit === 0 ? totalAvailable : Math.min(displayLimit, totalAvailable);
+
+            const totalAvailable = forcedSet.size + satIdx.length + debIdx.length;
+            const cap = liteRenderLimit === 0 ? totalAvailable : Math.min(liteRenderLimit, totalAvailable);
             const out = Array.from(forcedSet);
-            const need = Math.max(0, cap - out.length), poolTotal = satIdx.length + debIdx.length + rbIdx.length;
+            const need = Math.max(0, cap - out.length), poolTotal = satIdx.length + debIdx.length;
 
             if (need >= poolTotal) {
-                for (let i = 0; i < rbIdx.length; i++) out.push(rbIdx[i]);
                 for (let i = 0; i < debIdx.length; i++) out.push(debIdx[i]);
                 for (let i = 0; i < satIdx.length; i++) out.push(satIdx[i]);
             } else if (need > 0 && poolTotal > 0) {
@@ -848,17 +1277,9 @@
                     const step = arr.length / take;
                     for (let k = 0; k < take; k++) out.push(arr[Math.floor(k * step)]);
                 };
-                const rbShare = Math.min(rbIdx.length, Math.max(Math.round(need * (rbIdx.length / poolTotal)), Math.min(rbIdx.length, 40)));
-                const remAfterRb = Math.max(0, need - rbShare), debPool = debIdx.length + satIdx.length;
-                const debShare = debPool > 0 ? Math.min(debIdx.length, Math.round(remAfterRb * (debIdx.length / debPool))) : 0;
-                const satShare = Math.min(satIdx.length, Math.max(0, need - rbShare - debShare));
-                takeSample(rbIdx, rbShare); takeSample(debIdx, debShare); takeSample(satIdx, satShare);
-                if (out.length < cap) {
-                    const used = new Set(out);
-                    for (const pool of [satIdx, debIdx, rbIdx]) {
-                        for (let i = 0; i < pool.length && out.length < cap; i++) if (!used.has(pool[i])) { out.push(pool[i]); used.add(pool[i]); }
-                    }
-                }
+                const debShare = Math.min(debIdx.length, Math.round(need * (debIdx.length / poolTotal)));
+                const satShare = Math.min(satIdx.length, Math.max(0, need - debShare));
+                takeSample(debIdx, debShare); takeSample(satIdx, satShare);
             }
 
             displayIndices = out;
@@ -873,11 +1294,20 @@
 
             for (let k = 0; k < count; k++) {
                 const idx = displayIndices[k], o = catalog[idx], c3 = k * 3;
-                if (idx === searchedObjIdx) { colorBufferData[c3] = 1.0; colorBufferData[c3+1] = 0.95; colorBufferData[c3+2] = 0.25; sizeBufferData[k] = 9.0; }
-                else if (o.important) { colorBufferData[c3] = 0.22; colorBufferData[c3+1] = 0.85; colorBufferData[c3+2] = 1.0; sizeBufferData[k] = 7.5; }
-                else if (o.type === TYPE_SAT) { colorBufferData[c3] = 0.29; colorBufferData[c3+1] = 0.87; colorBufferData[c3+2] = 0.50; sizeBufferData[k] = 3.0; }
-                else if (o.type === TYPE_RB) { colorBufferData[c3] = 0.98; colorBufferData[c3+1] = 0.57; colorBufferData[c3+2] = 0.24; sizeBufferData[k] = 4.4; }
-                else { colorBufferData[c3] = 0.97; colorBufferData[c3+1] = 0.44; colorBufferData[c3+2] = 0.44; sizeBufferData[k] = 2.6; }
+                if (idx === searchedObjIdx) {
+                    colorBufferData[c3] = 1.0; colorBufferData[c3 + 1] = 0.95; colorBufferData[c3 + 2] = 0.25; sizeBufferData[k] = 9.0;
+                } else if (selectedThreat && (idx === selectedThreat.idx1 || idx === selectedThreat.idx2)) {
+                    colorBufferData[c3] = idx === selectedThreat.idx1 ? 0.22 : 1.0;
+                    colorBufferData[c3 + 1] = idx === selectedThreat.idx1 ? 0.85 : 0.35;
+                    colorBufferData[c3 + 2] = idx === selectedThreat.idx1 ? 1.0 : 0.25;
+                    sizeBufferData[k] = 8.5;
+                } else if (o.important) {
+                    colorBufferData[c3] = 0.22; colorBufferData[c3 + 1] = 0.85; colorBufferData[c3 + 2] = 1.0; sizeBufferData[k] = 7.5;
+                } else if (o.type === TYPE_SAT) {
+                    colorBufferData[c3] = 0.29; colorBufferData[c3 + 1] = 0.87; colorBufferData[c3 + 2] = 0.50; sizeBufferData[k] = 2.9;
+                } else {
+                    colorBufferData[c3] = 0.97; colorBufferData[c3 + 1] = 0.44; colorBufferData[c3 + 2] = 0.44; sizeBufferData[k] = 2.8;
+                }
             }
             updatePositionsBuffer();
             if (gl && glState && !contextLost) {
@@ -886,19 +1316,21 @@
                 gl.bindBuffer(gl.ARRAY_BUFFER, glState.ptsPosBuf); gl.bufferData(gl.ARRAY_BUFFER, pointsBufferData, gl.DYNAMIC_DRAW);
             }
             pickGridDirty = true; orbitBuffersDirty = true; updateDisplayedStats();
-            if (rescanThreats) runScreening();
             sceneNeedsRedraw = true; overlayNeedsRedraw = true;
         }
 
         function updatePositionsBuffer() {
             const count = displayIndices.length, t = simTimeOffsetSec;
             for (let k = 0; k < count; k++) {
-                const o = catalog[displayIndices[k]], u = o.u0 + o.omega * t;
-                const cu = Math.cos(u), su = Math.sin(u), rN = o.r * INV_EARTH_R;
+                const o = catalog[displayIndices[k]];
+                const M = wrapTwoPi(o.m0 + o.omega * t);
+                const E = solveKepler(M, o.ecc);
+                const xo = o.a * (Math.cos(E) - o.ecc) * INV_EARTH_R;
+                const yo = o.a * o.bFac * Math.sin(E) * INV_EARTH_R;
                 const c3 = k * 3;
-                pointsBufferData[c3] = lastPointPositions[c3] = rN * (cu * o.px + su * o.qx);
-                pointsBufferData[c3+1] = lastPointPositions[c3+1] = rN * (cu * o.py + su * o.qy);
-                pointsBufferData[c3+2] = lastPointPositions[c3+2] = rN * (cu * o.pz + su * o.qz);
+                pointsBufferData[c3] = lastPointPositions[c3] = xo * o.px + yo * o.qx;
+                pointsBufferData[c3 + 1] = lastPointPositions[c3 + 1] = xo * o.py + yo * o.qy;
+                pointsBufferData[c3 + 2] = lastPointPositions[c3 + 2] = xo * o.pz + yo * o.qz;
             }
             if (gl && glState && !contextLost && count > 0) {
                 gl.bindBuffer(gl.ARRAY_BUFFER, glState.ptsPosBuf);
@@ -918,19 +1350,23 @@
             return gl.getProgramParameter(p, gl.LINK_STATUS) ? p : null;
         }
         function getSunDirUTC() {
-            const d = new Date(), utcH = d.getUTCHours() + d.getUTCMinutes() / 60;
+            const d = new Date(baseTimeMs + simTimeOffsetSec * 1000);
+            const utcH = d.getUTCHours() + d.getUTCMinutes() / 60;
             const lon = (12 - utcH) * 15 * DEG2RAD;
             const decl = -23.44 * DEG2RAD * Math.cos(TWO_PI * (d.getUTCMonth() * 30 + d.getUTCDate() + 10) / 365);
             return [Math.cos(decl) * Math.cos(lon), Math.cos(decl) * Math.sin(lon), Math.sin(decl)];
         }
 
-        function createOrbitRingVBO(o, segs = 96) {
-            const rN = o.r * INV_EARTH_R, verts = new Float32Array((segs + 1) * 3);
+        function createOrbitRingVBO(o, segs = 112) {
+            const verts = new Float32Array((segs + 1) * 3);
+            const aN = o.a * INV_EARTH_R, bN = aN * o.bFac, ecc = o.ecc;
             for (let i = 0; i <= segs; i++) {
-                const u = TWO_PI * i / segs, cu = Math.cos(u), su = Math.sin(u);
-                verts[i * 3] = rN * (cu * o.px + su * o.qx);
-                verts[i * 3 + 1] = rN * (cu * o.py + su * o.qy);
-                verts[i * 3 + 2] = rN * (cu * o.pz + su * o.qz);
+                const E = TWO_PI * i / segs;
+                const xo = aN * (Math.cos(E) - ecc);
+                const yo = bN * Math.sin(E);
+                verts[i * 3] = xo * o.px + yo * o.qx;
+                verts[i * 3 + 1] = xo * o.py + yo * o.qy;
+                verts[i * 3 + 2] = xo * o.pz + yo * o.qz;
             }
             const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, verts, gl.STATIC_DRAW);
             return { buf, count: segs + 1 };
@@ -946,11 +1382,9 @@
             if (searchedObjIdx >= 0 && searchedObjIdx < catalog.length) {
                 activeOrbitVbos.push({ ...createOrbitRingVBO(catalog[searchedObjIdx]), color: [0.99, 0.88, 0.28, 0.88] });
             }
-            const activeList = getActiveThreats();
-            if (showThreats && selectedThreatIdx >= 0 && selectedThreatIdx < activeList.length) {
-                const th = activeList[selectedThreatIdx];
-                activeOrbitVbos.push({ ...createOrbitRingVBO(th.o1), color: [0.22, 0.74, 0.97, 0.88] });
-                activeOrbitVbos.push({ ...createOrbitRingVBO(th.o2), color: [0.98, 0.45, 0.09, 0.88] });
+            if (showThreats && selectedThreat) {
+                activeOrbitVbos.push({ ...createOrbitRingVBO(selectedThreat.o1), color: [0.22, 0.78, 0.98, 0.90] });
+                activeOrbitVbos.push({ ...createOrbitRingVBO(selectedThreat.o2), color: [0.98, 0.42, 0.28, 0.90] });
             }
             orbitBuffersDirty = false;
         }
@@ -1157,30 +1591,55 @@
                 }
             }
 
-            const activeList = getActiveThreats();
-            if (showThreats && showOrbits && selectedThreatIdx >= 0 && selectedThreatIdx < activeList.length) {
-                const th = activeList[selectedThreatIdx];
-                const s1 = projectToScreen(th.p1[0]*INV_EARTH_R, th.p1[1]*INV_EARTH_R, th.p1[2]*INV_EARTH_R);
-                const s2 = projectToScreen(th.p2[0]*INV_EARTH_R, th.p2[1]*INV_EARTH_R, th.p2[2]*INV_EARTH_R);
-                if (s1 && s2) { ctx.save(); ctx.strokeStyle='#fff'; ctx.lineWidth=1.5; ctx.setLineDash([4,3]); ctx.beginPath(); ctx.moveTo(s1.x,s1.y); ctx.lineTo(s2.x,s2.y); ctx.stroke(); ctx.restore(); }
+            if (showThreats && selectedThreat) {
+                const th = selectedThreat;
+                if (showOrbits) {
+                    const s1 = projectToScreen(th.p1[0]*INV_EARTH_R, th.p1[1]*INV_EARTH_R, th.p1[2]*INV_EARTH_R);
+                    const s2 = projectToScreen(th.p2[0]*INV_EARTH_R, th.p2[1]*INV_EARTH_R, th.p2[2]*INV_EARTH_R);
+                    if (s1 && s2) {
+                        ctx.save(); ctx.strokeStyle='#fff'; ctx.lineWidth=1.6; ctx.setLineDash([4,3]);
+                        ctx.beginPath(); ctx.moveTo(s1.x,s1.y); ctx.lineTo(s2.x,s2.y); ctx.stroke(); ctx.restore();
+                    }
+                }
+                const live1 = new Float64Array(3), live2 = new Float64Array(3);
+                evalPosKm(th.o1, simTimeOffsetSec, live1);
+                evalPosKm(th.o2, simTimeOffsetSec, live2);
+                const ls1 = projectToScreen(live1[0]*INV_EARTH_R, live1[1]*INV_EARTH_R, live1[2]*INV_EARTH_R);
+                const ls2 = projectToScreen(live2[0]*INV_EARTH_R, live2[1]*INV_EARTH_R, live2[2]*INV_EARTH_R);
+                if (ls1) {
+                    ctx.save(); ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 1.8;
+                    ctx.beginPath(); ctx.arc(ls1.x, ls1.y, 7, 0, TWO_PI); ctx.stroke();
+                    ctx.fillStyle = '#bae6fd'; ctx.font = '700 9.5px system-ui, sans-serif';
+                    ctx.fillText(th.o1.name, ls1.x + 10, ls1.y - 3); ctx.restore();
+                }
+                if (ls2) {
+                    ctx.save(); ctx.strokeStyle = '#f87171'; ctx.lineWidth = 1.8;
+                    ctx.beginPath(); ctx.arc(ls2.x, ls2.y, 7, 0, TWO_PI); ctx.stroke();
+                    ctx.fillStyle = '#fecaca'; ctx.font = '700 9.5px system-ui, sans-serif';
+                    ctx.fillText(th.o2.name, ls2.x + 10, ls2.y + 8); ctx.restore();
+                }
             }
 
-            if (showThreats && activeList.length > 0) {
+            const markers = showThreats ? getGlobeMarkersList() : [];
+            if (markers.length > 0) {
                 const pulse = 0.5 + 0.5 * Math.sin(nowTs * 0.005);
-                for (let i = 0; i < activeList.length; i++) {
-                    const th = activeList[i], mx=th.mid[0]*INV_EARTH_R, my=th.mid[1]*INV_EARTH_R, mz=th.mid[2]*INV_EARTH_R;
-                    const s = projectToScreen(mx,my,mz); if (!s) continue;
-                    const occ = isOccludedByEarth(mx,my,mz), isSel = i===selectedThreatIdx, isHov = i===hoveredThreatIdx;
-                    const color = th.level === 3 ? '#ef4444' : '#f97316', baseR = isSel ? 12 : isHov ? 10 : 7.5;
-                    ctx.save(); ctx.globalAlpha = occ ? (isSel?0.65:0.34) : 1.0;
-                    ctx.beginPath(); ctx.arc(s.x, s.y, baseR+4+pulse*(th.level===3?7:4), 0, TWO_PI);
-                    ctx.strokeStyle=color; ctx.lineWidth=isSel?2.2:1.4; ctx.globalAlpha*=(1-pulse*0.55); ctx.stroke();
-                    ctx.globalAlpha = occ ? (isSel?0.72:0.4) : 0.95;
+                for (let i = 0; i < markers.length; i++) {
+                    const { th, label } = markers[i];
+                    const mx = th.mid[0]*INV_EARTH_R, my = th.mid[1]*INV_EARTH_R, mz = th.mid[2]*INV_EARTH_R;
+                    const s = projectToScreen(mx, my, mz); if (!s) continue;
+                    const occ = isOccludedByEarth(mx, my, mz);
+                    const isSel = th === selectedThreat, isHov = th === hoveredThreatObj;
+                    const color = th.level === 3 ? '#ef4444' : '#f97316';
+                    const baseR = isSel ? 13 : isHov ? 10 : 7.5;
+                    ctx.save(); ctx.globalAlpha = occ ? (isSel ? 0.7 : 0.34) : 1.0;
+                    ctx.beginPath(); ctx.arc(s.x, s.y, baseR + 4 + pulse * (th.level === 3 ? 7 : 4), 0, TWO_PI);
+                    ctx.strokeStyle = color; ctx.lineWidth = isSel ? 2.2 : 1.4; ctx.globalAlpha *= (1 - pulse * 0.55); ctx.stroke();
+                    ctx.globalAlpha = occ ? (isSel ? 0.78 : 0.4) : 0.96;
                     ctx.beginPath(); ctx.arc(s.x, s.y, baseR, 0, TWO_PI);
-                    ctx.fillStyle = isSel ? color : 'rgba(6,10,22,0.86)'; ctx.fill();
+                    ctx.fillStyle = isSel ? color : 'rgba(6,10,22,0.88)'; ctx.fill();
                     ctx.strokeStyle = isSel ? '#fff' : color; ctx.lineWidth = isSel ? 2 : 1.6; ctx.stroke();
-                    ctx.fillStyle = isSel ? '#fff' : color; ctx.font='700 9px system-ui,sans-serif';
-                    ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(String(i+1), s.x, s.y+0.5);
+                    ctx.fillStyle = isSel ? '#fff' : color; ctx.font = `700 ${label.length > 2 ? 7.5 : 9}px system-ui,sans-serif`;
+                    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(label, s.x, s.y + 0.5);
                     ctx.restore();
                 }
             }
@@ -1195,57 +1654,121 @@
         }
         window.addEventListener('resize', resize);
 
-        function updateThreatUI() {
-            const activeList = getActiveThreats();
-            document.getElementById('allThreatCount').textContent = formatNum(threats.allCount);
-            document.getElementById('criticalCount').textContent = formatNum(threats.crit);
-            document.getElementById('highCount').textContent = formatNum(threats.high);
-            document.getElementById('telScreenMs').textContent = threats.computeMs.toFixed(1) + ' мс';
-            document.getElementById('filterAll').classList.toggle('active', threatFilter === 'all');
-            document.getElementById('filterCrit').classList.toggle('active', threatFilter === 'crit');
-            document.getElementById('filterHigh').classList.toggle('active', threatFilter === 'high');
-
-            const tStr = threats.timestamp ? threats.timestamp.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit',second:'2-digit'}) : '—';
-            const modeLbl = threatFilter === 'crit' ? 'только &lt;10 км' : threatFilter === 'high' ? 'только 10–25 км' : 'все ≤25 км';
-            document.getElementById('threatMeta').innerHTML = `Расчёт: <b>${threats.computeMs.toFixed(1)} мс</b> · по <b>${formatNum(displayIndices.length)}</b> об.<br>Фильтр: <b>${modeLbl}</b> · по времени · ${tStr}`;
-
-            const listEl = document.getElementById('threatList');
-            if (!activeList.length) {
-                listEl.innerHTML = '<div style="text-align:center;color:#86efac;padding:14px;font-size:12px;">В выбранной категории сближений в ближайшие 2 ч не найдено.</div>';
-                return;
-            }
-            listEl.innerHTML = activeList.map((th, i) => {
-                const lvlCls = th.level === 3 ? 'lvl-crit' : 'lvl-high';
-                const badge = th.level === 3 ? '&lt;10 км' : '10–25 км', badgeCol = th.level === 3 ? '#f87171' : '#fb923c';
-                const dStr = th.dtMin < 1 ? '&lt;1 мин' : th.dtMin < 60 ? Math.round(th.dtMin) + ' мин' : (th.dtMin / 60).toFixed(1) + ' ч';
-                return `<div class="threat-card ${lvlCls}${i === selectedThreatIdx ? ' selected' : ''}" data-idx="${i}">
-                    <div class="threat-head"><span>#${i + 1} · <span style="color:${badgeCol}">${badge}</span></span><span>через ${dStr}</span></div>
-                    <div class="threat-objs">${esc(th.o1.name)} ↔ ${esc(th.o2.name)}</div>
-                    <div class="threat-nums">Дист.: <b>${th.dist.toFixed(1)} км</b> · ΔV: <b>${th.relV.toFixed(2)} км/с</b> · h≈<b>${Math.round(th.o1.alt)} км</b></div>
-                </div>`;
-            }).join('');
-            listEl.querySelectorAll('.threat-card').forEach(el => el.addEventListener('click', () => focusThreat(parseInt(el.dataset.idx, 10))));
-        }
-
-        function setThreatFilter(mode) {
-            threatFilter = (threatFilter === mode && mode !== 'all') ? 'all' : mode;
-            selectedThreatIdx = -1; orbitBuffersDirty = true;
-            if (!showThreats) { showThreats = true; document.getElementById('btnThreats').classList.add('active'); }
-            updateThreatUI(); overlayNeedsRedraw = true;
-        }
-
-        function focusThreat(idx) {
-            const activeList = getActiveThreats();
-            if (idx < 0 || idx >= activeList.length) return;
-            selectedThreatIdx = idx; orbitBuffersDirty = true;
-            const m = activeList[idx].mid;
-            cam.tYaw = Math.atan2(m[1], m[0]); cam.tPitch = Math.atan2(m[2], Math.hypot(m[0], m[1]));
-            cam.tDist = Math.min(cam.tDist, isMobileViewport() ? 2.85 : 2.35); cam.vYaw = 0; cam.vPitch = 0;
-            updateThreatUI(); overlayNeedsRedraw = true;
+        function jumpToTCA(th) {
+            if (!th) return;
+            selectedThreat = th;
+            const targetOffset = Math.max(-7200, Math.min(7200, th.tSec - 75));
+            simTimeOffsetSec = targetOffset;
+            speedMultiplier = 30;
+            document.getElementById('speedSelect').value = '30';
+            playing = true;
+            const bp = document.getElementById('btnPlay');
+            bp.textContent = '⏸ Пауза'; bp.classList.add('active');
+            const m = th.mid;
+            cam.tYaw = Math.atan2(m[1], m[0]);
+            cam.tPitch = Math.atan2(m[2], Math.hypot(m[0], m[1]));
+            cam.tDist = Math.min(cam.tDist, isMobileViewport() ? 2.75 : 2.25);
+            cam.vYaw = 0; cam.vPitch = 0;
+            updatePositionsBuffer();
+            updateClockUI();
+            rebuildDisplayBuffer();
+            updateThreatUI();
+            sceneNeedsRedraw = true; overlayNeedsRedraw = true;
             if (isMobileViewport()) {
                 document.getElementById('leftPanel').classList.add('hidden');
                 document.getElementById('btnLeftPanel').classList.remove('active');
             }
+        }
+
+        function focusThreatObj(th) {
+            if (!th) return;
+            selectedThreat = th;
+            orbitBuffersDirty = true;
+            if (!showThreats) { showThreats = true; document.getElementById('btnThreats').classList.add('active'); }
+            const m = th.mid;
+            cam.tYaw = Math.atan2(m[1], m[0]);
+            cam.tPitch = Math.atan2(m[2], Math.hypot(m[0], m[1]));
+            cam.tDist = Math.min(cam.tDist, isMobileViewport() ? 2.85 : 2.35);
+            cam.vYaw = 0; cam.vPitch = 0;
+            rebuildDisplayBuffer();
+            updateThreatUI();
+            overlayNeedsRedraw = true;
+        }
+
+        function renderThreatCardHtml(th, rankNum) {
+            const isSel = th === selectedThreat, lvlCls = th.level === 3 ? 'lvl-crit' : 'lvl-high';
+            const badge = th.level === 3 ? '&lt;5 км (TLE)' : '5–25 км', badgeCol = th.level === 3 ? '#f87171' : '#fb923c';
+            let extraHtml = '';
+            if (isSel) {
+                const curD = liveDistanceKm(th), dtSec = simTimeOffsetSec - th.tSec, atTca = Math.abs(dtSec) <= 20;
+                const dTxt = curD < 100 ? `${curD.toFixed(1)} км` : `${formatNum(curD)} км`;
+                const statusTxt = atTca
+                    ? (th.dist < CRIT_DIST_KM ? 'ПРОХОД TCA · ЗОНА ОШИБКИ TLE' : 'ПРОХОД TCA · ПРОМАХ')
+                    : (dtSec < 0 ? `min TCA: ${th.dist.toFixed(1)} км` : `пройдено (min ${th.dist.toFixed(1)} км)`);
+                extraHtml =
+                    `<div class="live-tca-box${atTca ? ' at-tca' : ''}">` +
+                        `<div class="live-dist-row"><span>Сейчас: <span class="live-dist-val">${dTxt}</span></span><span class="live-tca-badge">${statusTxt}</span></div>` +
+                        `<div class="impact-row">${formatImpactText(th.relV)}</div>` +
+                    `</div>` +
+                    `<div class="threat-actions"><button class="tca-btn" type="button">▶ К моменту сближения (TCA)</button></div>`;
+            }
+            return `<div class="threat-card ${lvlCls}${isSel ? ' selected' : ''}" data-tsec="${th.tSec}">` +
+                `<div class="threat-head"><span>#${rankNum} · <span style="color:${badgeCol}">${badge}</span></span><span class="card-eta">${formatRelMinutes(th.tSec)}</span></div>` +
+                `<div class="threat-objs"><span style="color:#86efac;">${esc(th.o1.name)}</span> ↔ <span style="color:#fca5a5;">${esc(th.o2.name)}</span></div>` +
+                `<div class="threat-nums">TCA: <b>${th.dist.toFixed(1)} км</b> · ΔV: <b>${th.relV.toFixed(2)} км/с</b> · h≈<b>${Math.round(th.o1.alt)} км</b></div>` +
+                `${extraHtml}</div>`;
+        }
+
+
+        function updateThreatUI() {
+            document.getElementById('allThreatCount').textContent = formatNum(threats.allCount);
+            document.getElementById('criticalCount').textContent = formatNum(threats.crit);
+            document.getElementById('highCount').textContent = formatNum(threats.high);
+            document.getElementById('telScreenMs').textContent = threats.scanning ? '...' : (threats.computeMs.toFixed(0) + ' мс');
+            document.getElementById('filterAll').classList.toggle('active', threatFilter === 'all');
+            document.getElementById('filterCrit').classList.toggle('active', threatFilter === 'crit');
+            document.getElementById('filterHigh').classList.toggle('active', threatFilter === 'high');
+            document.getElementById('tabTop12').classList.toggle('active', threatTab === 'top12');
+            document.getElementById('tabAllThreats').classList.toggle('active', threatTab === 'all');
+            document.getElementById('allThreatsControls').classList.toggle('open', threatTab === 'all');
+
+            if (!threats.scanning) {
+                const tStr = threats.timestamp ? threats.timestamp.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit',second:'2-digit'}) : '—';
+                const modeLbl = threatFilter === 'crit' ? '&lt;10 км' : threatFilter === 'high' ? '10–25 км' : 'все ≤25 км';
+                document.getElementById('threatMeta').innerHTML =
+                    `100% КА ↔ Мусор: <b>${threats.computeMs.toFixed(0)} мс</b> (${formatNum(threats.checkedPairs)} пар)<br>Фильтр: <b>${modeLbl}</b> · ${tStr}`;
+            }
+
+            const listEl = document.getElementById('threatList');
+            const sourceList = threatTab === 'top12' ? getTop12List() : getFilteredFullList();
+            if (!sourceList.length) {
+                listEl.innerHTML = `<div style="text-align:center;color:#86efac;padding:14px;font-size:12px;">${threats.scanning ? 'Идёт полный расчёт пар КА ↔ Мусор...' : 'В выбранной категории сближений не найдено.'}</div>`;
+                return;
+            }
+
+            const visibleSlice = threatTab === 'top12' ? sourceList : sourceList.slice(0, allVisibleCount);
+            let html = visibleSlice.map((th, i) => {
+                const globalRank = threatTab === 'top12' ? (i + 1) : (threats.allList.indexOf(th) + 1);
+                return renderThreatCardHtml(th, globalRank > 0 ? globalRank : i + 1);
+            }).join('');
+
+            if (threatTab === 'all' && sourceList.length > allVisibleCount) html += `<button class="load-more-btn" id="btnLoadMoreThreats" type="button">Показать ещё (осталось ${formatNum(sourceList.length - allVisibleCount)})</button>`;
+            listEl.innerHTML = html;
+            listEl.querySelectorAll('.threat-card').forEach((el, idx) => {
+                const th = visibleSlice[idx];
+                el.addEventListener('click', () => focusThreatObj(th));
+                const tcaBtn = el.querySelector('.tca-btn');
+                if (tcaBtn) tcaBtn.addEventListener('click', e => { e.stopPropagation(); jumpToTCA(th); });
+            });
+            const loadMoreBtn = document.getElementById('btnLoadMoreThreats');
+            if (loadMoreBtn) loadMoreBtn.addEventListener('click', () => { allVisibleCount += ALL_PAGE_SIZE; updateThreatUI(); });
+        }
+
+        function setThreatFilter(mode) {
+            threatFilter = (threatFilter === mode && mode !== 'all') ? 'all' : mode;
+            allVisibleCount = ALL_PAGE_SIZE;
+            if (!showThreats) { showThreats = true; document.getElementById('btnThreats').classList.add('active'); }
+            updateThreatUI(); overlayNeedsRedraw = true;
         }
 
         function selectObjectByIndex(found) {
@@ -1253,75 +1776,55 @@
             sugEl.style.display = 'none';
             if (found < 0 || found >= catalog.length) {
                 searchedObjIdx = -1; resEl.style.display = 'block'; resEl.innerHTML = 'Объект не найден в текущем каталоге.';
-                rebuildDisplayBuffer(false); return;
+                updateUnpinButton(); rebuildDisplayBuffer(); return;
             }
-            searchedObjIdx = found;
-            const o = catalog[found];
-            document.getElementById('searchInput').value = o.name;
+            searchedObjIdx = found; const o = catalog[found]; document.getElementById('searchInput').value = o.name;
             const tmp = new Float64Array(3); evalPosKm(o, simTimeOffsetSec, tmp);
             cam.tYaw = Math.atan2(tmp[1], tmp[0]); cam.tPitch = Math.atan2(tmp[2], Math.hypot(tmp[0], tmp[1]));
             cam.tDist = Math.min(cam.tDist, isMobileViewport() ? 2.8 : 2.25); cam.vYaw = 0; cam.vPitch = 0;
+            const t0 = performance.now(), scan = screenSingleObject(found), dtMs = (performance.now() - t0).toFixed(1);
+            const typeLbl = o.type === TYPE_SAT ? 'КА' : 'Мусор', topHits = scan.hits24h.slice(0, 3);
+            let threatsHtml = `<div class="obj-threats-box">Проверка 100% базы (${dtMs} мс): <b>2 ч — ${scan.hits2h.length}</b> · <b>24 ч — ${scan.hits24h.length}</b>`;
+            if (topHits.length > 0) threatsHtml += topHits.map((th, idx) => `<div class="obj-threat-item" data-hit="${idx}"><span>${esc(th.other.name)}</span><span><b>${th.dist.toFixed(1)} км</b> · ${formatRelMinutes(th.tSec)}</span></div>`).join('');
+            else threatsHtml += `<div style="color:#86efac;margin-top:3px;font-size:10px;">Опасных сближений ≤ 25 км за 24 ч не найдено.</div>`;
+            threatsHtml += `</div>`;
             resEl.style.display = 'block';
-            resEl.innerHTML = `<b>${esc(o.name)}</b> (NORAD ${o.id})<br>h≈<b>${Math.round(o.alt)} км</b> · i=<b>${o.incDeg.toFixed(1)}°</b> · e=<b>${o.ecc.toFixed(4)}</b> · T=<b>${o.periodMin.toFixed(1)} мин</b>`;
-            rebuildDisplayBuffer(false);
+            resEl.innerHTML = `<b>${esc(o.name)}</b> (${typeLbl} · NORAD ${o.id})<br>h=<b>${Math.round(o.altPer)}–${Math.round(o.altApo)} км</b> · i=<b>${o.incDeg.toFixed(1)}°</b> · e=<b>${o.ecc.toFixed(4)}</b> · T=<b>${o.periodMin.toFixed(1)} м</b>${threatsHtml}`;
+            resEl.querySelectorAll('.obj-threat-item').forEach(el => el.addEventListener('click', () => jumpToTCA(topHits[parseInt(el.dataset.hit, 10)])));
+            updateUnpinButton(); rebuildDisplayBuffer();
         }
 
         function updateSuggestions() {
-            const q = document.getElementById('searchInput').value.trim().toUpperCase();
-            const sugEl = document.getElementById('searchSuggest');
+            const q = document.getElementById('searchInput').value.trim().toUpperCase(), sugEl = document.getElementById('searchSuggest');
             if (!q || !catalog.length) { sugEl.style.display = 'none'; return; }
             const matches = [];
             for (let i = 0; i < catalog.length && matches.length < 10; i++) {
-                const o = catalog[i];
-                if (o.name.toUpperCase().includes(q) || String(o.id).includes(q)) matches.push({ idx: i, o });
+                const o = catalog[i]; if (o.name.toUpperCase().includes(q) || String(o.id).includes(q)) matches.push({ idx: i, o });
             }
             if (!matches.length) { sugEl.style.display = 'none'; return; }
             sugEl.innerHTML = matches.map(m => `<div class="suggest-item" data-idx="${m.idx}"><span><b>${esc(m.o.name)}</b></span><span class="suggest-meta">${m.o.id} · ${Math.round(m.o.alt)} км</span></div>`).join('');
             sugEl.style.display = 'block';
-            sugEl.querySelectorAll('.suggest-item').forEach(el => {
-                el.addEventListener('mousedown', e => { e.preventDefault(); selectObjectByIndex(parseInt(el.dataset.idx, 10)); });
-            });
+            sugEl.querySelectorAll('.suggest-item').forEach(el => el.addEventListener('mousedown', e => { e.preventDefault(); selectObjectByIndex(parseInt(el.dataset.idx, 10)); }));
         }
 
         function runSearch() {
-            const q = document.getElementById('searchInput').value.trim().toUpperCase();
-            const resEl = document.getElementById('searchResult');
-            if (!q || !catalog.length) {
-                searchedObjIdx = -1; resEl.style.display = 'none';
-                document.getElementById('searchSuggest').style.display = 'none';
-                rebuildDisplayBuffer(false); return;
-            }
+            const q = document.getElementById('searchInput').value.trim().toUpperCase(), resEl = document.getElementById('searchResult');
+            if (!q || !catalog.length) { searchedObjIdx = -1; resEl.style.display = 'none'; document.getElementById('searchSuggest').style.display = 'none'; updateUnpinButton(); rebuildDisplayBuffer(); return; }
             let found = -1;
-            for (let i = 0; i < catalog.length; i++) {
-                if (String(catalog[i].id) === q || catalog[i].name.toUpperCase() === q) { found = i; break; }
-            }
-            if (found < 0) {
-                for (let i = 0; i < catalog.length; i++) {
-                    if (catalog[i].name.toUpperCase().includes(q) || String(catalog[i].id).includes(q)) { found = i; break; }
-                }
-            }
+            for (let i = 0; i < catalog.length; i++) if (String(catalog[i].id) === q || catalog[i].name.toUpperCase() === q) { found = i; break; }
+            if (found < 0) for (let i = 0; i < catalog.length; i++) if (catalog[i].name.toUpperCase().includes(q) || String(catalog[i].id).includes(q)) { found = i; break; }
             selectObjectByIndex(found);
         }
 
         async function fetchTextWithTimeout(url, timeoutMs) {
             const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), timeoutMs);
             try {
-                const resp = await fetch(url, { signal: ctrl.signal });
-                if (!resp.ok) return null;
-                const txt = await resp.text();
-                if (!txt || txt.trimStart().startsWith('<')) return null;
-                return txt;
+                const resp = await fetch(url, { signal: ctrl.signal }); if (!resp.ok) return null;
+                const txt = await resp.text(); if (!txt || txt.trimStart().startsWith('<')) return null; return txt;
             } catch { return null; } finally { clearTimeout(timer); }
         }
-
         async function fetchGroupReal(group, timeoutMs) {
-            const localFiles = {
-                active: './active.tle',
-                'cosmos-2251-debris': './cosmos-2251-debris.tle',
-                'iridium-33-debris': './iridium-33-debris.tle',
-                'fengyun-1c-debris': './fengyun-1c-debris.tle',
-                'cosmos-1408-debris': './cosmos-1408-debris.tle'
-            };
+            const localFiles = { active: './active.tle', 'cosmos-2251-debris': './cosmos-2251-debris.tle', 'iridium-33-debris': './iridium-33-debris.tle', 'fengyun-1c-debris': './fengyun-1c-debris.tle', 'cosmos-1408-debris': './cosmos-1408-debris.tle' };
             const tleTxt = await fetchTextWithTimeout(`https://celestrak.org/NORAD/elements/gp.php?GROUP=${group}&FORMAT=tle`, timeoutMs);
             if (tleTxt) { const parsed = parseTLEText(tleTxt); if (parsed.length > 0) return { data: parsed, source: 'live' }; }
             const jsonTxt = await fetchTextWithTimeout(`https://celestrak.org/NORAD/elements/gp.php?GROUP=${group}&FORMAT=json`, timeoutMs);
@@ -1332,93 +1835,80 @@
             }
             return { data: [], source: 'none' };
         }
-
         async function loadCatalog() {
             const overlay = document.getElementById('loadingOverlay'), status = document.getElementById('loadingStatus');
             const countEl = document.getElementById('loadingCount'), fill = document.getElementById('progressFill'), pill = document.getElementById('sourcePill');
             overlay.style.display = 'block'; fill.style.width = '4%'; countEl.textContent = 'Загружено: 0 объектов';
             const groups = ['cosmos-2251-debris', 'iridium-33-debris', 'fengyun-1c-debris', 'cosmos-1408-debris', 'active'];
-            const seenIds = new Set(), loaded = [], nowMs = Date.now();
-            let usedLocalFallback = false, maxEpoch = 0; simTimeOffsetSec = 0;
-
+            const seenIds = new Set(), loaded = []; baseTimeMs = Date.now(); let usedLocalFallback = false, maxEpoch = 0; simTimeOffsetSec = 0;
             for (let i = 0; i < groups.length; i++) {
-                const g = groups[i];
-                status.textContent = `Группа: ${g} (${i + 1}/${groups.length})`;
-                fill.style.width = (4 + Math.round((i / groups.length) * 90)) + '%';
+                const g = groups[i]; status.textContent = `Группа: ${g} (${i + 1}/${groups.length})`; fill.style.width = (4 + Math.round((i / groups.length) * 90)) + '%';
                 const res = await fetchGroupReal(g, g === 'active' ? 5000 : 4000);
                 if (res.source === 'local') usedLocalFallback = true;
                 for (let j = 0; j < res.data.length; j++) {
-                    const obj = buildOrbitalObject(res.data[j], nowMs);
+                    const obj = buildOrbitalObject(res.data[j], baseTimeMs);
                     if (obj && !seenIds.has(obj.id)) { seenIds.add(obj.id); loaded.push(obj); if (obj.epochMs > maxEpoch) maxEpoch = obj.epochMs; }
                 }
                 countEl.textContent = `Загружено: ${formatNum(loaded.length)} объектов`;
             }
-
             if (loaded.length === 0) {
                 status.textContent = 'Не удалось загрузить данные. Проверьте сеть или наличие локальных .tle файлов.';
                 pill.textContent = 'нет данных'; pill.classList.add('offline'); fill.style.width = '100%';
                 setTimeout(() => { overlay.style.display = 'none'; }, 1800); return;
             }
-
             catalog = loaded;
             document.getElementById('telEpoch').textContent = maxEpoch > 0 ? new Date(maxEpoch).toLocaleDateString('ru-RU') : '—';
             if (usedLocalFallback) { pill.textContent = 'Celestrak + локальный снимок'; pill.classList.add('offline'); }
             else { pill.textContent = 'Celestrak live (TLE)'; pill.classList.remove('offline'); }
-            fill.style.width = '100%'; status.textContent = 'Расчёт сближений...';
-            countEl.textContent = `Всего в базе: ${formatNum(catalog.length)} объектов`;
-            rebuildDisplayBuffer(true); drawAltHistogram();
-            setTimeout(() => { overlay.style.display = 'none'; }, 220);
+            fill.style.width = '100%'; status.textContent = 'Запуск 100% скрининга КА ↔ Мусор...'; countEl.textContent = `Всего в базе: ${formatNum(catalog.length)} объектов`;
+            updateClockUI(); rebuildDisplayBuffer(); drawAltHistogramAndRiskBelt(); runScreeningAsync();
+            setTimeout(() => { overlay.style.display = 'none'; }, 180);
         }
 
         let dragging = false, movedDist = 0, lastX = 0, lastY = 0, pinchDist = 0;
         const activePointers = new Map(), tooltipEl = document.getElementById('tooltip');
         function showTooltip(x, y, html) {
             tooltipEl.innerHTML = html; tooltipEl.style.display = 'block';
-            tooltipEl.style.left = Math.max(8, Math.min(cssW-270, x+14))+'px';
-            tooltipEl.style.top = Math.max(54, Math.min(cssH-95, y+14))+'px';
+            tooltipEl.style.left = Math.max(8, Math.min(cssW - 290, x + 14)) + 'px';
+            tooltipEl.style.top = Math.max(54, Math.min(cssH - 120, y + 14)) + 'px';
         }
         function hideTooltip() { tooltipEl.style.display = 'none'; }
 
         function pickHoverOrClick(clientX, clientY, isClick) {
             const rect = uiCanvas.getBoundingClientRect(), px = clientX - rect.left, py = clientY - rect.top;
-            const activeList = getActiveThreats();
-            if (showThreats) {
-                let bestT = -1, bestD = 20;
-                for (let i = 0; i < activeList.length; i++) {
-                    const m = activeList[i].mid, s = projectToScreen(m[0]*INV_EARTH_R, m[1]*INV_EARTH_R, m[2]*INV_EARTH_R);
-                    if (!s) continue; const d = Math.hypot(s.x-px, s.y-py); if (d < bestD) { bestD = d; bestT = i; }
+            const markers = showThreats ? getGlobeMarkersList() : [];
+            if (markers.length) {
+                let bestM = null, bestD = 20;
+                for (let i = 0; i < markers.length; i++) {
+                    const m = markers[i].th.mid, s = projectToScreen(m[0]*INV_EARTH_R, m[1]*INV_EARTH_R, m[2]*INV_EARTH_R);
+                    if (!s) continue; const d = Math.hypot(s.x - px, s.y - py);
+                    if (d < bestD) { bestD = d; bestM = markers[i]; }
                 }
-                hoveredThreatIdx = bestT;
-                if (bestT >= 0) {
-                    if (isClick) focusThreat(bestT);
-                    const th = activeList[bestT], col = th.level === 3 ? '#f87171' : '#fb923c';
-                    const dStr = th.dtMin < 1 ? '&lt;1 мин' : th.dtMin < 60 ? Math.round(th.dtMin) + ' мин' : (th.dtMin / 60).toFixed(1) + ' ч';
-                    showTooltip(px, py, `<b style="color:${col}">Угроза #${bestT+1} (${th.level===3?'&lt;10 км':'10–25 км'}) · через ${dStr}</b><br>${esc(th.o1.name)} ↔ ${esc(th.o2.name)}<br>Дист.: <b>${th.dist.toFixed(1)} км</b> · ΔV: <b>${th.relV.toFixed(2)} км/с</b>`);
+                hoveredThreatObj = bestM ? bestM.th : null;
+                if (bestM) {
+                    const th = bestM.th, col = th.level === 3 ? '#f87171' : '#fb923c', eMj = impactEnergyMjKg(th.relV);
+                    if (isClick) focusThreatObj(th);
+                    showTooltip(px, py, `<b style="color:${col}">Угроза ${bestM.label} (${th.level===3?'&lt;5 км · TLE':'5–25 км'}) · ${formatRelMinutes(th.tSec)}</b><br>${esc(th.o1.name)} ↔ ${esc(th.o2.name)}<br>TCA: <b>${th.dist.toFixed(1)} км</b> · ΔV: <b>${th.relV.toFixed(2)} км/с</b> · <b>${eMj.toFixed(1)} МДж/кг</b>`);
                     overlayNeedsRedraw = true; return;
                 }
-            } else { hoveredThreatIdx = -1; }
-
+            } else hoveredThreatObj = null;
             if (pickGridDirty) rebuildPickGrid();
             const maxR = isClick ? 16 : 12, maxRSq = maxR * maxR;
             const gx0 = Math.floor((px - maxR) / PICK_CELL_PX), gx1 = Math.floor((px + maxR) / PICK_CELL_PX);
             const gy0 = Math.floor((py - maxR) / PICK_CELL_PX), gy1 = Math.floor((py + maxR) / PICK_CELL_PX);
             let bestO = -1, bestDSq = maxRSq;
-            for (let gx = gx0; gx <= gx1; gx++) {
-                for (let gy = gy0; gy <= gy1; gy++) {
-                    const bucket = pickGrid.get((gx << 16) ^ gy);
-                    if (!bucket) continue;
-                    for (let bi = 0; bi < bucket.length; bi++) {
-                        const k = bucket[bi];
-                        if (pickScreenOcc[k] !== 0) continue;
-                        const dx = pickScreenX[k] - px, dy = pickScreenY[k] - py, dSq = dx * dx + dy * dy;
-                        if (dSq < bestDSq) { bestDSq = dSq; bestO = displayIndices[k]; }
-                    }
+            for (let gx = gx0; gx <= gx1; gx++) for (let gy = gy0; gy <= gy1; gy++) {
+                const bucket = pickGrid.get((gx << 16) ^ gy); if (!bucket) continue;
+                for (let bi = 0; bi < bucket.length; bi++) {
+                    const k = bucket[bi]; if (pickScreenOcc[k] !== 0) continue;
+                    const dx = pickScreenX[k] - px, dy = pickScreenY[k] - py, dSq = dx * dx + dy * dy;
+                    if (dSq < bestDSq) { bestDSq = dSq; bestO = displayIndices[k]; }
                 }
             }
             hoveredObjIdx = bestO;
             if (bestO >= 0) {
-                const o = catalog[bestO];
-                showTooltip(px, py, `<b>${esc(o.name)}</b><br>NORAD: ${o.id}<br>Высота: <b>${Math.round(o.alt)} км</b> · i: <b>${o.incDeg.toFixed(1)}°</b>`);
+                const o = catalog[bestO]; if (isClick) selectObjectByIndex(bestO);
+                showTooltip(px, py, `<b>${esc(o.name)}</b> (${o.type===TYPE_SAT?'КА':'Мусор'})<br>NORAD: ${o.id}<br>Высота: <b>${Math.round(o.altPer)}–${Math.round(o.altApo)} км</b> · e: <b>${o.ecc.toFixed(4)}</b>`);
             } else hideTooltip();
         }
 
@@ -1452,21 +1942,29 @@
         uiCanvas.addEventListener('wheel', e => { e.preventDefault(); cam.tDist = Math.max(1.55, Math.min(6.5, cam.tDist*(1+e.deltaY*0.001))); }, { passive: false });
 
         function frame(ts) {
-            if (!lastFrameTs) lastFrameTs = ts; const dt = Math.min(0.05, (ts - lastFrameTs)/1000); lastFrameTs = ts;
+            if (!lastFrameTs) lastFrameTs = ts; const dt = Math.min(0.05, (ts - lastFrameTs) / 1000); lastFrameTs = ts;
             if (!dragging && (Math.abs(cam.vYaw) > 0.0001 || Math.abs(cam.vPitch) > 0.0001)) {
-                cam.tYaw += cam.vYaw; cam.tPitch = Math.max(-1.48, Math.min(1.48, cam.tPitch+cam.vPitch)); cam.vYaw *= 0.9; cam.vPitch *= 0.9;
+                cam.tYaw += cam.vYaw; cam.tPitch = Math.max(-1.48, Math.min(1.48, cam.tPitch + cam.vPitch)); cam.vYaw *= 0.9; cam.vPitch *= 0.9;
             }
-            const dY = cam.tYaw-cam.yaw, dP = cam.tPitch-cam.pitch, dD = cam.tDist-cam.dist;
-            if (Math.abs(dY)>0.0004 || Math.abs(dP)>0.0004 || Math.abs(dD)>0.0004) {
-                cam.yaw += dY*0.2; cam.pitch += dP*0.2; cam.dist += dD*0.2; cam.dirty = true; pickGridDirty = true; sceneNeedsRedraw = true; overlayNeedsRedraw = true;
+            const dY = cam.tYaw - cam.yaw, dP = cam.tPitch - cam.pitch, dD = cam.tDist - cam.dist;
+            if (Math.abs(dY) > 0.0004 || Math.abs(dP) > 0.0004 || Math.abs(dD) > 0.0004) {
+                cam.yaw += dY * 0.2; cam.pitch += dP * 0.2; cam.dist += dD * 0.2; cam.dirty = true; pickGridDirty = true; sceneNeedsRedraw = true; overlayNeedsRedraw = true;
             }
-            if (playing && catalog.length) { simTimeOffsetSec += dt*speedMultiplier; updatePositionsBuffer(); sceneNeedsRedraw = true; overlayNeedsRedraw = true; }
+            if (playing && catalog.length) { simTimeOffsetSec += dt * speedMultiplier; updatePositionsBuffer(); sceneNeedsRedraw = true; overlayNeedsRedraw = true; }
+            if (ts - lastClockUiTs > 200) { updateClockUI(); lastClockUiTs = ts; }
             if (cam.dirty) updateCameraMatrix();
             if (sceneNeedsRedraw || orbitBuffersDirty) {
                 renderWebGL(); sceneNeedsRedraw = false; overlayNeedsRedraw = true; fpsFrames++; fpsAccum += dt;
-                if (fpsAccum >= 0.6) { document.getElementById('telFps').textContent = Math.round(fpsFrames/fpsAccum); fpsFrames = 0; fpsAccum = 0; }
+                if (fpsAccum >= 0.6) {
+                    const curFps = Math.round(fpsFrames / fpsAccum); document.getElementById('telFps').textContent = curFps;
+                    if (playing && liteRenderLimit === 0 && !fpsBannerDismissed && catalog.length > 6000) {
+                        if (curFps < 20) { fpsLowStreak++; if (fpsLowStreak >= 5) document.getElementById('fpsBanner').classList.add('show'); }
+                        else fpsLowStreak = 0;
+                    }
+                    fpsFrames = 0; fpsAccum = 0;
+                }
             }
-            if (overlayNeedsRedraw || (showThreats && getActiveThreats().length && ts - lastPulseTs > 50)) {
+            if (overlayNeedsRedraw || (showThreats && getGlobeMarkersList().length && ts - lastPulseTs > 50)) {
                 renderOverlay(ts); overlayNeedsRedraw = false; lastPulseTs = ts;
             }
             requestAnimationFrame(frame);
@@ -1476,48 +1974,38 @@
             const lp = document.getElementById('leftPanel'), rp = document.getElementById('rightPanel');
             const bl = document.getElementById('btnLeftPanel'), br = document.getElementById('btnRightPanel');
             if (IS_MOBILE) { lp.classList.add('hidden'); rp.classList.add('hidden'); bl.classList.remove('active'); br.classList.remove('active'); }
-            bl.addEventListener('click', () => {
-                const h = lp.classList.toggle('hidden'); bl.classList.toggle('active', !h);
-                if (isMobileViewport() && !h) { rp.classList.add('hidden'); br.classList.remove('active'); }
-            });
-            br.addEventListener('click', () => {
-                const h = rp.classList.toggle('hidden'); br.classList.toggle('active', !h);
-                if (isMobileViewport() && !h) { lp.classList.add('hidden'); bl.classList.remove('active'); }
-            });
-            document.getElementById('btnResetCam').addEventListener('click', () => {
-                cam.tYaw=0.78; cam.tPitch=0.42; cam.tDist=isMobileViewport()?3.9:3.1; cam.vYaw=0; cam.vPitch=0;
-                selectedThreatIdx=-1; searchedObjIdx=-1; document.getElementById('searchResult').style.display='none';
-                updateThreatUI(); rebuildDisplayBuffer(false); overlayNeedsRedraw=true;
-            });
-            const bp = document.getElementById('btnPlay'); bp.addEventListener('click', () => { playing=!playing; bp.textContent=playing?'⏸ Пауза':'▶ Пуск'; bp.classList.toggle('active', playing); });
+            bl.addEventListener('click', () => { const h = lp.classList.toggle('hidden'); bl.classList.toggle('active', !h); if (isMobileViewport() && !h) { rp.classList.add('hidden'); br.classList.remove('active'); } });
+            br.addEventListener('click', () => { const h = rp.classList.toggle('hidden'); br.classList.toggle('active', !h); if (isMobileViewport() && !h) { lp.classList.add('hidden'); bl.classList.remove('active'); } });
+            document.getElementById('btnResetCam').addEventListener('click', () => { cam.tYaw = 0.78; cam.tPitch = 0.42; cam.tDist = isMobileViewport() ? 3.9 : 3.1; cam.vYaw = 0; cam.vPitch = 0; unpinSelection(); });
+            const bp = document.getElementById('btnPlay'); bp.addEventListener('click', () => { playing = !playing; bp.textContent = playing ? '⏸ Пауза' : '▶ Пуск'; bp.classList.toggle('active', playing); });
             document.getElementById('speedSelect').addEventListener('change', e => { speedMultiplier = parseFloat(e.target.value) || 120; });
-            const bt = document.getElementById('btnThreats'); bt.addEventListener('click', () => { showThreats=!showThreats; bt.classList.toggle('active', showThreats); orbitBuffersDirty=true; sceneNeedsRedraw=true; overlayNeedsRedraw=true; });
-            document.getElementById('btnRescan').addEventListener('click', () => { runScreening(); overlayNeedsRedraw=true; });
+            document.getElementById('btnNow').addEventListener('click', () => { simTimeOffsetSec = 0; updatePositionsBuffer(); updateClockUI(); sceneNeedsRedraw = true; overlayNeedsRedraw = true; });
+            document.getElementById('timeSlider').addEventListener('input', e => { simTimeOffsetSec = parseFloat(e.target.value) || 0; updatePositionsBuffer(); updateClockUI(); sceneNeedsRedraw = true; overlayNeedsRedraw = true; });
+            const bt = document.getElementById('btnThreats'); bt.addEventListener('click', () => { showThreats = !showThreats; bt.classList.toggle('active', showThreats); orbitBuffersDirty = true; sceneNeedsRedraw = true; overlayNeedsRedraw = true; });
+            document.getElementById('btnRescan').addEventListener('click', () => runScreeningAsync());
             document.getElementById('btnCsv').addEventListener('click', exportCSV);
             document.getElementById('btnReload').addEventListener('click', loadCatalog);
-
             document.getElementById('btnSearch').addEventListener('click', runSearch);
+            document.getElementById('btnUnpin').addEventListener('click', unpinSelection);
             document.getElementById('searchInput').addEventListener('keydown', e => { if (e.key === 'Enter') runSearch(); });
             document.getElementById('searchInput').addEventListener('input', updateSuggestions);
             document.getElementById('searchInput').addEventListener('blur', () => { setTimeout(() => { document.getElementById('searchSuggest').style.display = 'none'; }, 150); });
-
             document.getElementById('filterAll').addEventListener('click', () => setThreatFilter('all'));
             document.getElementById('filterCrit').addEventListener('click', () => setThreatFilter('crit'));
             document.getElementById('filterHigh').addEventListener('click', () => setThreatFilter('high'));
-
-            ['chkSat','chkDeb','chkRb'].forEach((id, t) => document.getElementById(id).addEventListener('change', e => { showTypes[t]=e.target.checked; rebuildDisplayBuffer(true); }));
-            document.getElementById('chkOrbits').addEventListener('change', e => { showOrbits=e.target.checked; orbitBuffersDirty=true; sceneNeedsRedraw=true; overlayNeedsRedraw=true; });
-
-            const lbs = document.querySelectorAll('#limitGroup .seg-btn');
-            const syncLim = () => lbs.forEach(b => b.classList.toggle('active', parseInt(b.dataset.limit,10)===displayLimit));
-            syncLim(); lbs.forEach(b => b.addEventListener('click', () => { displayLimit=parseInt(b.dataset.limit,10); syncLim(); rebuildDisplayBuffer(true); }));
-
+            document.getElementById('tabTop12').addEventListener('click', () => { threatTab = 'top12'; updateThreatUI(); overlayNeedsRedraw = true; });
+            document.getElementById('tabAllThreats').addEventListener('click', () => { threatTab = 'all'; allVisibleCount = ALL_PAGE_SIZE; updateThreatUI(); overlayNeedsRedraw = true; });
+            document.getElementById('threatSearchInput').addEventListener('input', e => { threatSearchQuery = e.target.value.trim().toUpperCase(); allVisibleCount = ALL_PAGE_SIZE; updateThreatUI(); });
+            document.getElementById('threatSortSelect').addEventListener('change', e => { threatSortMode = e.target.value; allVisibleCount = ALL_PAGE_SIZE; updateThreatUI(); });
+            document.getElementById('chkSat').addEventListener('change', e => { showTypes[TYPE_SAT] = e.target.checked; rebuildDisplayBuffer(); });
+            document.getElementById('chkDeb').addEventListener('change', e => { showTypes[TYPE_DEB] = e.target.checked; rebuildDisplayBuffer(); });
+            document.getElementById('chkOrbits').addEventListener('change', e => { showOrbits = e.target.checked; orbitBuffersDirty = true; sceneNeedsRedraw = true; overlayNeedsRedraw = true; });
+            document.getElementById('btnEnableLite').addEventListener('click', () => { liteRenderLimit = 6000; document.getElementById('fpsBanner').classList.remove('show'); rebuildDisplayBuffer(); });
+            document.getElementById('btnDismissFps').addEventListener('click', () => { fpsBannerDismissed = true; document.getElementById('fpsBanner').classList.remove('show'); });
+            document.getElementById('btnRestoreFull').addEventListener('click', () => { liteRenderLimit = 0; fpsLowStreak = 0; rebuildDisplayBuffer(); });
             const helpModal = document.getElementById('helpModal'), btnHelp = document.getElementById('btnHelp'), btnCloseHelp = document.getElementById('btnCloseHelp');
             const closeHelp = () => { helpModal.classList.remove('open'); btnHelp.classList.remove('active'); };
-            btnHelp.addEventListener('click', () => {
-                const opening = !helpModal.classList.contains('open');
-                helpModal.classList.toggle('open', opening); btnHelp.classList.toggle('active', opening);
-            });
+            btnHelp.addEventListener('click', () => { const opening = !helpModal.classList.contains('open'); helpModal.classList.toggle('open', opening); btnHelp.classList.toggle('active', opening); });
             btnCloseHelp.addEventListener('click', closeHelp);
             helpModal.addEventListener('click', e => { if (e.target === helpModal) closeHelp(); });
             window.addEventListener('keydown', e => { if (e.key === 'Escape' && helpModal.classList.contains('open')) closeHelp(); });
